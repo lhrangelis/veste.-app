@@ -1,0 +1,215 @@
+# Veste. | Contexto para retomar o projeto
+
+**Atualização em 27/12/2026 · MVP v0.1.0 · Android primeiro · Português brasileiro**
+
+> **Onde paramos** — Luís ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota.
+
+## 1. Retomada em cinco minutos
+
+1. Abra a pasta **`C:\Users\Luís Angelis\Desktop\Projetos Portifolio\veste.-app`**. É o clone correto, ao lado de `meubolso-app`. A pasta anterior `C:\Users\Luís Angelis\Documents\ChatGPT\App Guarda-Roupa` guarda materiais de concepção. Faça alterações no clone do Desktop.
+2. Se quiser apenas testar, execute [Iniciar.cmd](Iniciar.cmd). Com computador e Android na mesma rede de confiança, abra o Expo Go compatível com SDK 58 e leia o QR **da execução atual**. O Metro precisa continuar rodando. A porta 8097 foi usada porque 8081 estava ocupada. Endereço, porta e QR podem mudar. O arquivo local `Expo-Go.png` é antigo e ignorado pelo Git.
+3. Crie um perfil de teste e cadastre uma camiseta, uma calça aberta e um tênis. Fotografe de cima, com margem e fundo liso contrastante. Confirme categoria, cor e recorte. Abra **Início**. Deve haver uma combinação com as três peças.
+4. Cadastre um segundo calçado e uma jaqueta. Em **Montar look**, escolha Barzinho, saída 20h e volta 0h. Para reproduzir o exemplo, digite 23 °C na saída, mínima 17 °C e chuva 10%. Toque em **Ver combinações**. Confira a camada e os dois calçados alternativos.
+5. Favorite um look, marque uso, feche completamente e reabra o projeto. Confira fotos, favoritos e histórico. Anote o resultado na [ficha de teste](#ficha-de-teste).
+
+Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dados do navegador, Expo Go e futuro APK são independentes. **Não desinstale, limpe dados ou apague o perfil para resolver um erro de inicialização se houver peças importantes.** Ainda não existe backup dentro do app.
+
+## 2. Instrução pronta para a próxima IA
+
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.1.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+
+**Como interpretar este arquivo** — Ele registra o estado conhecido em 27/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
+
+## 3. Produto e decisões já tomadas
+
+**Veste. — Seu armário, novas combinações.** A pergunta central é “Com que roupa eu vou?”. O objetivo é ajudar a pessoa a decidir rapidamente usando o que já possui, inclusive quando o clima muda entre a saída e a volta.
+
+- **Público** — Pessoas com rotinas variadas, pouco tempo para escolher e interesse em conforto e reaproveitamento. Não exigir fotos do corpo nem inferir gênero ou tamanho.
+- **Escopo escolhido por Luís** — Android primeiro, prioridade no fluxo básico por foto, reconhecimento, clima e personalização. Usar Expo Go agora e deixar a configuração do APK para depois. Não instalar SDK local nem iniciar build paga ou em nuvem por conta desta decisão.
+- **Organização** — Usar o MeuBolso como referência de estrutura, documentação, versionamento, scripts e prints. Os repositórios e credenciais são independentes. Não reutilizar segredos, configurações Firebase ou identificadores do MeuBolso.
+- **Decisões técnicas do MVP** — Um perfil por instalação, IA de classificação local, clima sob demanda por cidade e recomendação por regras. A proposta considerava FastAPI e Supabase. Nenhum dos dois é necessário para esta versão.
+- **Design** — Fundo marfim `#FCFBF6`, texto `#252D25`, verde `#38543B`, seleção `#E4ECD9`, superfícies `#F1EFE7`. Títulos DM Serif Display, corpo do sistema, ícones Feather. Fotografias e colagens em destaque, botões arredondados, cinco seções inferiores. O modo escuro existe no protótipo histórico e segue pendente no app.
+
+### Materiais de referência
+
+| Material | Quando consultar |
+| --- | --- |
+| [README](README.md) e [índice da documentação](docs/README.md) | Instalação e navegação |
+| [Especificação original em 19 seções](docs/historico/prototipo/Veste.md) | Personas, wireframes, lógica proposta, arquitetura futura, LGPD, métricas e negócio |
+| [Protótipo HTML original](docs/historico/prototipo/Veste.html) | Referência visual com 11 peças simuladas. Abrir o arquivo localmente no navegador |
+| [Arquitetura implementada](docs/arquitetura.md) | Fluxo de fotos, clima, inferência e armazenamento |
+| [Capturas v0.1.0](docs/telas/v0.1.0) | Nove telas da prévia web móvel com imagens sintéticas |
+| [Execução e APK](docs/execucao/android.md) e [QA Android](docs/qa/android.md) | Configuração e testes pendentes |
+| [Histórico v0.1.0](docs/historico/v0.1.0.md) e [CHANGELOG](CHANGELOG.md) | Decisões e evolução entregue |
+
+## 4. O que funciona hoje
+
+| Área | Entregue no código | Limite atual |
+| --- | --- | --- |
+| Perfil | Nome, estilo, sensibilidade térmica, cor preferida e termos a evitar | Sem autenticação, múltiplos perfis ou sincronização |
+| Guarda-roupa | Câmera ou galeria, revisão, salvar e adicionar outra, grade, busca, filtros, edição, exclusão, favorita e quatro situações | Uma peça por foto. Captura física ainda pendente |
+| Visão | Sugestão de categoria, nome e cor. Recorte automático quando possível, com restauração na revisão | Modelo por silhueta. Tecido, caimento e conforto não são inferidos automaticamente |
+| Montar look | 14 ocasiões, ajuste de formalidade, cidade, horários, sensação na saída, mínima e chance de chuva | Horas inteiras. A cidade precisa ser confirmada e a previsão consultada manualmente |
+| Início | Look do Dia, fotos, motivo, outra opção, ajuste individual, fixação, favorito, recusa e uso | O nome “Look do Dia” não implica atualização automática ou push |
+| Planejamento | Agendar combinação em DD/MM/AAAA, ver histórico, reabrir ou remover registro | Lista por registro. Sem calendário mensal, previsão da data futura ou reserva automática da peça |
+| Privacidade | Perfil e imagens no dispositivo, exclusão local, localização por cidade digitada | Sem recuperação remota ou criptografia extra do banco. Fotos originais da galeria são independentes |
+
+### Regras que uma alteração precisa preservar
+
+1. O catálogo começa vazio. Nunca misturar as peças de demonstração às do usuário. Uma sugestão sempre aponta para IDs reais da instalação.
+2. Exigir parte de cima + parte de baixo + calçado, ou peça única + calçado. Camada e acessório são opcionais. Respeitar fixação e bloqueios. Excluir peças para lavar, emprestadas ou indisponíveis.
+3. Com poucas peças, mostrar o que existe ou explicar o que falta. O motor seleciona até cinco opções e considera até dez candidatos por categoria. A meta de três a cinco não autoriza duplicar ou inventar opções.
+4. O ranking considera formalidade, calor, estilo, preferência de cor, resistência à chuva, favoritos, variedade e uso. Abaixo de 19 °C ajustados, prioriza camada. Chuva a partir de 50% favorece proteção. Considera sete registros de uso e dez recusas recentes. São eventos, não dias. Os pesos percentuais da proposta não estão implementados literalmente.
+5. Preferência por IA local e controle humano. O modelo sugere, a pessoa corrige. Se o recorte falhar, preservar a possibilidade de usar o original. Não prometer precisão com base no conjunto de treino.
+
+## 5. Mapa técnico
+
+| Arquivo ou pasta | Responsabilidade |
+| --- | --- |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.1.0, versionCode 1 |
+| [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Fluxos, estado de tela, câmera, navegação, ações e mensagens. Hoje várias telas compartilham uma rota |
+| [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
+| [src/domain/looks.ts](src/domain/looks.ts) | Tipos, categorias, estilos, ocasiões, filtros, composição e ordenação |
+| [src/domain/vision.ts](src/domain/vision.ts) e [assets/model.json](assets/model.json) | Inferência local e pesos quantizados. Sem chave de IA |
+| [src/backend/photo.ts](src/backend/photo.ts) | Redimensionamento, miniatura, análise e recorte. Executado no cliente |
+| [src/backend/weather.ts](src/backend/weather.ts) | Geocodificação e previsão horária Open-Meteo, inclusive virada do dia |
+| [src/state/data.ts](src/state/data.ts), [Android](src/state/storage.native.ts) e [web](src/state/storage.ts) | Leitura, gravação em fila, SQLite KV nativo e AsyncStorage na web |
+| [tests/mvp.test.mjs](tests/mvp.test.mjs) | Testes de domínio com o executor do Node |
+| [scripts/treinar.py](scripts/treinar.py) e [scripts/capturas.py](scripts/capturas.py) | Ferramentas de treinamento e geração de capturas para QA |
+
+**Dados persistidos.** A chave `veste-v1` guarda nome, itens sem fotos, contexto, histórico e instante de atualização. Fotos ficam em `photo:<id>` como data URI. Histórico usa IDs, data e ação `use`, `fav`, `no` ou `plan`. A exclusão de uma peça também remove os registros de looks que contêm seu ID. Muitos atributos são índices numéricos. **Não reordenar listas de categoria, situação, estilo ou ocasião sem migração**, pois isso pode mudar o significado dos dados existentes.
+
+**Fotos e IA.** Imagem salva com até 544 px no maior lado, miniatura de análise com até 112 px, silhueta normalizada em 24 × 24 e rede densa 576 → 96 → 10. As dez classes alimentam seis grupos de uso. A cor vem de histograma e o recorte usa contraste com as bordas. O treinamento usa Fashion-MNIST, com [licença incluída](docs/LICENSE-Fashion-MNIST.txt). O modelo já está no Git. Rodar o treino novamente baixa o conjunto público e sobrescreve os pesos.
+
+**Clima.** A consulta envia o nome da cidade ao geocodificador e as coordenadas do município à previsão. Usa o primeiro resultado brasileiro, fuso local, próxima ocorrência da hora inicial e maior probabilidade de chuva no intervalo. Horas iguais significam 24 h. Prazo de 12 s por requisição. O contexto inicial é um exemplo manual de 23 °C, mínima de 17 °C e 10% de chuva. Confirmar licença, limites e privacidade antes de exploração comercial.
+
+## 6. Ambiente, comandos e verificações
+
+O ambiente usado foi Windows com PowerShell, Git, Node 24.13.1 e npm. Python 3.11 é opcional para scripts auxiliares. O app não requer Python em execução. Em outro computador, clone [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app) uma vez. No computador do Luís, use o clone existente.
+
+```powershell
+Set-Location "$HOME\Desktop\Projetos Portifolio\veste.-app"
+git status -sb
+git remote -v
+git log -5 --oneline
+git fetch origin --tags
+git status -sb
+```
+
+Se houver trabalho local, preserve-o. Se a árvore estiver limpa e a branch main apenas atrasada, sincronize com `git pull --ff-only`. Use `npm ci` em instalação nova ou ao precisar reconstruir as dependências do lockfile. Para iniciar a sessão Expo, execute `npm start` ou `npm run preview`. Se a porta estiver ocupada, use `npx expo start --go --lan --port 8097` com uma porta livre. Não encerre processos de outro projeto. Ctrl+C interrompe o Metro iniciado nesse terminal.
+
+```powershell
+npm test
+npm run typecheck
+npm run lint
+npx expo install --check
+npx expo-doctor
+npx expo export --platform android
+```
+
+**Capturas reproduzíveis.** Usar Chrome, Python e Playwright. Antes de rodar [capturas.py](scripts/capturas.py), ajustar a pasta de saída para a próxima versão e criá-la. O script original sobrescreve os arquivos de v0.1.0. Depende de textos dos botões e do HTML histórico para produzir as imagens de teste.
+
+```powershell
+npx expo export --platform web --output-dir .cache/web
+python scripts/capturas.py
+```
+
+**Distribuição.** O perfil EAS `qa` prevê APK interno e `production` prevê AAB. Ainda não há projeto EAS vinculado nem configuração de assinatura validada. `npm run build:qa` é um comando de build remota para uma decisão futura. A exportação Hermes não gera um instalador. Ver [guia de build](docs/execucao/android.md) quando Luís decidir avançar.
+
+## 7. Evidências e limites dos testes
+
+| Verificação | Resultado registrado |
+| --- | --- |
+| Testes, TypeScript e ESLint | 8/8, tipagem e lint passaram novamente ao preparar este documento |
+| Expo | Na rodada de implementação, dependências compatíveis, Expo Doctor 20/20 e exportações Android Hermes e web concluídas. Metro respondeu ao manifesto e ao pedido do bundle Android |
+| Testes de domínio | Base incompleta e peça única, indisponibilidade e fixação, diversidade, camada térmica, chuva/cor/formalidade, rejeição e repetição, madrugada e foto sem contraste |
+| Integração externa | O adaptador consultou Curitiba das 20h à 1h com resposta real. O teste automatizado de intervalo usa dados fixos |
+| Navegador | Chrome 390 × 844, cadastro e revisão de seis fotos sintéticas, grade, ocasião, favoritos, ajustes, registro de uso, agenda e reabertura após recarga. Favicon web ausente |
+| Modelo | 60 mil imagens de treino e 10 mil de teste Fashion-MNIST. Acerto de 87,75% nos dez rótulos e 93,75% nos seis grupos em dados padronizados |
+| Fotos do protótipo | Acertou quatro de seis grupos inicialmente e cinco de seis após ajuste de contraste na mesma amostra. A camiseta branca melhorou. Calça dobrada virou camisa. A amostra foi usada no ajuste e não mede desempenho em fotos reais |
+| Android físico | **Ainda não testado.** Permissões, câmera real, SQLite nativo, estabilidade e velocidade no aparelho continuam em aberto |
+
+### Roteiro de aceite no Android
+
+Use um perfil descartável para ações destrutivas. A ordem abaixo permite interromper e retomar sem perder a sequência.
+
+- [ ] **A01 · Abertura.** Ler QR, criar perfil, escolher estilo e confirmar armário vazio. Verificar botão Voltar e teclado.
+- [ ] **A02 · Permissões.** Negar câmera e importar pela galeria. Autorizar, cancelar uma foto e repetir. Conferir se o fluxo continua utilizável.
+- [ ] **A03 · Revisão.** Comparar camiseta branca e preta, calça aberta e dobrada, tênis e jaqueta. Testar luz fraca e fundo irregular. Restaurar fundo, corrigir nome, cor e grupo e confirmar que a correção permanece.
+- [ ] **A04 · Persistência.** Salvar várias peças em sequência, sair logo após salvar, encerrar e reabrir. Conferir número de peças, imagens, perfil e estados. Interromper uma captura enviando o app ao segundo plano.
+- [ ] **A05 · Regras.** Uma camiseta, uma calça e dois tênis devem gerar duas opções. Marcar um tênis para lavar e o outro emprestado deve reduzir para uma e depois zero. Verificar mensagem de falta de calçado. Reativar e testar peça única.
+- [ ] **A06 · Controle.** Fixar uma peça, trocar somente o calçado, conferir os demais IDs, bloquear uma cor, rejeitar e limpar recusas. Nenhuma opção deve violar as restrições.
+- [ ] **A07 · Clima.** Consultar uma cidade real, conferir município e data. Testar volta após meia-noite, chuva alta, mínima inválida e modo manual sem internet com o app já carregado.
+- [ ] **A08 · Memória.** Favoritar, registrar uso, agendar, remover um plano e conferir após reinício. Marcar uma peça indisponível e tentar reabrir um favorito afetado.
+- [ ] **A09 · Acessibilidade e desempenho.** Fonte ampliada, TalkBack, tela pequena, câmera em outra orientação e pouco espaço. Medir tempo até primeiro look e tempo por foto.
+- [ ] **A10 · Exclusão.** Só em perfil de teste, apagar uma peça, conferir os registros afetados, excluir perfil e reabrir. Verificar ausência de dados antigos.
+
+### Ficha de teste
+
+Copie uma ficha para [docs/qa](docs/qa) por rodada. Não marque um item como aprovado sem observação.
+
+```text
+Data, versão e commit:
+Modelo do aparelho, Android e Expo Go:
+Ambiente (Expo Go / APK / navegador):
+Caso A__ e condições iniciais:
+Passos exatos:
+Resultado esperado:
+Resultado observado:
+Status (passou / falhou / bloqueado / não executado):
+Frequência e impacto:
+Print ou log sem informação pessoal:
+Correção, commit e resultado do reteste:
+```
+
+## 8. Correções e riscos em ordem de prioridade
+
+A classificação abaixo separa o que foi observado do que foi identificado em leitura de código. As sugestões ainda não foram implementadas neste registro.
+
+| Prioridade e evidência | Problema | Próxima ação e critério de conclusão |
+| --- | --- | --- |
+| P0 · Risco em código | Em `read()`, uma foto ausente lança erro e impede a leitura do restante do perfil | Simular uma chave ausente. Abrir os demais itens, marcar o afetado para reparo e permitir nova foto sem apagar o armário |
+| P0 · Risco em código | A tela atualiza antes da conclusão de `save()`. Gravação de foto, metadados e remoção ocorrem separadamente | Simular falta de espaço e fechamento inesperado. Exibir sucesso só após persistência, permitir repetir e recuperar estado sem deixar registros quebrados |
+| P1 · Observado | Calça dobrada confundida com camisa. Silhuetas próximas e baixo contraste prejudicam classificação e recorte | Orientar a abrir a peça, medir correções em amostra independente e testar abstenção em caso de baixa confiança. Manter edição manual |
+| P1 · Limite atual | A previsão salva pode ficar velha e o primeiro município pode ser homônimo | Mostrar data de consulta, validade e UF, permitir escolha entre cidades e oferecer atualização sem sobrescrever valores manuais |
+| P1 · Risco em código | Todas as imagens são carregadas em memória. O catálogo cresce em base64 | Medir 10, 50 e 100 peças em aparelho de entrada. Avaliar miniaturas, arquivos locais, grade virtualizada e migração reversível |
+| P1 · Risco em código | Bloqueio usa busca parcial sem acentos. Termos curtos podem excluir itens indevidos | Testar “lã” e “blazer”, cores compostas e plurais. Oferecer bloqueios por atributo ou palavra inteira |
+| P1 · Teste pendente | Mudança de disponibilidade, troca, fixação e reabertura de favoritos têm validações em pontos diferentes | Centralizar validação dos IDs e adicionar testes de integração para edição, exclusão, troca e reabertura |
+| P2 · Manutenção | Grande parte da interface está em `src/app/index.tsx` e o script de prints fixa a versão | Extrair telas e lógica gradualmente, parametrizar saída das capturas, manter comparações visuais e criar ícone próprio e favicon |
+
+**Se o celular ainda não estiver disponível**, começar por testes com armazenamento falso para as duas linhas P0. Preservar o formato existente e documentar migração antes de alterá-lo. Nunca limpar dados reais como estratégia de recuperação.
+
+## 9. Ideias de evolução, ainda sem compromisso de prazo
+
+| Etapa sugerida | Entregas candidatas | Como decidir se valeu a pena |
+| --- | --- | --- |
+| 0.1.x · Estabilidade | QA físico, persistência recuperável, orientação para fotos, previsão atualizada e mensagens de falha mais claras | Nenhuma perda de cadastro ou uso de peça indisponível nos cenários de aceite |
+| 0.2 · Escolha mais rápida | Fixar mais de uma peça, “Estou com frio/calor”, “Surpreenda-me”, motivos de recusa, busca por filtros combinados e organização de lavanderia | Menos trocas até aceitar, sem aumentar a repetição involuntária |
+| 0.3 · Rotina | Calendário mensal, aviso opcional com horário, previsão para a data do plano, mala de viagem sem duplicatas, estatísticas e peças esquecidas | Mais usos confirmados e maior variedade de peças ao longo de 30 dias |
+| 0.4 · Controle dos dados | Exportação e restauração local, modo escuro, autenticação opcional, backup e sincronização se houver demanda | Restaurar em outra instalação sem perder IDs, fotos, histórico ou preferências |
+| Pesquisa posterior | Descrição livre do rolê em critérios editáveis, assistente de estilo, combinações por textura e estampa, provador virtual opcional e iOS | Validar custo, relevância, acessibilidade e privacidade em pilotos separados |
+
+**Ideias adicionais.** Criar modo “saio em cinco minutos” com um look principal e uma troca, destacar peças que voltaram da lavagem, permitir perfis de conforto por ambiente com ar-condicionado e sugerir combinações inéditas com uma peça esquecida. Um modo viagem poderia avisar quando uma única peça indisponível compromete vários dias.
+
+**Métricas de produto propostas.** Medir tempo até a primeira sugestão com acervo próprio, taxa de revisão manual por categoria, aceitação, usos confirmados, repetição, retenção D7/D30 e proporção de peças usadas. O alvo inicial de mediana de até cinco minutos é hipótese. Ainda não há telemetria implantada. A proposta comercial original sugere freemium e assinatura de R$ 19,90/mês ou R$ 159,90/ano. Não existe cobrança. Manter recomendações comerciais separadas dos looks pessoais.
+
+## 10. Git e rotina de manutenção
+
+Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), remoto `origin`, branch `main`. A tag [v0.1.0](https://github.com/lhrangelis/veste.-app/tree/v0.1.0) aponta para `2406998`. Este documento foi criado depois da tag, sem mudar a versão do app.
+
+| Commit | Entrega |
+| --- | --- |
+| `fb6d633` | Preservação da proposta e capturas históricas |
+| `454b19e` | Expo, IA local, clima e motor de looks |
+| `cb2c1cc` | Telas, cadastro, recorte, persistência e testes |
+| `2406998` | Documentação, prints e QA da primeira versão |
+
+**Ao encerrar cada sessão**
+
+- [ ] Registrar o que mudou, pendências, decisões e evidências neste arquivo. Distinguir relato do usuário, suspeita técnica e falha reproduzida.
+- [ ] Conferir `git diff` e `git status`. Não versionar fotos pessoais, dados de perfil, tokens, QR local, arquivos de assinatura, caches, APKs ou dependências instaladas.
+- [ ] Rodar testes, tipagem e lint. Se houver mudança de interface, atualizar as telas na pasta da nova versão e indicar a origem dos prints.
+- [ ] Atualizar README, CHANGELOG, documentação técnica, histórico e QA pertinentes. Ao lançar versão, alinhar package.json, lockfile, app.json e versionCode. Criar tag nova após verificar o conteúdo, sem mover tags antigas.
+- [ ] Fazer commits claros em português, publicar conforme o fluxo combinado e confirmar a sincronização com o remoto. Não descrever trabalho apenas local como publicado.
+
+**Último ponto de retomada** — Nenhum relato de teste do Luís no celular até esta atualização. A pausa foi por disponibilidade de tempo e plano. A decisão de usar Expo Go continua válida. A primeira pergunta útil depois da rodada é em qual etapa A01–A10 o resultado divergiu do esperado.

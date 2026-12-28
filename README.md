@@ -2,7 +2,7 @@
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
-[Documentação](docs/README.md) · [Versões](CHANGELOG.md) · [Teste Android](docs/qa/android.md) · [Todas as telas](docs/telas/v0.1.0)
+[**Retomar o projeto · contexto e pendências**](CONTEXTO.md) · [Documentação](docs/README.md) · [Versões](CHANGELOG.md) · [Teste Android](docs/qa/android.md) · [Todas as telas](docs/telas/v0.1.0)
 
 <img src="docs/telas/v0.1.0/04-inicio.png" alt="Look do Dia" width="30%"> <img src="docs/telas/v0.1.0/05-armario.png" alt="Guarda-roupa" width="30%"> <img src="docs/telas/v0.1.0/06-contexto.png" alt="Ocasião" width="30%">
 
