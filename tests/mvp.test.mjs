@@ -105,9 +105,12 @@ test("sem fundo distinguível solicita revisão e pesos têm dimensões corretas
   );
 });
 // Desenha uma silhueta escura em fundo branco, com 112 × 112 pontos.
-function drawing(points, mirror = false) {
+function drawing(points, mirror = false, cloth = [40, 60, 120], back) {
   const size = 112;
   const rgba = new Uint8Array(size * size * 4).fill(255);
+  if (back)
+    for (let n = 0; n < size * size; n++)
+      rgba.set(back(n % size, Math.floor(n / size)), n * 4);
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++) {
       const px = mirror ? size - 1 - x : x;
@@ -117,7 +120,7 @@ function drawing(points, mirror = false) {
         if (ay > y !== by > y && px < ((bx - ax) * (y - ay)) / (by - ay) + ax)
           inside = !inside;
       });
-      if (inside) rgba.set([40, 60, 120], (y * size + x) * 4);
+      if (inside) rgba.set(cloth, (y * size + x) * 4);
     }
   return recognize(rgba, size, size, model);
 }
@@ -135,16 +138,16 @@ test("reconhece calçado com o bico para os dois lados", () => {
   assert.equal(drawing(shoe).category, 4);
   assert.equal(drawing(shoe, true).category, 4);
 });
+const shorts = [
+  [28, 22],
+  [84, 22],
+  [96, 82],
+  [61, 86],
+  [56, 48],
+  [51, 86],
+  [16, 82],
+];
 test("reconhece bermuda e calça como parte de baixo", () => {
-  const shorts = [
-    [28, 22],
-    [84, 22],
-    [96, 82],
-    [61, 86],
-    [56, 48],
-    [51, 86],
-    [16, 82],
-  ];
   const pants = [
     [38, 8],
     [74, 8],
@@ -157,4 +160,30 @@ test("reconhece bermuda e calça como parte de baixo", () => {
   assert.equal(drawing(shorts).name, "Bermuda");
   assert.equal(drawing(shorts).category, 1);
   assert.equal(drawing(pants).category, 1);
+});
+// Parede clara com luz inclinada: de 244 a 252 da direita para a esquerda.
+const wall = (x) => [252 - x / 14, 251 - x / 14, 247 - x / 14];
+test("separa peça branca de fundo claro e não oferece recorte", () => {
+  const result = drawing(shorts, false, [240, 242, 247], wall);
+  assert.equal(result.name, "Bermuda");
+  assert.equal(result.color, "Branco");
+  assert.equal(result.clean, false);
+});
+test("fundo claro sem peça não gera sugestão", () => {
+  assert.equal(drawing([], false, [0, 0, 0], wall), null);
+});
+test("na dúvida, não sugere categoria nem nome", () => {
+  // Forma em L, como uma calça dobrada para o lado.
+  const folded = [
+    [30, 8],
+    [66, 8],
+    [70, 56],
+    [96, 58],
+    [96, 100],
+    [30, 100],
+  ];
+  const result = drawing(folded);
+  assert.equal(result.category, -1);
+  assert.equal(result.name, "");
+  assert.equal(result.color, "Azul");
 });

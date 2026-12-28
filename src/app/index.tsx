@@ -269,7 +269,9 @@ export default function Home() {
       go(6);
       note(
         guess
-          ? "Sugestão da IA local. Revise a categoria e a cor."
+          ? guess.category < 0
+            ? "Fiquei em dúvida sobre a peça. Escolha a categoria e o nome abaixo."
+            : "Sugestão da IA local. Revise a categoria e a cor."
           : "Não consegui separar a peça do fundo. Preencha os dados abaixo.",
       );
     } catch {

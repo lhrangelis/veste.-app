@@ -29,7 +29,8 @@ export async function analyze(asset: ImagePickerAsset) {
       useTArray: true,
     });
     const guess = recognize(data, width, height, model);
-    if (!guess) return { photo, guess: null };
+    // Sem contorno preciso, o recorte comeria partes da peça.
+    if (!guess?.clean) return { photo, guess };
     try {
       // Remover só regiões semelhantes à borda e conectadas a ela.
       const full = decode(toByteArray(saved.base64), { useTArray: true });

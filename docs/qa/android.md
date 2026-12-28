@@ -31,8 +31,23 @@ Acerto nos seis grupos da interface, em 10 mil imagens de teste do Fashion-MNIST
 | Bermudas simuladas | 9,60% | 92,00% |
 
 - Bermudas e pares do teste foram simulados com o mesmo método do treino. Os números não medem fotos reais.
-- Fotos reais usadas no relato: camiseta e tênis corretos, bermuda branca ainda errada. O contorno falha com roupa clara em fundo claro e peça encostada na borda. Nas seis imagens do protótipo, cinco corretas, como antes. A calça dobrada continua errada.
+- Com este modelo e o contorno antigo, a bermuda branca do relato ainda saía errada. Ver a seção seguinte. Nas seis imagens do protótipo, cinco corretas, como antes. A calça dobrada continua errada.
 - `npm test` com 23 testes, tipagem, lint e exportações web e Android concluídos.
+
+### Contorno e dúvida, 28/12/2026, ainda sem versão
+
+Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, sombra, dobras, ruído e JPEG. O modelo é o mesmo nas duas colunas.
+
+| Cenas | Resultado | Contorno antigo | Novo |
+| --- | --- | --- | --- |
+| Pouco contraste | Certas / erradas / pede a categoria | 52,3% / 41,9% / 5,8% | 77,2% / 7,6% / 15,2% |
+| Bom contraste | Certas / erradas / pede a categoria | 89,7% / 9,9% / 0,4% | 83,5% / 5,4% / 11,1% |
+
+- Chrome, no app exportado: camiseta, bermuda branca e tênis do relato corretos. A calça dobrada do protótipo pede a categoria. Uma foto vazia informa que não separou a peça.
+- A bermuda branca foi usada no ajuste. Acertou em 24 variações de corte, brilho e redução, mas não mede outras roupas brancas.
+- De 200 fundos vazios simulados, 197 não geraram contorno e 2 geraram uma sugestão indevida.
+- A análise no computador passou de 1,8 para 14,7 ms por foto, em média. O tempo no aparelho não foi medido.
+- `npm test` com 26 testes, tipagem, lint e exportações web e Android concluídos.
 
 ## Pendente em Android físico
 
@@ -42,5 +57,6 @@ Acerto nos seis grupos da interface, em 10 mil imagens de teste do Fashion-MNIST
 - [ ] Reativar, fixar um item, trocar outro e confirmar que o fixado permanece. Confirmar bloqueio de cor e rejeição.
 - [ ] Consultar cidade e revisar data, previsão e chuva. Com rede ausente, testar os campos manuais após o app estar aberto.
 - [ ] Validar navegação com botão voltar, TalkBack, fonte ampliada, pouca memória, rotação da câmera e interrupção durante captura.
+- [ ] Fotografar roupa branca em lençol ou piso claro, com e sem margem. Anotar categoria sugerida, dúvidas e tempo de análise.
 - [ ] Com pouco espaço livre, tentar salvar uma peça. Esperado: aviso, formulário mantido e nova tentativa após liberar espaço.
 - [ ] Em perfil descartável, excluir peça e conta. Verificar se os dados continuam ausentes após reinício.

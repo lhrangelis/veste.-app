@@ -70,7 +70,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Fluxos, estado de tela, câmera, navegação, ações e mensagens. Hoje várias telas compartilham uma rota |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
 | [src/domain/looks.ts](src/domain/looks.ts) | Tipos, categorias, estilos, ocasiões, filtros, composição e ordenação |
-| [src/domain/vision.ts](src/domain/vision.ts) e [assets/model.json](assets/model.json) | Inferência local e pesos quantizados. Sem chave de IA |
+| [src/domain/contour.ts](src/domain/contour.ts), [vision.ts](src/domain/vision.ts) e [assets/model.json](assets/model.json) | Contorno da peça, regra de dúvida, inferência local e pesos quantizados. Sem chave de IA |
 | [src/backend/photo.ts](src/backend/photo.ts) | Redimensionamento, miniatura, análise e recorte. Executado no cliente |
 | [src/backend/weather.ts](src/backend/weather.ts) | Geocodificação e previsão horária Open-Meteo, inclusive virada do dia |
 | [src/state/store.ts](src/state/store.ts), [data.ts](src/state/data.ts), [Android](src/state/storage.native.ts) e [web](src/state/storage.ts) | Leitura tolerante a foto ausente, gravação em fila com reversão, SQLite KV nativo e AsyncStorage na web |
@@ -120,7 +120,7 @@ python scripts/capturas.py
 
 | Verificação | Resultado registrado |
 | --- | --- |
-| Testes, TypeScript e ESLint | Em 28/12, 23/23 (10 de domínio e visão, 13 de armazenamento), tipagem e lint passaram |
+| Testes, TypeScript e ESLint | Em 28/12, 26/26 (13 de domínio e visão, 13 de armazenamento), tipagem e lint passaram |
 | Expo | Na rodada de implementação, dependências compatíveis, Expo Doctor 20/20 e exportações Android Hermes e web concluídas. Metro respondeu ao manifesto e ao pedido do bundle Android |
 | Testes de domínio | Base incompleta e peça única, indisponibilidade e fixação, diversidade, camada térmica, chuva/cor/formalidade, rejeição e repetição, madrugada e foto sem contraste |
 | Integração externa | O adaptador consultou Curitiba das 20h à 1h com resposta real. O teste automatizado de intervalo usa dados fixos |
@@ -170,7 +170,7 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 | --- | --- | --- |
 | P0 · Corrigido em 28/12, falta aparelho | Uma foto ausente impedia abrir o perfil inteiro | A peça abre como “Sem foto” e pode ser fotografada de novo. Coberto por testes e conferido no Chrome. Confirmar no SQLite do Android |
 | P0 · Corrigido em 28/12, falta aparelho | A tela mudava antes da conclusão de `save()` | A tela espera a gravação, avisa a falha e permite repetir. Falhas desfazem a foto e exclusões interrompidas terminam depois. Testar falta real de espaço e fechamento forçado no Android |
-| P1 · Observado | Calça dobrada e bermuda branca em fundo claro ainda são confundidas. Na bermuda, o contorno já chega errado ao modelo. Calçado com bico à direita foi corrigido em 28/12 | Melhorar o contorno de peças claras, orientar a abrir a peça com margem e pedir a categoria quando o contorno não for confiável. Medir em fotos reais independentes. Manter edição manual |
+| P1 · Melhorado em 28/12, falta aparelho | Bermuda branca em fundo claro e calçado com bico à direita eram confundidos com bolsa. A calça dobrada agora pede a categoria em vez de errar | Medir em fotos reais independentes, sobretudo roupas brancas, e o tempo de análise no aparelho. Orientar a abrir a peça com margem. Manter edição manual |
 | P1 · Limite atual | A previsão salva pode ficar velha e o primeiro município pode ser homônimo | Mostrar data de consulta, validade e UF, permitir escolha entre cidades e oferecer atualização sem sobrescrever valores manuais |
 | P1 · Risco em código | Todas as imagens são carregadas em memória. O catálogo cresce em base64 | Medir 10, 50 e 100 peças em aparelho de entrada. Avaliar miniaturas, arquivos locais, grade virtualizada e migração reversível |
 | P1 · Risco em código | Bloqueio usa busca parcial sem acentos. Termos curtos podem excluir itens indevidos | Testar “lã” e “blazer”, cores compostas e plurais. Oferecer bloqueios por atributo ou palavra inteira |
