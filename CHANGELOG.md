@@ -5,6 +5,7 @@
 - Uma foto ausente ou ilegível não impede mais a abertura do armário. A peça aparece como “Sem foto” e pode ser fotografada de novo sem perder os outros dados.
 - As telas só confirmam uma ação depois da gravação. Em caso de falha, o app avisa, mantém o formulário e permite repetir.
 - Uma falha ao gravar restaura a foto anterior ou remove a foto solta. Exclusões de fotos interrompidas terminam na próxima gravação ou abertura.
+- Modelo local treinado de novo com peças espelhadas e inclinadas, pares de calçado e bermudas simuladas. Reconhece calçado com o bico para os dois lados e passa a sugerir “Bermuda”. Roupa clara em fundo claro ainda pode sair errada.
 - 13 testes de armazenamento com falhas simuladas. Nenhuma mudança nos dados salvos pela 0.1.0.
 
 ## 0.1.0 · 27/12/2026 · MVP Android para Expo Go

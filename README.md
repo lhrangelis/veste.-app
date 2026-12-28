@@ -26,7 +26,7 @@ Conecte computador e celular à mesma rede de confiança. No Expo Go, leia o QR 
 
 ## Limites
 
-O classificador por silhueta tem dez classes de origem. Pode confundir peças dobradas, fotos com pessoas ou fundos irregulares. Cores e remoção de fundo usam processamento de pixels. O ranking é baseado em regras. Os dados ficam no dispositivo, sem cópia remota. A consulta meteorológica é manual e a última previsão salva pode ficar desatualizada.
+O classificador por silhueta tem onze classes, uma delas (bermuda) treinada só com simulações. Pode confundir peças dobradas, roupas claras em fundo claro, fotos com pessoas ou fundos irregulares. Cores e remoção de fundo usam processamento de pixels. O ranking é baseado em regras. Os dados ficam no dispositivo, sem cópia remota. A consulta meteorológica é manual e a última previsão salva pode ficar desatualizada.
 
 ## Desenvolvimento
 

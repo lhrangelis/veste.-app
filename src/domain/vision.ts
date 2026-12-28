@@ -1,4 +1,4 @@
-// Rede 576 → 96 → 10. A escala fixa reduz o tamanho dos pesos no pacote.
+// Rede 576 → 128 → 11. A escala fixa reduz o tamanho dos pesos no pacote.
 
 const names = [
   "Camiseta",
@@ -11,8 +11,9 @@ const names = [
   "Tênis",
   "Bolsa",
   "Bota",
+  "Bermuda",
 ];
-const kinds = [0, 1, 2, 3, 2, 4, 0, 4, 5, 4];
+const kinds = [0, 1, 2, 3, 2, 4, 0, 4, 5, 4, 1];
 export function recognize(
   rgb: Uint8Array,
   w: number,

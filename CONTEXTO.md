@@ -79,7 +79,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 **Dados persistidos.** A chave `veste-v1` guarda nome, itens sem fotos, contexto, histórico e instante de atualização. Fotos ficam em `photo:<id>` como data URI. Histórico usa IDs, data e ação `use`, `fav`, `no` ou `plan`. A exclusão de uma peça também remove os registros de looks que contêm seu ID. Muitos atributos são índices numéricos. **Não reordenar listas de categoria, situação, estilo ou ocasião sem migração**, pois isso pode mudar o significado dos dados existentes.
 
-**Fotos e IA.** Imagem salva com até 544 px no maior lado, miniatura de análise com até 112 px, silhueta normalizada em 24 × 24 e rede densa 576 → 96 → 10. As dez classes alimentam seis grupos de uso. A cor vem de histograma e o recorte usa contraste com as bordas. O treinamento usa Fashion-MNIST, com [licença incluída](docs/LICENSE-Fashion-MNIST.txt). O modelo já está no Git. Rodar o treino novamente baixa o conjunto público e sobrescreve os pesos.
+**Fotos e IA.** Imagem salva com até 544 px no maior lado, miniatura de análise com até 112 px, silhueta normalizada em 24 × 24 e rede densa 576 → 128 → 11. As onze classes, incluindo bermuda simulada, alimentam seis grupos de uso. A cor vem de histograma e o recorte usa contraste com as bordas. O treinamento usa Fashion-MNIST, com [licença incluída](docs/LICENSE-Fashion-MNIST.txt). O modelo já está no Git. Rodar o treino novamente baixa o conjunto público e sobrescreve os pesos.
 
 **Clima.** A consulta envia o nome da cidade ao geocodificador e as coordenadas do município à previsão. Usa o primeiro resultado brasileiro, fuso local, próxima ocorrência da hora inicial e maior probabilidade de chuva no intervalo. Horas iguais significam 24 h. Prazo de 12 s por requisição. O contexto inicial é um exemplo manual de 23 °C, mínima de 17 °C e 10% de chuva. Confirmar licença, limites e privacidade antes de exploração comercial.
 
@@ -120,12 +120,12 @@ python scripts/capturas.py
 
 | Verificação | Resultado registrado |
 | --- | --- |
-| Testes, TypeScript e ESLint | Em 28/12, 21/21 (8 de domínio e 13 de armazenamento), tipagem e lint passaram |
+| Testes, TypeScript e ESLint | Em 28/12, 23/23 (10 de domínio e visão, 13 de armazenamento), tipagem e lint passaram |
 | Expo | Na rodada de implementação, dependências compatíveis, Expo Doctor 20/20 e exportações Android Hermes e web concluídas. Metro respondeu ao manifesto e ao pedido do bundle Android |
 | Testes de domínio | Base incompleta e peça única, indisponibilidade e fixação, diversidade, camada térmica, chuva/cor/formalidade, rejeição e repetição, madrugada e foto sem contraste |
 | Integração externa | O adaptador consultou Curitiba das 20h à 1h com resposta real. O teste automatizado de intervalo usa dados fixos |
 | Navegador | Chrome 390 × 844, cadastro e revisão de seis fotos sintéticas, grade, ocasião, favoritos, ajustes, registro de uso, agenda e reabertura após recarga. Favicon web ausente |
-| Modelo | 60 mil imagens de treino e 10 mil de teste Fashion-MNIST. Acerto de 87,75% nos dez rótulos e 93,75% nos seis grupos em dados padronizados |
+| Modelo | Treinado de novo em 28/12 com espelhos, inclinações, pares de calçado e bermudas simuladas. 93,67% nos seis grupos do teste padrão, contra 92,69% do modelo 0.1.0 na mesma medição. Detalhes em [QA](docs/qa/android.md). Não mede desempenho em fotos reais |
 | Fotos do protótipo | Acertou quatro de seis grupos inicialmente e cinco de seis após ajuste de contraste na mesma amostra. A camiseta branca melhorou. Calça dobrada virou camisa. A amostra foi usada no ajuste e não mede desempenho em fotos reais |
 | Android físico | **Ainda não testado.** Permissões, câmera real, SQLite nativo, estabilidade e velocidade no aparelho continuam em aberto |
 
@@ -170,7 +170,7 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 | --- | --- | --- |
 | P0 · Corrigido em 28/12, falta aparelho | Uma foto ausente impedia abrir o perfil inteiro | A peça abre como “Sem foto” e pode ser fotografada de novo. Coberto por testes e conferido no Chrome. Confirmar no SQLite do Android |
 | P0 · Corrigido em 28/12, falta aparelho | A tela mudava antes da conclusão de `save()` | A tela espera a gravação, avisa a falha e permite repetir. Falhas desfazem a foto e exclusões interrompidas terminam depois. Testar falta real de espaço e fechamento forçado no Android |
-| P1 · Observado | Calça dobrada confundida com camisa. Silhuetas próximas e baixo contraste prejudicam classificação e recorte | Orientar a abrir a peça, medir correções em amostra independente e testar abstenção em caso de baixa confiança. Manter edição manual |
+| P1 · Observado | Calça dobrada e bermuda branca em fundo claro ainda são confundidas. Na bermuda, o contorno já chega errado ao modelo. Calçado com bico à direita foi corrigido em 28/12 | Melhorar o contorno de peças claras, orientar a abrir a peça com margem e pedir a categoria quando o contorno não for confiável. Medir em fotos reais independentes. Manter edição manual |
 | P1 · Limite atual | A previsão salva pode ficar velha e o primeiro município pode ser homônimo | Mostrar data de consulta, validade e UF, permitir escolha entre cidades e oferecer atualização sem sobrescrever valores manuais |
 | P1 · Risco em código | Todas as imagens são carregadas em memória. O catálogo cresce em base64 | Medir 10, 50 e 100 peças em aparelho de entrada. Avaliar miniaturas, arquivos locais, grade virtualizada e migração reversível |
 | P1 · Risco em código | Bloqueio usa busca parcial sem acentos. Termos curtos podem excluir itens indevidos | Testar “lã” e “blazer”, cores compostas e plurais. Oferecer bloqueios por atributo ou palavra inteira |

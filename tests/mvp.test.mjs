@@ -101,6 +101,60 @@ test("sem fundo distinguível solicita revisão e pesos têm dimensões corretas
   assert.equal(recognize(new Uint8Array(32 * 32 * 4), 32, 32, model), null);
   assert.deepEqual(
     model.map((x) => x.length),
-    [576 * 96, 96, 96 * 10, 10],
+    [576 * 128, 128, 128 * 11, 11],
   );
+});
+// Desenha uma silhueta escura em fundo branco, com 112 × 112 pontos.
+function drawing(points, mirror = false) {
+  const size = 112;
+  const rgba = new Uint8Array(size * size * 4).fill(255);
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const px = mirror ? size - 1 - x : x;
+      let inside = false;
+      points.forEach(([ax, ay], i) => {
+        const [bx, by] = points.at(i - 1);
+        if (ay > y !== by > y && px < ((bx - ax) * (y - ay)) / (by - ay) + ax)
+          inside = !inside;
+      });
+      if (inside) rgba.set([40, 60, 120], (y * size + x) * 4);
+    }
+  return recognize(rgba, size, size, model);
+}
+test("reconhece calçado com o bico para os dois lados", () => {
+  const shoe = [
+    [6, 80],
+    [8, 64],
+    [40, 54],
+    [62, 34],
+    [72, 40],
+    [92, 38],
+    [102, 32],
+    [106, 80],
+  ];
+  assert.equal(drawing(shoe).category, 4);
+  assert.equal(drawing(shoe, true).category, 4);
+});
+test("reconhece bermuda e calça como parte de baixo", () => {
+  const shorts = [
+    [28, 22],
+    [84, 22],
+    [96, 82],
+    [61, 86],
+    [56, 48],
+    [51, 86],
+    [16, 82],
+  ];
+  const pants = [
+    [38, 8],
+    [74, 8],
+    [79, 104],
+    [61, 104],
+    [56, 38],
+    [51, 104],
+    [33, 104],
+  ];
+  assert.equal(drawing(shorts).name, "Bermuda");
+  assert.equal(drawing(shorts).category, 1);
+  assert.equal(drawing(pants).category, 1);
 });
