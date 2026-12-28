@@ -1,0 +1,10 @@
+# Documentação do Veste.
+
+- [Executar no Android e configurar APK](execucao/android.md)
+- [Decisões de arquitetura e tratamento dos dados](arquitetura.md)
+- [Testes, resultados e roteiro no aparelho](qa/android.md)
+- [Capturas da versão 0.1.0](telas/v0.1.0)
+- [Proposta original e simulação](historico/prototipo/Veste.md)
+- [Histórico de implementação](historico/v0.1.0.md) e [changelog](../CHANGELOG.md)
+
+A proposta descreve a visão do produto. Para saber o que está entregue, confira o changelog. A cada versão, atualizar README, CHANGELOG, histórico, roteiro de QA, versão em package.json e app.json e versionCode Android. Salvar imagens novas em docs/telas/vX.Y.Z sem sobrescrever registros anteriores. Criar a tag após os testes.

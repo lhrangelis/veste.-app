@@ -1,5 +1,33 @@
-# Veste.
+# Veste. · Android 0.1.0
 
-Seu armário, novas combinações. Aplicativo Android em desenvolvimento.
+Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
-[Proposta e telas originais](docs/historico/prototipo/Veste.md) · [Versões](CHANGELOG.md)
+[Documentação](docs/README.md) · [Versões](CHANGELOG.md) · [Teste Android](docs/qa/android.md) · [Todas as telas](docs/telas/v0.1.0)
+
+<img src="docs/telas/v0.1.0/04-inicio.png" alt="Look do Dia" width="30%"> <img src="docs/telas/v0.1.0/05-armario.png" alt="Guarda-roupa" width="30%"> <img src="docs/telas/v0.1.0/06-contexto.png" alt="Ocasião" width="30%">
+
+Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
+
+## Testar com Expo Go
+
+Use Node.js 24, npm e Expo Go Android compatível com SDK 58. No Windows, abra **Iniciar.cmd**. Para instalação manual na raiz do clone, execute:
+
+```sh
+npm ci
+npm start
+```
+
+Conecte computador e celular à mesma rede de confiança. No Expo Go, leia o QR do terminal. Use **Previa.cmd** ou `npm run web` para a prévia no computador. Os dados da web são separados dos do celular.
+
+1. Crie um perfil local e escolha preferências. Não há login remoto.
+2. Fotografe uma camiseta, uma calça aberta e um calçado, ou um vestido e um calçado. Use fundo contrastante e deixe as bordas livres. Revise tipo, cor, aquecimento e recorte.
+3. Abra **Montar look**, defina ocasião, cidade e horários, toque em **Consultar previsão** e confira a cidade retornada. Sem internet, preencha saída, mínima e chuva. Toque em **Ver combinações**.
+4. Adicione mais peças para variar. Fixe, troque, avalie e registre o uso. Em Planejamento, informe uma data. A agenda salva a combinação atual, sem refazer a previsão para o futuro.
+
+## Limites
+
+O classificador por silhueta tem dez classes de origem. Pode confundir peças dobradas, fotos com pessoas ou fundos irregulares. Cores e remoção de fundo usam processamento de pixels. O ranking é baseado em regras. Os dados ficam no dispositivo, sem cópia remota. A consulta meteorológica é manual e a última previsão salva pode ficar desatualizada.
+
+## Desenvolvimento
+
+`npm test`, `npm run typecheck`, `npm run lint`, `npx expo-doctor` e `npx expo export --platform android`. Ver [build e configuração](docs/execucao/android.md) antes de usar EAS.
