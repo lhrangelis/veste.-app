@@ -2,7 +2,6 @@ import React, { useEffect, useState, useRef, useMemo } from "react";
 import {
   View,
   Text,
-  Image,
   ScrollView,
   Pressable,
   Platform,
@@ -25,6 +24,7 @@ import {
   Field,
   Choices,
   Flat,
+  Photo,
   green,
   pale,
   cream,
@@ -86,6 +86,7 @@ export default function Home() {
     [name, setName] = useState(""),
     [date, setDate] = useState(today());
   const [photoPair, pair] = useState<string[]>([]);
+  const saving = useRef(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const { ctx, items, history } = db;
   function go(n: number) {
@@ -99,14 +100,32 @@ export default function Home() {
       setName(db.name);
     }
   }
-  function persist(change: Partial<Data>, added?: Item, removed?: string[]) {
-    const next = { ...db, ...change };
-    setDb(next);
-    save(next, added, removed).catch(() =>
-      fail(
-        "Falha ao salvar no dispositivo. Confira o espaço livre antes de fechar.",
-      ),
-    );
+  // A tela só muda depois da gravação. Em caso de falha, tudo continua como
+  // estava, inclusive o formulário, e basta repetir a ação.
+  async function persist(
+    change: Partial<Data>,
+    added?: Item,
+    removed?: string[],
+  ) {
+    if (saving.current) return false;
+    saving.current = true;
+    const slow = setTimeout(() => setBusy("Salvando…"), 300);
+    try {
+      const next = { ...db, ...change };
+      await save(next, added, removed);
+      setDb(next);
+      note("");
+      return true;
+    } catch {
+      note(
+        "Não foi possível salvar e nada foi alterado. Confira o espaço livre no aparelho e tente de novo.",
+      );
+      return false;
+    } finally {
+      clearTimeout(slow);
+      setBusy("");
+      saving.current = false;
+    }
   }
   useEffect(() => {
     read()
@@ -145,7 +164,7 @@ export default function Home() {
   const favorite = history.some(
     (r) => r.action === "fav" && key(r.ids) === key(ids),
   );
-  function mark(action: RecordLook["action"]) {
+  async function mark(action: RecordLook["action"]) {
     if (!ids.length) return;
     if (action === "plan") {
       const [d, m, y] = date.split("/").map(Number),
@@ -169,11 +188,12 @@ export default function Home() {
         ),
     );
     const remove = action === "fav" && favorite;
-    persist({
+    const ok = await persist({
       history: remove
         ? old
         : [{ action, ids, date: action === "plan" ? date : today() }, ...old],
     });
+    if (!ok) return;
     if (action !== "no") swap(pieces);
     else {
       swap(null);
@@ -195,7 +215,11 @@ export default function Home() {
     swap(null);
     select(0);
   }
-  async function capture(camera: boolean, restored?: picker.ImagePickerResult) {
+  async function capture(
+    camera: boolean,
+    restored?: picker.ImagePickerResult,
+    target?: Item,
+  ) {
     try {
       if (
         !restored &&
@@ -223,6 +247,12 @@ export default function Home() {
       setBusy("Analisando no aparelho…");
       const { photo, guess, cut } = await analyze(result.assets[0]);
       pair(cut ? [photo, cut] : []);
+      if (target) {
+        edit({ ...target, photo: cut || photo });
+        go(6);
+        note("Confira a nova foto e toque em Salvar peça.");
+        return;
+      }
       edit({
         id: Date.now().toString(),
         photo: cut || photo,
@@ -257,7 +287,10 @@ export default function Home() {
         })
         .catch(() => note("Selecione novamente a foto."));
   }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
-  function saveItem(again: boolean) {
+  // Uma foto nova, inclusive de peça já cadastrada, precisa ir para o disco.
+  const newPhoto = (x: Item) =>
+    items.find((i) => i.id === x.id)?.photo === x.photo ? undefined : x;
+  async function saveItem(again: boolean) {
     if (!draft) return;
     if (!draft.name.trim() || draft.category < 0) {
       note("Informe nome e categoria.");
@@ -265,23 +298,24 @@ export default function Home() {
       return;
     }
     const exists = items.some((x) => x.id === draft.id);
-    persist(
+    const ok = await persist(
       {
         items: exists
           ? items.map((x) => (x.id === draft.id ? draft : x))
           : [draft, ...items],
         ctx: draft.status && draft.id === ctx.lock ? { ...ctx, lock: "" } : ctx,
       },
-      exists ? undefined : draft,
+      newPhoto(draft),
     );
+    if (!ok) return;
     reset();
     filterBy(0);
     find("");
     go(again ? 5 : 1);
     note("Peça salva.");
   }
-  function removeItem(x: Item) {
-    persist(
+  async function removeItem(x: Item) {
+    const ok = await persist(
       {
         items: items.filter((i) => i.id !== x.id),
         history: history.filter((r) => !r.ids.includes(x.id)),
@@ -290,6 +324,7 @@ export default function Home() {
       undefined,
       [x.id],
     );
+    if (!ok) return;
     reset();
     go(1);
   }
@@ -333,7 +368,7 @@ export default function Home() {
         note("Confira as temperaturas, a mínima e a chuva entre 0 e 100%.");
         return;
       }
-      persist({ ctx: next, updated: Date.now() });
+      if (!(await persist({ ctx: next, updated: Date.now() }))) return;
       reset();
       go(0);
     }
@@ -418,11 +453,6 @@ export default function Home() {
               />
             ) : null}
           </View>
-          {!!error && (
-            <Text role="alert" style={s.body}>
-              {error}
-            </Text>
-          )}
           {page === 0 && (
             <>
               {top(
@@ -549,11 +579,11 @@ export default function Home() {
               {history.some((r) => r.action === "no") && (
                 <Btn
                   text="Limpar recusas"
-                  on={() => {
-                    persist({
+                  on={async () => {
+                    const ok = await persist({
                       history: history.filter((r) => r.action !== "no"),
                     });
-                    reset();
+                    if (ok) reset();
                   }}
                 />
               )}
@@ -592,11 +622,7 @@ export default function Home() {
                       go(6);
                     }}
                   >
-                    <Image
-                      source={{ uri: x.photo }}
-                      style={s.photo}
-                      resizeMode="contain"
-                    />
+                    <Photo piece={x} style={s.photo} />
                     <Text style={s.label}>
                       {x.name}
                       {x.liked ? " ♥" : ""}
@@ -647,11 +673,30 @@ export default function Home() {
           {page === 6 && draft && (
             <>
               {top("Revisar peça")}
-              <Image
-                source={{ uri: draft.photo }}
+              <Photo
+                piece={draft}
                 style={[s.photo, { maxHeight: 240, alignSelf: "center" }]}
-                resizeMode="contain"
               />
+              {!draft.photo && (
+                <>
+                  <Text style={s.body}>
+                    A foto desta peça não foi encontrada no aparelho. Os outros
+                    dados continuam salvos.
+                  </Text>
+                  <View style={s.wrap}>
+                    <Btn
+                      text="Fotografar de novo"
+                      icon="camera"
+                      on={() => capture(true, undefined, draft)}
+                    />
+                    <Btn
+                      text="Escolher da galeria"
+                      icon="image"
+                      on={() => capture(false, undefined, draft)}
+                    />
+                  </View>
+                </>
+              )}
               {photoPair.length > 0 && (
                 <Btn
                   text={
@@ -732,14 +777,18 @@ export default function Home() {
                   {!draft.status && (
                     <Btn
                       text="Quero usar esta peça"
-                      on={() => {
+                      on={async () => {
                         if (!draft.name.trim()) return;
-                        persist({
-                          ctx: { ...ctx, lock: draft.id },
-                          items: items.map((x) =>
-                            x.id === draft.id ? draft : x,
-                          ),
-                        });
+                        const ok = await persist(
+                          {
+                            ctx: { ...ctx, lock: draft.id },
+                            items: items.map((x) =>
+                              x.id === draft.id ? draft : x,
+                            ),
+                          },
+                          newPhoto(draft),
+                        );
+                        if (!ok) return;
                         reset();
                         go(0);
                       }}
@@ -867,12 +916,12 @@ export default function Home() {
               <Btn
                 kind="primary"
                 text={db.name ? "Salvar preferências" : "Criar perfil"}
-                on={() => {
+                on={async () => {
                   if (!name.trim()) {
                     note("Preencha seu nome.");
                     return;
                   }
-                  persist({ name: name.trim(), ctx: c });
+                  if (!(await persist({ name: name.trim(), ctx: c }))) return;
                   reset();
                   go(db.name ? 0 : 5);
                 }}
@@ -890,13 +939,14 @@ export default function Home() {
                         : "Apagar perfil e fotos"
                     }
                     icon="trash"
-                    on={() => {
+                    on={async () => {
                       if (!confirm) return ask(true);
-                      persist(
+                      const ok = await persist(
                         clean,
                         undefined,
                         items.map((x) => x.id),
                       );
+                      if (!ok) return;
                       setC(clean.ctx);
                       setName("");
                       edit(null);
@@ -921,9 +971,9 @@ export default function Home() {
                   {p.id === ctx.lock ? (
                     <Btn
                       text="Desafixar"
-                      on={() => {
-                        persist({ ctx: { ...ctx, lock: "" } });
-                        swap(pieces);
+                      on={async () => {
+                        if (await persist({ ctx: { ...ctx, lock: "" } }))
+                          swap(pieces);
                       }}
                     />
                   ) : (
@@ -957,9 +1007,9 @@ export default function Home() {
                       <Btn
                         kind="link"
                         text="Fixar"
-                        on={() => {
-                          persist({ ctx: { ...ctx, lock: p.id } });
-                          swap(pieces);
+                        on={async () => {
+                          if (await persist({ ctx: { ...ctx, lock: p.id } }))
+                            swap(pieces);
                         }}
                       />
                     </View>
@@ -1023,8 +1073,9 @@ export default function Home() {
                       {ok ? (
                         <Btn
                           text="Abrir look"
-                          on={() => {
-                            persist({ ctx: { ...ctx, lock: "" } });
+                          on={async () => {
+                            if (!(await persist({ ctx: { ...ctx, lock: "" } })))
+                              return;
                             swap(outfit);
                             go(0);
                           }}

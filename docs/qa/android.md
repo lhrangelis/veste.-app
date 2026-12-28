@@ -10,6 +10,11 @@
 
 Para refazer as imagens com Chrome instalado e Python com Playwright, rode `npx expo export --platform web --output-dir .cache/web` e `python scripts/capturas.py`. O script usa o protótipo histórico, inicia servidor local temporário e sobrescreve os prints de 0.1.0. Atualize o destino para novas versões.
 
+### Correções de armazenamento, 28/12/2026, ainda sem versão
+
+- 21 testes em `npm test`, sendo 13 de armazenamento. Antes da correção, 7 dos 12 testes iniciais falhavam. TypeScript, ESLint e exportações web e Android concluídos.
+- Chrome em 390 × 844 com falhas injetadas no localStorage: perfil, cadastro, favorito e exclusão com gravação recusada e repetida; foto apagada, abertura, reparo pela galeria e recarga; exclusão interrompida e concluída ao reabrir. SQLite nativo e falta real de espaço não foram testados.
+
 ## Pendente em Android físico
 
 - [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
@@ -18,4 +23,5 @@ Para refazer as imagens com Chrome instalado e Python com Playwright, rode `npx 
 - [ ] Reativar, fixar um item, trocar outro e confirmar que o fixado permanece. Confirmar bloqueio de cor e rejeição.
 - [ ] Consultar cidade e revisar data, previsão e chuva. Com rede ausente, testar os campos manuais após o app estar aberto.
 - [ ] Validar navegação com botão voltar, TalkBack, fonte ampliada, pouca memória, rotação da câmera e interrupção durante captura.
+- [ ] Com pouco espaço livre, tentar salvar uma peça. Esperado: aviso, formulário mantido e nova tentativa após liberar espaço.
 - [ ] Em perfil descartável, excluir peça e conta. Verificar se os dados continuam ausentes após reinício.

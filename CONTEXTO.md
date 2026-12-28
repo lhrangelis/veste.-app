@@ -1,6 +1,6 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 27/12/2026 · MVP v0.1.0 · Android primeiro · Português brasileiro**
+**Atualização em 28/12/2026 · MVP v0.1.0 · Android primeiro · Português brasileiro**
 
 > **Onde paramos** — Luís ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota.
 
@@ -73,8 +73,8 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | [src/domain/vision.ts](src/domain/vision.ts) e [assets/model.json](assets/model.json) | Inferência local e pesos quantizados. Sem chave de IA |
 | [src/backend/photo.ts](src/backend/photo.ts) | Redimensionamento, miniatura, análise e recorte. Executado no cliente |
 | [src/backend/weather.ts](src/backend/weather.ts) | Geocodificação e previsão horária Open-Meteo, inclusive virada do dia |
-| [src/state/data.ts](src/state/data.ts), [Android](src/state/storage.native.ts) e [web](src/state/storage.ts) | Leitura, gravação em fila, SQLite KV nativo e AsyncStorage na web |
-| [tests/mvp.test.mjs](tests/mvp.test.mjs) | Testes de domínio com o executor do Node |
+| [src/state/store.ts](src/state/store.ts), [data.ts](src/state/data.ts), [Android](src/state/storage.native.ts) e [web](src/state/storage.ts) | Leitura tolerante a foto ausente, gravação em fila com reversão, SQLite KV nativo e AsyncStorage na web |
+| [tests/mvp.test.mjs](tests/mvp.test.mjs) e [tests/state.test.mjs](tests/state.test.mjs) | Testes de domínio e de armazenamento com falhas simuladas, com o executor do Node |
 | [scripts/treinar.py](scripts/treinar.py) e [scripts/capturas.py](scripts/capturas.py) | Ferramentas de treinamento e geração de capturas para QA |
 
 **Dados persistidos.** A chave `veste-v1` guarda nome, itens sem fotos, contexto, histórico e instante de atualização. Fotos ficam em `photo:<id>` como data URI. Histórico usa IDs, data e ação `use`, `fav`, `no` ou `plan`. A exclusão de uma peça também remove os registros de looks que contêm seu ID. Muitos atributos são índices numéricos. **Não reordenar listas de categoria, situação, estilo ou ocasião sem migração**, pois isso pode mudar o significado dos dados existentes.
@@ -120,7 +120,7 @@ python scripts/capturas.py
 
 | Verificação | Resultado registrado |
 | --- | --- |
-| Testes, TypeScript e ESLint | 8/8, tipagem e lint passaram novamente ao preparar este documento |
+| Testes, TypeScript e ESLint | Em 28/12, 21/21 (8 de domínio e 13 de armazenamento), tipagem e lint passaram |
 | Expo | Na rodada de implementação, dependências compatíveis, Expo Doctor 20/20 e exportações Android Hermes e web concluídas. Metro respondeu ao manifesto e ao pedido do bundle Android |
 | Testes de domínio | Base incompleta e peça única, indisponibilidade e fixação, diversidade, camada térmica, chuva/cor/formalidade, rejeição e repetição, madrugada e foto sem contraste |
 | Integração externa | O adaptador consultou Curitiba das 20h à 1h com resposta real. O teste automatizado de intervalo usa dados fixos |
@@ -164,12 +164,12 @@ Correção, commit e resultado do reteste:
 
 ## 8. Correções e riscos em ordem de prioridade
 
-A classificação abaixo separa o que foi observado do que foi identificado em leitura de código. As sugestões ainda não foram implementadas neste registro.
+A classificação abaixo separa o que foi observado do que foi identificado em leitura de código. Salvo indicação na tabela, as sugestões ainda não foram implementadas.
 
 | Prioridade e evidência | Problema | Próxima ação e critério de conclusão |
 | --- | --- | --- |
-| P0 · Risco em código | Em `read()`, uma foto ausente lança erro e impede a leitura do restante do perfil | Simular uma chave ausente. Abrir os demais itens, marcar o afetado para reparo e permitir nova foto sem apagar o armário |
-| P0 · Risco em código | A tela atualiza antes da conclusão de `save()`. Gravação de foto, metadados e remoção ocorrem separadamente | Simular falta de espaço e fechamento inesperado. Exibir sucesso só após persistência, permitir repetir e recuperar estado sem deixar registros quebrados |
+| P0 · Corrigido em 28/12, falta aparelho | Uma foto ausente impedia abrir o perfil inteiro | A peça abre como “Sem foto” e pode ser fotografada de novo. Coberto por testes e conferido no Chrome. Confirmar no SQLite do Android |
+| P0 · Corrigido em 28/12, falta aparelho | A tela mudava antes da conclusão de `save()` | A tela espera a gravação, avisa a falha e permite repetir. Falhas desfazem a foto e exclusões interrompidas terminam depois. Testar falta real de espaço e fechamento forçado no Android |
 | P1 · Observado | Calça dobrada confundida com camisa. Silhuetas próximas e baixo contraste prejudicam classificação e recorte | Orientar a abrir a peça, medir correções em amostra independente e testar abstenção em caso de baixa confiança. Manter edição manual |
 | P1 · Limite atual | A previsão salva pode ficar velha e o primeiro município pode ser homônimo | Mostrar data de consulta, validade e UF, permitir escolha entre cidades e oferecer atualização sem sobrescrever valores manuais |
 | P1 · Risco em código | Todas as imagens são carregadas em memória. O catálogo cresce em base64 | Medir 10, 50 e 100 peças em aparelho de entrada. Avaliar miniaturas, arquivos locais, grade virtualizada e migração reversível |
@@ -177,7 +177,7 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 | P1 · Teste pendente | Mudança de disponibilidade, troca, fixação e reabertura de favoritos têm validações em pontos diferentes | Centralizar validação dos IDs e adicionar testes de integração para edição, exclusão, troca e reabertura |
 | P2 · Manutenção | Grande parte da interface está em `src/app/index.tsx` e o script de prints fixa a versão | Extrair telas e lógica gradualmente, parametrizar saída das capturas, manter comparações visuais e criar ícone próprio e favicon |
 
-**Se o celular ainda não estiver disponível**, começar por testes com armazenamento falso para as duas linhas P0. Preservar o formato existente e documentar migração antes de alterá-lo. Nunca limpar dados reais como estratégia de recuperação.
+**Se o celular ainda não estiver disponível**, seguir pelas linhas P1 que não dependem de aparelho. Preservar o formato existente e documentar migração antes de alterá-lo. O campo opcional `trash`, acrescentado em 28/12, não exige migração. Nunca limpar dados reais como estratégia de recuperação.
 
 ## 9. Ideias de evolução, ainda sem compromisso de prazo
 

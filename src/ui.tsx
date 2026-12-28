@@ -7,6 +7,9 @@ import {
   TextInput,
   StyleSheet,
   Platform,
+  type ImageStyle,
+  type StyleProp,
+  type ViewStyle,
 } from "react-native";
 import Feather from "@expo/vector-icons/Feather";
 import type { Item } from "./domain/looks";
@@ -202,6 +205,37 @@ export function Choices({
     </View>
   );
 }
+export function Photo({
+  piece,
+  style,
+}: {
+  piece: Item;
+  style: StyleProp<ImageStyle & ViewStyle>;
+}) {
+  if (piece.photo)
+    return (
+      <Image
+        accessible
+        accessibilityLabel={piece.name}
+        source={{ uri: piece.photo }}
+        style={style}
+        resizeMode="contain"
+      />
+    );
+  return (
+    <View
+      accessible
+      accessibilityLabel={piece.name + ", sem foto"}
+      style={[
+        style,
+        { alignItems: "center", justifyContent: "center", gap: 6 },
+      ]}
+    >
+      <Feather name="camera-off" size={24} color={green} />
+      <Text style={s.note}>Sem foto</Text>
+    </View>
+  );
+}
 export function Flat({
   pieces,
   small = false,
@@ -222,12 +256,9 @@ export function Flat({
       }}
     >
       {pieces.map((x, i) => (
-        <Image
+        <Photo
           key={x.id}
-          accessible
-          accessibilityLabel={x.name}
-          resizeMode="contain"
-          source={{ uri: x.photo }}
+          piece={x}
           style={{
             width: i < 2 ? "49%" : pieces.length === 5 ? "32%" : "43%",
             aspectRatio: small ? 1.6 : i < 2 ? 1.1 : 1.3,
