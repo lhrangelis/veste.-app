@@ -1,0 +1,1125 @@
+import React, { useEffect, useState, useRef, useMemo } from "react";
+import {
+  View,
+  Text,
+  Image,
+  ScrollView,
+  Pressable,
+  Platform,
+  ActivityIndicator,
+  BackHandler,
+  KeyboardAvoidingView,
+  Linking,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
+import {
+  useFonts,
+  DMSerifDisplay_400Regular,
+} from "@expo-google-fonts/dm-serif-display";
+import Feather from "@expo/vector-icons/Feather";
+import * as picker from "expo-image-picker";
+import {
+  s,
+  Btn,
+  Field,
+  Choices,
+  Flat,
+  green,
+  pale,
+  cream,
+  type Icon,
+} from "../ui";
+import {
+  categories,
+  statuses,
+  styles,
+  events,
+  rank,
+  key,
+  normalized,
+  type Item,
+  type Context,
+  type RecordLook,
+} from "../domain/looks";
+import { clean, read, save, type Data } from "../state/data";
+import { analyze } from "../backend/photo";
+import { forecast } from "../backend/weather";
+
+const tabs = [
+  "Início",
+  "Guarda-roupa",
+  "Montar look",
+  "Planejamento",
+  "Perfil",
+];
+const icons: Icon[] = ["home", "grid", "plus", "calendar", "user"];
+const formal = ["Casual", "Arrumado", "Formal"];
+function today() {
+  const d = new Date();
+  return [d.getDate(), d.getMonth() + 1, d.getFullYear()]
+    .map((n) => String(n).padStart(2, "0"))
+    .join("/");
+}
+const hour = (h: number) => String(h).padStart(2, "0") + "h";
+const fresh = (c: Context) =>
+  [c.start, c.end, c.temp, c.low, c.rain].map(String);
+export default function Home() {
+  const [fonts, fontError] = useFonts({
+    Display: DMSerifDisplay_400Regular,
+    ...Feather.font,
+  });
+  const [db, setDb] = useState<Data>(clean),
+    [ready, setReady] = useState(false),
+    [page, setPage] = useState(0);
+  const [draft, edit] = useState<Item | null>(null),
+    [msg, note] = useState(""),
+    [busy, setBusy] = useState(""),
+    [error, fail] = useState(""),
+    [confirm, ask] = useState(false);
+  const [search, find] = useState(""),
+    [filter, filterBy] = useState(0),
+    [index, select] = useState(0),
+    [custom, swap] = useState<Item[] | null>(null);
+  const [c, setC] = useState(clean.ctx),
+    [nums, setNums] = useState(fresh(c)),
+    [name, setName] = useState(""),
+    [date, setDate] = useState(today());
+  const [photoPair, pair] = useState<string[]>([]);
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const { ctx, items, history } = db;
+  function go(n: number) {
+    setPage(n);
+    ask(false);
+    note("");
+    scroll.current?.scrollTo({ y: 0, animated: false });
+    if (n === 2 || n === 4) {
+      setC(ctx);
+      setNums(fresh(ctx));
+      setName(db.name);
+    }
+  }
+  function persist(change: Partial<Data>, added?: Item, removed?: string[]) {
+    const next = { ...db, ...change };
+    setDb(next);
+    save(next, added, removed).catch(() =>
+      fail(
+        "Falha ao salvar no dispositivo. Confira o espaço livre antes de fechar.",
+      ),
+    );
+  }
+  useEffect(() => {
+    read()
+      .then((data) => {
+        setDb(data);
+        setName(data.name);
+        setC(data.ctx);
+        setNums(fresh(data.ctx));
+        setReady(true);
+        if (!data.name) setPage(4);
+      })
+      .catch(() => fail("Não consegui abrir os dados locais. Reinicie o app."));
+  }, []);
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (busy) return true;
+      if (!page || !db.name) return false;
+      setPage(page === 5 || page === 6 ? 1 : 0);
+      ask(false);
+      note("");
+      return true;
+    });
+    return () => sub.remove();
+  }, [page, busy, db.name]);
+  const { looks, message } = useMemo(
+    () => rank(items, ctx, history),
+    [items, ctx, history],
+  );
+  const look = looks[index % Math.max(1, looks.length)];
+  const pieces = custom?.every((p) =>
+    items.some((x) => x.id === p.id && !x.status),
+  )
+    ? custom
+    : look?.pieces || [];
+  const ids = pieces.map((x) => x.id);
+  const favorite = history.some(
+    (r) => r.action === "fav" && key(r.ids) === key(ids),
+  );
+  function mark(action: RecordLook["action"]) {
+    if (!ids.length) return;
+    if (action === "plan") {
+      const [d, m, y] = date.split("/").map(Number),
+        a = new Date(y, m - 1, d);
+      if (
+        !/^\d\d\/\d\d\/\d{4}$/.test(date) ||
+        a.getDate() !== d ||
+        a.getMonth() !== m - 1 ||
+        a.getFullYear() !== y
+      ) {
+        note("Informe uma data válida em DD/MM/AAAA.");
+        return;
+      }
+    }
+    const old = history.filter(
+      (r) =>
+        !(
+          r.action === action &&
+          key(r.ids) === key(ids) &&
+          (action === "fav" || r.date === (action === "plan" ? date : today()))
+        ),
+    );
+    const remove = action === "fav" && favorite;
+    persist({
+      history: remove
+        ? old
+        : [{ action, ids, date: action === "plan" ? date : today() }, ...old],
+    });
+    if (action !== "no") swap(pieces);
+    else {
+      swap(null);
+      select(0);
+    }
+    note(
+      remove
+        ? "Removido dos favoritos."
+        : {
+            use: "Uso registrado hoje.",
+            fav: "Look favoritado.",
+            no: "Look retirado das sugestões.",
+            plan: "Look agendado para " + date + ".",
+          }[action],
+    );
+    scroll.current?.scrollTo({ y: 0 });
+  }
+  function reset() {
+    swap(null);
+    select(0);
+  }
+  async function capture(camera: boolean, restored?: picker.ImagePickerResult) {
+    try {
+      if (
+        !restored &&
+        camera &&
+        Platform.OS !== "web" &&
+        !(await picker.requestCameraPermissionsAsync()).granted
+      ) {
+        note(
+          "Permita a câmera nas configurações ou escolha uma foto da galeria.",
+        );
+        return;
+      }
+      const options: picker.ImagePickerOptions = {
+        mediaTypes: ["images"],
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.9,
+      };
+      const result =
+        restored ??
+        (await (camera
+          ? picker.launchCameraAsync(options)
+          : picker.launchImageLibraryAsync(options)));
+      if (result.canceled) return;
+      setBusy("Analisando no aparelho…");
+      const { photo, guess, cut } = await analyze(result.assets[0]);
+      pair(cut ? [photo, cut] : []);
+      edit({
+        id: Date.now().toString(),
+        photo: cut || photo,
+        name: guess?.name || "",
+        category: guess?.category ?? -1,
+        color: guess?.color || "",
+        style: ctx.style,
+        warm: guess?.category === 2 ? 2 : 1,
+        formal: 0,
+        status: 0,
+        rain: false,
+        liked: false,
+      });
+      go(6);
+      note(
+        guess
+          ? "Sugestão da IA local. Revise a categoria e a cor."
+          : "Não consegui separar a peça do fundo. Preencha os dados abaixo.",
+      );
+    } catch {
+      note("Não foi possível ler a foto. Tente outra imagem ou use a galeria.");
+    } finally {
+      setBusy("");
+    }
+  }
+  useEffect(() => {
+    if (ready && Platform.OS === "android")
+      picker
+        .getPendingResultAsync()
+        .then((r) => {
+          if (r && "assets" in r && !r.canceled) void capture(false, r);
+        })
+        .catch(() => note("Selecione novamente a foto."));
+  }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  function saveItem(again: boolean) {
+    if (!draft) return;
+    if (!draft.name.trim() || draft.category < 0) {
+      note("Informe nome e categoria.");
+      scroll.current?.scrollTo({ y: 0 });
+      return;
+    }
+    const exists = items.some((x) => x.id === draft.id);
+    persist(
+      {
+        items: exists
+          ? items.map((x) => (x.id === draft.id ? draft : x))
+          : [draft, ...items],
+        ctx: draft.status && draft.id === ctx.lock ? { ...ctx, lock: "" } : ctx,
+      },
+      exists ? undefined : draft,
+    );
+    reset();
+    filterBy(0);
+    find("");
+    go(again ? 5 : 1);
+    note("Peça salva.");
+  }
+  function removeItem(x: Item) {
+    persist(
+      {
+        items: items.filter((i) => i.id !== x.id),
+        history: history.filter((r) => !r.ids.includes(x.id)),
+        ctx: ctx.lock === x.id ? { ...ctx, lock: "" } : ctx,
+      },
+      undefined,
+      [x.id],
+    );
+    reset();
+    go(1);
+  }
+  function update(p: Partial<Context>) {
+    setC({ ...c, ...p });
+  }
+  async function applyWeather(online: boolean) {
+    const [start, end, temp, low, rain] = nums.map(Number);
+    if (
+      nums.slice(0, 2).some((v) => !v.trim()) ||
+      ![start, end].every((n) => Number.isInteger(n) && n >= 0 && n <= 23)
+    ) {
+      note("Use horas inteiras de 0 a 23.");
+      return;
+    }
+    const next = { ...c, start, end, temp, low, rain };
+    if (online) {
+      setBusy("Consultando a previsão…");
+      try {
+        const result = { ...next, ...(await forecast(next)) };
+        setC(result);
+        setNums(fresh(result));
+        note("Previsão carregada. Confira a cidade e a data antes de gerar.");
+      } catch {
+        note(
+          "Previsão indisponível. Confira a cidade ou informe os valores manualmente.",
+        );
+      } finally {
+        setBusy("");
+      }
+    } else {
+      if (
+        nums.some((x) => !x.trim()) ||
+        ![temp, low, rain].every(Number.isFinite) ||
+        Math.min(temp, low) < -60 ||
+        Math.max(temp, low) > 60 ||
+        rain < 0 ||
+        rain > 100 ||
+        low > temp
+      ) {
+        note("Confira as temperaturas, a mínima e a chuva entre 0 e 100%.");
+        return;
+      }
+      persist({ ctx: next, updated: Date.now() });
+      reset();
+      go(0);
+    }
+  }
+  if (!ready || (!fonts && !fontError))
+    return (
+      <SafeAreaView style={s.screen}>
+        <Text>{error || "Abrindo o Veste…"}</Text>
+      </SafeAreaView>
+    );
+  const controls = (
+    <>
+      <Choices
+        label="Seu estilo"
+        values={styles}
+        value={c.style}
+        set={(style) => update({ style })}
+      />
+      <Choices
+        label="Como você se sente?"
+        values={["Sinto frio", "Equilíbrio", "Sinto calor"]}
+        value={c.comfort + 1}
+        set={(v) => update({ comfort: v - 1 })}
+      />
+      <Field
+        label="Cor preferida"
+        value={c.color}
+        set={(color) => update({ color })}
+        placeholder="Ex. Azul"
+      />
+      <Field
+        label="Nunca sugerir (nomes ou cores)"
+        value={c.avoid}
+        set={(avoid) => update({ avoid })}
+        placeholder="Ex. Lã, amarelo"
+      />
+    </>
+  );
+  const top = (title: string, meta?: string) => (
+    <View style={{ gap: 7 }}>
+      {meta && <Text style={s.meta}>{meta}</Text>}
+      <Text style={s.title}>{title}</Text>
+    </View>
+  );
+  const filtered = items.filter(
+    (x) =>
+      (filter === 0 || filter === x.category + 1) &&
+      normalized(x.name + " " + x.color + " " + statuses[x.status]).includes(
+        normalized(search),
+      ),
+  );
+  const library =
+    page === 7
+      ? history.filter((r) => r.action === "fav")
+      : history.filter((r) => r.action === "plan" || r.action === "use");
+  const active = [0, 1, 2, 3, 4, 1, 1, 0, 0][page];
+  return (
+    <SafeAreaView style={s.screen}>
+      <StatusBar style="dark" />
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
+        <ScrollView
+          ref={scroll}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{
+            padding: 20,
+            paddingTop: 12,
+            gap: 15,
+            paddingBottom: 42,
+          }}
+        >
+          <View style={s.row}>
+            <Text style={s.brand}>Veste.</Text>
+            {db.name ? (
+              <Btn
+                text={page === 7 ? "Início" : "Favoritos"}
+                icon={page === 7 ? "home" : "heart"}
+                kind="link"
+                on={() => go(page === 7 ? 0 : 7)}
+              />
+            ) : null}
+          </View>
+          {!!error && (
+            <Text role="alert" style={s.body}>
+              {error}
+            </Text>
+          )}
+          {page === 0 && (
+            <>
+              {top(
+                "Look do Dia",
+                (ctx.city || "Clima manual") +
+                  "  ·  " +
+                  hour(ctx.start) +
+                  " → " +
+                  hour(ctx.end),
+              )}
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => go(2)}
+                style={[s.box, s.row]}
+              >
+                <Feather
+                  name={ctx.start >= 18 ? "moon" : "sun"}
+                  size={19}
+                  color={green}
+                />
+                <Text style={s.label}>
+                  {ctx.temp}° · mín. {ctx.low}°
+                </Text>
+                <Text style={s.body}>{events[ctx.event]}</Text>
+                <Feather name="edit-2" size={16} color={green} />
+              </Pressable>
+              {!db.updated ? (
+                <Text style={s.note}>
+                  Clima inicial de exemplo. Toque acima para informar a cidade e
+                  consultar a previsão.
+                </Text>
+              ) : (
+                <Text style={s.note}>
+                  {ctx.source} · chuva {ctx.rain}%
+                  {db.updated > 0
+                    ? " · salvo às " +
+                      new Date(db.updated).toLocaleTimeString("pt-BR", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })
+                    : ""}
+                </Text>
+              )}
+              {pieces.length ? (
+                <>
+                  <Flat pieces={pieces} />
+                  <View style={s.row}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={s.meta}>
+                        {custom
+                          ? "Sua seleção"
+                          : (index % looks.length) +
+                            1 +
+                            " de " +
+                            looks.length +
+                            " sugestões"}
+                      </Text>
+                      <Text style={s.sub}>
+                        {pieces[0].name} + {pieces[1].name}
+                      </Text>
+                    </View>
+                    <Btn
+                      icon="heart"
+                      text={favorite ? "Favorito" : "Favoritar"}
+                      kind={favorite ? "active" : "link"}
+                      on={() => mark("fav")}
+                    />
+                  </View>
+                  <Text style={s.body}>
+                    {custom
+                      ? pieces.map((x) => x.name + " " + x.color).join(" · ")
+                      : look?.reason}
+                  </Text>
+                  <View style={s.wrap}>
+                    <Btn text="Ajustar peças" icon="sliders" on={() => go(8)} />
+                    <Btn text="Usei hoje" icon="check" on={() => mark("use")} />
+                  </View>
+                  {looks.length > 1 && (
+                    <Btn
+                      text="Montar outro look"
+                      kind="primary"
+                      icon="arrow-right"
+                      on={() => {
+                        select((index + 1) % looks.length);
+                        swap(null);
+                        go(0);
+                      }}
+                    />
+                  )}
+                  <View style={s.wrap}>
+                    <Btn
+                      text="Não curti"
+                      icon="thumbs-down"
+                      on={() => mark("no")}
+                    />
+                    <Btn text="Planejar" icon="calendar" on={() => go(3)} />
+                  </View>
+                </>
+              ) : (
+                <>
+                  <View style={s.box}>
+                    <Feather name="camera" size={30} color={green} />
+                    <Text style={s.sub}>Vamos montar seu primeiro look?</Text>
+                    <Text style={s.body}>
+                      {items.length
+                        ? message
+                        : "Comece com uma parte de cima, uma de baixo e um calçado. Ou combine uma peça única com um calçado."}
+                    </Text>
+                  </View>
+                  <Btn
+                    kind="primary"
+                    text="Adicionar peça"
+                    icon="plus"
+                    on={() => go(5)}
+                  />
+                  <Btn text="Revisar guarda-roupa" on={() => go(1)} />
+                </>
+              )}
+              <Btn
+                text="Alterar clima e ocasião"
+                kind="link"
+                on={() => go(2)}
+              />
+              {history.some((r) => r.action === "no") && (
+                <Btn
+                  text="Limpar recusas"
+                  on={() => {
+                    persist({
+                      history: history.filter((r) => r.action !== "no"),
+                    });
+                    reset();
+                  }}
+                />
+              )}
+            </>
+          )}
+          {page === 1 && (
+            <>
+              {top("Guarda-roupa", items.length + " peças cadastradas")}
+              <Btn
+                text="Adicionar peça"
+                kind="primary"
+                icon="plus"
+                on={() => go(5)}
+              />
+              <Field
+                label="Buscar"
+                placeholder="Nome, cor ou situação"
+                value={search}
+                set={find}
+              />
+              <Choices
+                label=""
+                values={["Tudo", ...categories]}
+                value={filter}
+                set={filterBy}
+              />
+              <View style={s.wrap}>
+                {filtered.map((x) => (
+                  <Pressable
+                    accessibilityRole="button"
+                    key={x.id}
+                    style={s.card}
+                    onPress={() => {
+                      pair([]);
+                      edit(x);
+                      go(6);
+                    }}
+                  >
+                    <Image
+                      source={{ uri: x.photo }}
+                      style={s.photo}
+                      resizeMode="contain"
+                    />
+                    <Text style={s.label}>
+                      {x.name}
+                      {x.liked ? " ♥" : ""}
+                    </Text>
+                    <Text style={s.note}>
+                      {x.color} · {statuses[x.status]}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+              {!filtered.length && (
+                <Text style={s.body}>Nenhuma peça aqui ainda.</Text>
+              )}
+            </>
+          )}
+          {page === 5 && (
+            <>
+              {top("Adicionar peça", "Foto · revisão · cadastro")}
+              <View
+                style={[s.box, { padding: 30, alignItems: "center", gap: 18 }]}
+              >
+                <Feather name="camera" size={55} color={green} />
+                <Text style={s.sub}>Uma peça por vez</Text>
+                <Text style={s.body}>
+                  Estenda a roupa sobre um fundo liso de cor contrastante. Deixe
+                  uma margem livre ao redor e fotografe de cima.
+                </Text>
+              </View>
+              <Btn
+                kind="primary"
+                text="Fotografar"
+                icon="camera"
+                on={() => capture(true)}
+              />
+              <Btn
+                text="Escolher da galeria"
+                icon="image"
+                on={() => capture(false)}
+              />
+              <Text style={s.note}>
+                A análise acontece no aparelho. A IA estima a categoria pela
+                silhueta. Você revisa antes de salvar.
+              </Text>
+              <Btn text="Voltar ao armário" kind="link" on={() => go(1)} />
+            </>
+          )}
+
+          {page === 6 && draft && (
+            <>
+              {top("Revisar peça")}
+              <Image
+                source={{ uri: draft.photo }}
+                style={[s.photo, { maxHeight: 240, alignSelf: "center" }]}
+                resizeMode="contain"
+              />
+              {photoPair.length > 0 && (
+                <Btn
+                  text={
+                    draft.photo === photoPair[0]
+                      ? "Remover fundo"
+                      : "Restaurar fundo original"
+                  }
+                  on={() =>
+                    edit({
+                      ...draft,
+                      photo: photoPair[draft.photo === photoPair[0] ? 1 : 0],
+                    })
+                  }
+                />
+              )}
+              <Field
+                label="Nome"
+                value={draft.name}
+                set={(name) => edit({ ...draft, name })}
+              />
+              <Field
+                label="Cor predominante"
+                value={draft.color}
+                set={(color) => edit({ ...draft, color })}
+              />
+              <Choices
+                label="Categoria"
+                values={categories}
+                value={draft.category}
+                set={(category) => edit({ ...draft, category })}
+              />
+              <Choices
+                label="Situação"
+                values={statuses}
+                value={draft.status}
+                set={(status) => edit({ ...draft, status })}
+              />
+              <Choices
+                label="Estilo"
+                values={styles}
+                value={draft.style}
+                set={(style) => edit({ ...draft, style })}
+              />
+              <Choices
+                label="Formalidade"
+                values={formal}
+                value={draft.formal}
+                set={(formal) => edit({ ...draft, formal })}
+              />
+              <Choices
+                label="Aquecimento"
+                values={["Leve", "Médio", "Quente"]}
+                value={draft.warm}
+                set={(warm) => edit({ ...draft, warm })}
+              />
+              <View style={s.wrap}>
+                <Btn
+                  text="Resiste à chuva"
+                  icon={draft.rain ? "check-square" : "square"}
+                  on={() => edit({ ...draft, rain: !draft.rain })}
+                />
+                <Btn
+                  text="Favorita"
+                  kind={draft.liked ? "active" : "normal"}
+                  icon="heart"
+                  on={() => edit({ ...draft, liked: !draft.liked })}
+                />
+              </View>
+              <Btn
+                text="Salvar peça"
+                icon="check"
+                kind="primary"
+                on={() => saveItem(false)}
+              />
+              <Btn text="Salvar e adicionar outra" on={() => saveItem(true)} />
+              {items.some((x) => x.id === draft.id) && (
+                <>
+                  {!draft.status && (
+                    <Btn
+                      text="Quero usar esta peça"
+                      on={() => {
+                        if (!draft.name.trim()) return;
+                        persist({
+                          ctx: { ...ctx, lock: draft.id },
+                          items: items.map((x) =>
+                            x.id === draft.id ? draft : x,
+                          ),
+                        });
+                        reset();
+                        go(0);
+                      }}
+                    />
+                  )}
+                  {confirm && (
+                    <Text style={s.body}>
+                      Também serão removidos os registros de looks com esta
+                      peça.
+                    </Text>
+                  )}
+                  <Btn
+                    text={confirm ? "Confirmar exclusão" : "Excluir peça"}
+                    icon="trash-2"
+                    kind="link"
+                    on={() => (confirm ? removeItem(draft) : ask(true))}
+                  />
+                </>
+              )}
+              <Btn text="Cancelar" on={() => go(1)} />
+            </>
+          )}
+          {page === 2 && (
+            <>
+              {top("Qual é o rolê?", "Montar look")}
+              <Choices
+                label="Ocasião"
+                values={events}
+                value={c.event}
+                set={(event) => update({ event })}
+              />
+              <Choices
+                label="Ajuste de formalidade"
+                values={["Mais casual", "Padrão", "Mais elegante"]}
+                value={c.formal + 1}
+                set={(n) => update({ formal: n - 1 })}
+              />
+              {!!c.lock && (
+                <Btn
+                  text={"Desafixar " + items.find((x) => x.id === c.lock)?.name}
+                  icon="x"
+                  on={() => update({ lock: "" })}
+                />
+              )}
+              <Field
+                label="Cidade no Brasil"
+                value={c.city}
+                set={(city) => update({ city, source: "Manual" })}
+                placeholder="Ex. Curitiba"
+              />
+              <View style={s.row}>
+                {["Saída (0–23h)", "Volta (0–23h)"].map((l, i) => (
+                  <Field
+                    key={l}
+                    label={l}
+                    number
+                    value={nums[i]}
+                    set={(v) => {
+                      setNums(nums.map((s, j) => (i === j ? v : s)));
+                      update({ source: "Manual" });
+                    }}
+                  />
+                ))}
+              </View>
+              <Btn
+                text="Consultar previsão"
+                icon="cloud"
+                on={() => applyWeather(true)}
+              />
+              <Text style={s.note}>
+                {c.source} · próxima saída no horário local. Você também pode
+                preencher à mão.
+              </Text>
+              <View style={s.row}>
+                {["Saída °C", "Mínima °C", "Chuva %"].map((l, i) => (
+                  <Field
+                    key={l}
+                    label={l}
+                    number
+                    value={nums[i + 2]}
+                    set={(v) => {
+                      setNums(nums.map((s, j) => (i + 2 === j ? v : s)));
+                      update({ source: "Manual" });
+                    }}
+                  />
+                ))}
+              </View>
+              <Btn
+                text="Ver combinações"
+                kind="primary"
+                on={() => applyWeather(false)}
+              />
+              <Btn
+                kind="link"
+                text="Previsão por Open-Meteo"
+                on={() => Linking.openURL("https://open-meteo.com/")}
+              />
+            </>
+          )}
+          {page === 4 && (
+            <>
+              {top(
+                db.name ? "Meu perfil" : "Seu armário, novas combinações.",
+                db.name ? "Veste. • 0.1.0" : "Boas-vindas",
+              )}
+              <Text style={s.body}>
+                {db.name
+                  ? items.length +
+                    " peças · " +
+                    new Set(
+                      history
+                        .filter((r) => r.action === "use")
+                        .flatMap((r) => r.ids),
+                    ).size +
+                    " usadas"
+                  : "Crie seu perfil neste aparelho. As fotos ficam aqui. Para consultar o clima, só a cidade é enviada ao Open-Meteo."}
+              </Text>
+              <Field
+                label="Como quer ser chamado?"
+                value={name}
+                set={setName}
+                placeholder="Seu nome"
+              />
+              {controls}
+              <Btn
+                kind="primary"
+                text={db.name ? "Salvar preferências" : "Criar perfil"}
+                on={() => {
+                  if (!name.trim()) {
+                    note("Preencha seu nome.");
+                    return;
+                  }
+                  persist({ name: name.trim(), ctx: c });
+                  reset();
+                  go(db.name ? 0 : 5);
+                }}
+              />
+              {db.name && (
+                <>
+                  <Text style={s.note}>
+                    Perfil local sem sincronização. Ao remover os dados do app,
+                    você perde seu armário.
+                  </Text>
+                  <Btn
+                    text={
+                      confirm
+                        ? "Confirmar e apagar todos os dados"
+                        : "Apagar perfil e fotos"
+                    }
+                    icon="trash"
+                    on={() => {
+                      if (!confirm) return ask(true);
+                      persist(
+                        clean,
+                        undefined,
+                        items.map((x) => x.id),
+                      );
+                      setC(clean.ctx);
+                      setName("");
+                      edit(null);
+                      reset();
+                      ask(false);
+                      note("Dados removidos.");
+                    }}
+                  />
+                </>
+              )}
+            </>
+          )}
+          {page === 8 && (
+            <>
+              {top("Ajustar peças")}
+              <Flat pieces={pieces} />
+              {pieces.map((p, i) => (
+                <View key={p.id} style={{ gap: 8 }}>
+                  <Text style={s.label}>
+                    {p.name} · {p.color}
+                  </Text>
+                  {p.id === ctx.lock ? (
+                    <Btn
+                      text="Desafixar"
+                      on={() => {
+                        persist({ ctx: { ...ctx, lock: "" } });
+                        swap(pieces);
+                      }}
+                    />
+                  ) : (
+                    <View style={s.wrap}>
+                      {items
+                        .filter(
+                          (x) =>
+                            !x.status &&
+                            x.category === p.category &&
+                            x.id !== p.id &&
+                            !ctx.avoid
+                              .split(",")
+                              .some(
+                                (b) =>
+                                  normalized(b) &&
+                                  normalized(x.name + " " + x.color).includes(
+                                    normalized(b),
+                                  ),
+                              ),
+                        )
+                        .map((x) => (
+                          <Btn
+                            key={x.id}
+                            icon="repeat"
+                            text={x.name + " " + x.color}
+                            on={() =>
+                              swap(pieces.map((z, j) => (j === i ? x : z)))
+                            }
+                          />
+                        ))}
+                      <Btn
+                        kind="link"
+                        text="Fixar"
+                        on={() => {
+                          persist({ ctx: { ...ctx, lock: p.id } });
+                          swap(pieces);
+                        }}
+                      />
+                    </View>
+                  )}
+                </View>
+              ))}
+              <Btn text="Ver resultado" kind="primary" on={() => go(0)} />
+            </>
+          )}
+          {(page === 7 || page === 3) && (
+            <>
+              {top(page === 7 ? "Favoritos" : "Planejamento")}
+              {page === 3 && !!pieces.length && (
+                <>
+                  <Flat pieces={pieces} small />
+                  <Field label="Data (DD/MM/AAAA)" value={date} set={setDate} />
+                  <Btn
+                    text="Agendar este look"
+                    icon="calendar"
+                    kind="primary"
+                    on={() => mark("plan")}
+                  />
+                  <Text style={s.sub}>Agenda e histórico</Text>
+                </>
+              )}
+              {!library.length && (
+                <Text style={s.body}>Nenhum registro ainda.</Text>
+              )}
+              {library.map((r, i) => {
+                const outfit = r.ids.map((id) =>
+                  items.find((x) => x.id === id)!,
+                );
+                const ok = outfit.every(
+                  (x) =>
+                    !x.status &&
+                    !ctx.avoid
+                      .split(",")
+                      .some(
+                        (b) =>
+                          normalized(b) &&
+                          normalized(x.name + " " + x.color).includes(
+                            normalized(b),
+                          ),
+                      ),
+                );
+                return (
+                  <View key={i} style={s.box}>
+                    <Text style={s.meta}>
+                      {r.action === "plan"
+                        ? "Planejado"
+                        : r.action === "use"
+                          ? "Usado"
+                          : "Favorito"}{" "}
+                      · {r.date}
+                    </Text>
+                    <Flat pieces={outfit} small />
+                    <Text style={s.body}>
+                      {outfit.map((x) => x.name).join(" · ")}
+                    </Text>
+                    <View style={s.row}>
+                      {ok ? (
+                        <Btn
+                          text="Abrir look"
+                          on={() => {
+                            persist({ ctx: { ...ctx, lock: "" } });
+                            swap(outfit);
+                            go(0);
+                          }}
+                        />
+                      ) : (
+                        <Text style={s.note}>Peça indisponível</Text>
+                      )}
+                      <Btn
+                        text="Remover"
+                        kind="link"
+                        on={() =>
+                          persist({ history: history.filter((x) => x !== r) })
+                        }
+                      />
+                    </View>
+                  </View>
+                );
+              })}
+            </>
+          )}
+        </ScrollView>
+        {!!msg && (
+          <Pressable
+            onPress={() => note("")}
+            style={[s.box, s.row, { margin: 8 }]}
+          >
+            <Text
+              accessibilityLiveRegion="polite"
+              style={[s.body, { flex: 1 }]}
+            >
+              {msg}
+            </Text>
+            <Feather name="x" size={16} />
+          </Pressable>
+        )}
+        {db.name ? (
+          <View style={s.nav}>
+            {tabs.map((tab, i) => (
+              <Pressable
+                accessibilityRole="tab"
+                accessibilityState={{ selected: active === i }}
+                key={tab}
+                onPress={() => go(i)}
+                style={{
+                  flex: 1,
+                  alignItems: "center",
+                  gap: 4,
+                  borderRadius: 14,
+                  paddingVertical: 6,
+                  backgroundColor: active === i ? pale : cream,
+                }}
+              >
+                <View
+                  style={{
+                    backgroundColor: i === 2 ? green : "transparent",
+                    padding: 4,
+                    borderRadius: 10,
+                  }}
+                >
+                  <Feather
+                    name={icons[i]}
+                    size={21}
+                    color={i === 2 ? cream : green}
+                  />
+                </View>
+                <Text
+                  style={{
+                    fontSize: 10,
+                    color: green,
+                    fontWeight: "600",
+                    letterSpacing: -0.35,
+                  }}
+                >
+                  {tab}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
+      </KeyboardAvoidingView>
+      {!!busy && (
+        <View
+          style={{
+            position: "absolute",
+            inset: 0,
+            backgroundColor: "#fcfbf6ec",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 14,
+          }}
+        >
+          <ActivityIndicator color={green} />
+          <Text style={s.body}>{busy}</Text>
+        </View>
+      )}
+    </SafeAreaView>
+  );
+}
