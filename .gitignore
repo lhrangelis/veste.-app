@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+.cache/
+*.log
+*.apk
+*.jks
+*.keystore
+.env*
+!.env.example
+local.properties
+
