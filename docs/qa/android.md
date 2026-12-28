@@ -1,6 +1,8 @@
-# QA • Veste. 0.1.0
+# QA • Veste. 0.1.1
 
 ## Executado no computador
+
+### Versão 0.1.0, 27/12/2026
 
 - Node 24.13.1. Oito testes de domínio em `npm test`, TypeScript, ESLint, verificação de versões Expo e 20 verificações do Expo Doctor aprovadas.
 - Exportação Android Hermes e web concluídas. O manifesto Android e o bundle de desenvolvimento foram atendidos pelo Metro. Nenhum APK foi compilado.
@@ -8,14 +10,14 @@
 - Chrome em 390 × 844. Perfil, importação de seis imagens, correção, cadastro sequencial, grade, seleção de ocasião, favorito, ajustes, registro de uso, agenda e reabertura do favorito após recarga. A página web não define favicon. Os registros visuais são [prévias web](../telas/v0.1.0).
 - Rede densa treinada com 60 mil exemplos. No teste padronizado de 10 mil imagens Fashion-MNIST, 87,75% em dez rótulos e 93,75% nos seis grupos da interface. Em seis imagens sintéticas do protótipo, o primeiro teste acertou quatro grupos. Após ajuste de contraste, cinco dos seis grupos na mesma amostra. A calça dobrada foi classificada como camisa. Não extrapolar essas métricas para fotos reais.
 
-Para refazer as imagens com Chrome instalado e Python com Playwright, rode `npx expo export --platform web --output-dir .cache/web` e `python scripts/capturas.py`. O script usa o protótipo histórico, inicia servidor local temporário e sobrescreve os prints de 0.1.0. Atualize o destino para novas versões.
+Para refazer as imagens com Chrome instalado e Python com Playwright, rode `npx expo export --platform web --output-dir .cache/web` e `python scripts/capturas.py`. O script usa o protótipo histórico, inicia servidor local temporário e grava em docs/telas, na pasta da versão de package.json. Atualize a versão antes, para não sobrescrever as capturas anteriores.
 
-### Correções de armazenamento, 28/12/2026, ainda sem versão
+### 0.1.1 · Correções de armazenamento, 28/12/2026
 
 - 21 testes em `npm test`, sendo 13 de armazenamento. Antes da correção, 7 dos 12 testes iniciais falhavam. TypeScript, ESLint e exportações web e Android concluídos.
 - Chrome em 390 × 844 com falhas injetadas no localStorage: perfil, cadastro, favorito e exclusão com gravação recusada e repetida; foto apagada, abertura, reparo pela galeria e recarga; exclusão interrompida e concluída ao reabrir. SQLite nativo e falta real de espaço não foram testados.
 
-### Modelo de reconhecimento, 28/12/2026, ainda sem versão
+### 0.1.1 · Modelo de reconhecimento, 28/12/2026
 
 Origem: no Chrome, uma bermuda branca e um par de tênis com o bico para a direita foram sugeridos como “Bolsa”. O treino anterior só tinha calçados com o bico para a esquerda e nenhuma bermuda.
 
@@ -34,7 +36,7 @@ Acerto nos seis grupos da interface, em 10 mil imagens de teste do Fashion-MNIST
 - Com este modelo e o contorno antigo, a bermuda branca do relato ainda saía errada. Ver a seção seguinte. Nas seis imagens do protótipo, cinco corretas, como antes. A calça dobrada continua errada.
 - `npm test` com 23 testes, tipagem, lint e exportações web e Android concluídos.
 
-### Contorno e dúvida, 28/12/2026, ainda sem versão
+### 0.1.1 · Contorno e dúvida, 28/12/2026
 
 Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, sombra, dobras, ruído e JPEG. O modelo é o mesmo nas duas colunas.
 

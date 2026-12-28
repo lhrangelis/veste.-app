@@ -2,12 +2,12 @@
   "expo": {
     "name": "Veste.",
     "slug": "veste-app",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "scheme": "veste",
     "orientation": "portrait",
     "android": {
       "package": "com.luisangelis.veste",
-      "versionCode": 1,
+      "versionCode": 2,
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",

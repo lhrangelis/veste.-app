@@ -1,12 +1,23 @@
-# Veste. · Android 0.1.0
+# Veste. · Android 0.1.1
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
-[**Retomar o projeto · contexto e pendências**](CONTEXTO.md) · [Documentação](docs/README.md) · [Versões](CHANGELOG.md) · [Teste Android](docs/qa/android.md) · [Todas as telas](docs/telas/v0.1.0)
+[**Retomar o projeto · contexto e pendências**](CONTEXTO.md) · [Documentação](docs/README.md) · [Versões](CHANGELOG.md) · [Teste Android](docs/qa/android.md) · [Todas as telas](docs/telas/v0.1.1)
 
-<img src="docs/telas/v0.1.0/04-inicio.png" alt="Look do Dia" width="30%"> <img src="docs/telas/v0.1.0/05-armario.png" alt="Guarda-roupa" width="30%"> <img src="docs/telas/v0.1.0/06-contexto.png" alt="Ocasião" width="30%">
+<img src="docs/telas/v0.1.1/04-inicio.png" alt="Look do Dia" width="30%"> <img src="docs/telas/v0.1.1/05-armario.png" alt="Guarda-roupa" width="30%"> <img src="docs/telas/v0.1.1/06-contexto.png" alt="Ocasião" width="30%">
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
+
+## Novidades da 0.1.1
+
+- **Armário mais seguro.** Uma foto perdida não impede mais a abertura do app. A peça aparece como “Sem foto” e pode ser fotografada de novo.
+- **Falhas ao salvar visíveis.** A tela só confirma depois de gravar. Se algo falhar, o formulário continua preenchido para repetir.
+- **Reconhecimento melhor.** Calçado com o bico para qualquer lado, peças inclinadas, bermudas e roupas claras em fundo claro.
+- **Menos palpites errados.** Em caso de dúvida, o app pede a categoria.
+
+<img src="docs/telas/v0.1.1/10-duvida.png" alt="Dúvida sobre a categoria" width="30%"> <img src="docs/telas/v0.1.1/11-sem-foto.png" alt="Peça sem foto" width="30%"> <img src="docs/telas/v0.1.1/12-falha-ao-salvar.png" alt="Aviso de falha ao salvar" width="30%">
+
+Medições e limites em [QA](docs/qa/android.md). Lista completa em [Versões](CHANGELOG.md).
 
 ## Testar com Expo Go
 

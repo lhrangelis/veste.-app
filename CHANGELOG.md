@@ -1,6 +1,8 @@
 # Histórico de versões
 
-## Não lançado
+## 0.1.1 · 28/12/2026 · Dados mais seguros e reconhecimento melhor
+
+Correções a partir do primeiro teste no Chrome. Ainda sem teste em aparelho Android. [Detalhes e decisões](docs/historico/v0.1.1.md) e [capturas](docs/telas/v0.1.1).
 
 - Uma foto ausente ou ilegível não impede mais a abertura do armário. A peça aparece como “Sem foto” e pode ser fotografada de novo sem perder os outros dados.
 - As telas só confirmam uma ação depois da gravação. Em caso de falha, o app avisa, mantém o formulário e permite repetir.
@@ -8,7 +10,7 @@
 - Modelo local treinado de novo com peças espelhadas e inclinadas, pares de calçado e bermudas simuladas. Reconhece calçado com o bico para os dois lados e passa a sugerir “Bermuda”.
 - Contorno próprio para fotos com pouco contraste, como roupa branca em fundo claro. Nesses casos a foto original é mantida, sem recorte automático.
 - Em caso de dúvida, o app deixa nome e categoria em branco e pede a escolha, em vez de arriscar um palpite.
-- 13 testes de armazenamento com falhas simuladas. Nenhuma mudança nos dados salvos pela 0.1.0.
+- 26 testes, sendo 13 de armazenamento com falhas simuladas. Os dados salvos pela 0.1.0 continuam válidos, sem migração.
 
 ## 0.1.0 · 27/12/2026 · MVP Android para Expo Go
 

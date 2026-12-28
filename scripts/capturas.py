@@ -1,8 +1,12 @@
+"""Capturas da prévia web. Gera docs/telas/vX.Y.Z com a versão de package.json."""
+import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
+out=Path('docs/telas/v'+json.loads(Path('package.json').read_text(encoding='utf-8'))['version'])
+out.mkdir(parents=True,exist_ok=True)
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=".cache/web"))
 Thread(target=server.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{server.server_port}/"
@@ -24,7 +28,7 @@ with sync_playwright() as pw:
  def click(label):p.get_by_text(label,exact=True).last.click()
  def shot(name):
   p.wait_for_timeout(350)
-  p.screenshot(path='docs/telas/v0.1.0/'+name+'.png')
+  p.screenshot(path=str(out/(name+'.png')))
  shot('01-perfil')
  p.get_by_placeholder('Seu nome').fill('Ravi')
  click('Criar perfil')
@@ -35,6 +39,7 @@ with sync_playwright() as pw:
   p.get_by_text('Revisar peça').wait_for()
   print(i,p.locator('input').evaluate_all('els=>els.map(x=>x.value)'))
   if i==1:shot('03-revisao')
+  if i==4:shot('10-duvida')
   p.get_by_label('Nome',exact=True).fill(name)
   p.get_by_label('Cor predominante').fill(color)
   click(kind)
@@ -60,6 +65,20 @@ with sync_playwright() as pw:
  p.get_by_text('Look do Dia').wait_for(timeout=20000)
  click('Favoritos')
  shot('09-favoritos')
+ # Foto apagada do armazenamento: o armário precisa abrir e oferecer o reparo.
+ p.evaluate("""()=>{const x=JSON.parse(localStorage['veste-v1']).items.find(i=>i.name==='Calça preta');localStorage.removeItem('photo:'+x.id)}""")
+ p.reload()
+ p.get_by_text('Look do Dia').wait_for(timeout=20000)
+ click('Guarda-roupa')
+ click('Calça preta')
+ p.get_by_text('Fotografar de novo').wait_for()
+ shot('11-sem-foto')
+ # Gravação recusada, como em um aparelho sem espaço.
+ p.evaluate("()=>{Storage.prototype.setItem=()=>{throw Error('cheio')}}")
+ click('Salvar peça')
+ p.get_by_text('Não foi possível salvar').wait_for()
+ shot('12-falha-ao-salvar')
+ b.close()
  print('OK')
 
 

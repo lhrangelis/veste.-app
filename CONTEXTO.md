@@ -1,8 +1,8 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 28/12/2026 · MVP v0.1.0 · Android primeiro · Português brasileiro**
+**Atualização em 28/12/2026 · MVP v0.1.1 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — Luís ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota.
+> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota.
 
 ## 1. Retomada em cinco minutos
 
@@ -16,7 +16,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.1.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.1.1 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
 **Como interpretar este arquivo** — Ele registra o estado conhecido em 27/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
@@ -38,9 +38,9 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | [Especificação original em 19 seções](docs/historico/prototipo/Veste.md) | Personas, wireframes, lógica proposta, arquitetura futura, LGPD, métricas e negócio |
 | [Protótipo HTML original](docs/historico/prototipo/Veste.html) | Referência visual com 11 peças simuladas. Abrir o arquivo localmente no navegador |
 | [Arquitetura implementada](docs/arquitetura.md) | Fluxo de fotos, clima, inferência e armazenamento |
-| [Capturas v0.1.0](docs/telas/v0.1.0) | Nove telas da prévia web móvel com imagens sintéticas |
+| Capturas [v0.1.1](docs/telas/v0.1.1) e [v0.1.0](docs/telas/v0.1.0) | Telas da prévia web móvel com imagens sintéticas. A 0.1.1 inclui dúvida, peça sem foto e falha ao salvar |
 | [Execução e APK](docs/execucao/android.md) e [QA Android](docs/qa/android.md) | Configuração e testes pendentes |
-| [Histórico v0.1.0](docs/historico/v0.1.0.md) e [CHANGELOG](CHANGELOG.md) | Decisões e evolução entregue |
+| Histórico [v0.1.1](docs/historico/v0.1.1.md), [v0.1.0](docs/historico/v0.1.0.md) e [CHANGELOG](CHANGELOG.md) | Decisões e evolução entregue |
 
 ## 4. O que funciona hoje
 
@@ -66,7 +66,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 | Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.1.0, versionCode 1 |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.1.1, versionCode 2 |
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Fluxos, estado de tela, câmera, navegação, ações e mensagens. Hoje várias telas compartilham uma rota |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
 | [src/domain/looks.ts](src/domain/looks.ts) | Tipos, categorias, estilos, ocasiões, filtros, composição e ordenação |
@@ -107,7 +107,7 @@ npx expo-doctor
 npx expo export --platform android
 ```
 
-**Capturas reproduzíveis.** Usar Chrome, Python e Playwright. Antes de rodar [capturas.py](scripts/capturas.py), ajustar a pasta de saída para a próxima versão e criá-la. O script original sobrescreve os arquivos de v0.1.0. Depende de textos dos botões e do HTML histórico para produzir as imagens de teste.
+**Capturas reproduzíveis.** Usar Chrome, Python e Playwright. O [capturas.py](scripts/capturas.py) grava na pasta da versão de package.json. Atualizar a versão antes, para não sobrescrever capturas anteriores. Depende de textos dos botões e do HTML histórico para produzir as imagens de teste.
 
 ```powershell
 npx expo export --platform web --output-dir .cache/web
@@ -124,7 +124,7 @@ python scripts/capturas.py
 | Expo | Na rodada de implementação, dependências compatíveis, Expo Doctor 20/20 e exportações Android Hermes e web concluídas. Metro respondeu ao manifesto e ao pedido do bundle Android |
 | Testes de domínio | Base incompleta e peça única, indisponibilidade e fixação, diversidade, camada térmica, chuva/cor/formalidade, rejeição e repetição, madrugada e foto sem contraste |
 | Integração externa | O adaptador consultou Curitiba das 20h à 1h com resposta real. O teste automatizado de intervalo usa dados fixos |
-| Navegador | Chrome 390 × 844, cadastro e revisão de seis fotos sintéticas, grade, ocasião, favoritos, ajustes, registro de uso, agenda e reabertura após recarga. Favicon web ausente |
+| Navegador | Em 28/12, falhas de gravação, foto ausente, reparo e fotos do relato. Em 27/12, Chrome 390 × 844, cadastro e revisão de seis fotos sintéticas, grade, ocasião, favoritos, ajustes, registro de uso, agenda e reabertura após recarga. Favicon web ausente |
 | Modelo | Treinado de novo em 28/12 com espelhos, inclinações, pares de calçado e bermudas simuladas. 93,67% nos seis grupos do teste padrão, contra 92,69% do modelo 0.1.0 na mesma medição. Detalhes em [QA](docs/qa/android.md). Não mede desempenho em fotos reais |
 | Fotos do protótipo | Acertou quatro de seis grupos inicialmente e cinco de seis após ajuste de contraste na mesma amostra. A camiseta branca melhorou. Calça dobrada virou camisa. A amostra foi usada no ajuste e não mede desempenho em fotos reais |
 | Android físico | **Ainda não testado.** Permissões, câmera real, SQLite nativo, estabilidade e velocidade no aparelho continuam em aberto |
@@ -175,7 +175,7 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 | P1 · Risco em código | Todas as imagens são carregadas em memória. O catálogo cresce em base64 | Medir 10, 50 e 100 peças em aparelho de entrada. Avaliar miniaturas, arquivos locais, grade virtualizada e migração reversível |
 | P1 · Risco em código | Bloqueio usa busca parcial sem acentos. Termos curtos podem excluir itens indevidos | Testar “lã” e “blazer”, cores compostas e plurais. Oferecer bloqueios por atributo ou palavra inteira |
 | P1 · Teste pendente | Mudança de disponibilidade, troca, fixação e reabertura de favoritos têm validações em pontos diferentes | Centralizar validação dos IDs e adicionar testes de integração para edição, exclusão, troca e reabertura |
-| P2 · Manutenção | Grande parte da interface está em `src/app/index.tsx` e o script de prints fixa a versão | Extrair telas e lógica gradualmente, parametrizar saída das capturas, manter comparações visuais e criar ícone próprio e favicon |
+| P2 · Manutenção | Grande parte da interface está em `src/app/index.tsx` | Extrair telas e lógica gradualmente, manter comparações visuais e criar ícone próprio e favicon |
 
 **Se o celular ainda não estiver disponível**, seguir pelas linhas P1 que não dependem de aparelho. Preservar o formato existente e documentar migração antes de alterá-lo. O campo opcional `trash`, acrescentado em 28/12, não exige migração. Nunca limpar dados reais como estratégia de recuperação.
 
@@ -195,7 +195,7 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 
 ## 10. Git e rotina de manutenção
 
-Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), remoto `origin`, branch `main`. A tag [v0.1.0](https://github.com/lhrangelis/veste.-app/tree/v0.1.0) aponta para `2406998`. Este documento foi criado depois da tag, sem mudar a versão do app.
+Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), remoto `origin`, branch `main`. A tag [v0.1.0](https://github.com/lhrangelis/veste.-app/tree/v0.1.0) aponta para `2406998` e a [v0.1.1](https://github.com/lhrangelis/veste.-app/tree/v0.1.1), para o commit que atualizou versão e documentação em 28/12.
 
 | Commit | Entrega |
 | --- | --- |
@@ -203,6 +203,9 @@ Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), 
 | `454b19e` | Expo, IA local, clima e motor de looks |
 | `cb2c1cc` | Telas, cadastro, recorte, persistência e testes |
 | `2406998` | Documentação, prints e QA da primeira versão |
+| `91627c3` | 0.1.1: foto ausente e confirmação só após gravar |
+| `c479f5e` | 0.1.1: novo treino do reconhecimento |
+| `921501a` | 0.1.1: contorno de peças claras e pedido de categoria na dúvida |
 
 **Ao encerrar cada sessão**
 
