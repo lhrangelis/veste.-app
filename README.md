@@ -1,4 +1,4 @@
-# Veste. · Android 0.2.0
+# Veste. · Android 0.3.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,13 +8,13 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.2.0
+## Novidades da 0.3.0
 
-- **Backup em arquivo.** Peças, fotos, preferências e histórico em um arquivo que você guarda onde quiser.
-- **Restauração segura.** Mostra o que será substituído e mantém o armário atual se algo falhar.
-- **Mudança de instalação.** Leve o armário do Expo Go para outro aparelho ou para um futuro APK.
+- **O que vai para lavar?** A pergunta aparece logo depois de “Usei hoje”.
+- **Lavanderia no Guarda-roupa.** Veja o que está fora das sugestões e libere uma peça ou todas.
+- **Sem beco sem saída.** Se faltar roupa limpa, o Início oferece liberar a lavanderia.
 
-<img src="docs/telas/v0.2.0/15-backup.png" alt="Backup no perfil" width="30%"> <img src="docs/telas/v0.2.0/16-restaurar.png" alt="Confirmação antes de restaurar" width="30%">
+<img src="docs/telas/v0.3.0/17-o-que-lavar.png" alt="Pergunta depois do uso" width="30%"> <img src="docs/telas/v0.3.0/18-lavanderia.png" alt="Lavanderia no guarda-roupa" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

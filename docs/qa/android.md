@@ -1,4 +1,4 @@
-# QA • Veste. 0.2.0
+# QA • Veste. 0.3.0
 
 ## Executado no computador
 
@@ -62,9 +62,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 44 testes em `npm test`, sendo 7 de backup. Restauração interrompida em cada operação de leitura, gravação e remoção, e só nas gravações.
 - Chrome em 390 × 844: download, exclusão do perfil, restauração pela tela de boas-vindas e comparação dos dados e das fotos. `scripts/capturas.py` repete a conferência.
 
+### 0.3.0 · Lavanderia, 28/12/2026
+
+- 48 testes em `npm test`, sendo 4 da lavanderia.
+- Chrome em 390 × 844: dois usos seguidos com envio para lavar, armário sem combinações e liberação em lote. A situação de cada peça foi conferida nos dados salvos.
+
 ## Pendente em Android físico
 
-- [ ] No Perfil, salvar o backup em uma pasta e enviar para outro app. Desistir da escolha e repetir. Apagar o perfil de teste, restaurar e conferir fotos, favoritos e histórico.- [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
+- [ ] Registrar um uso, mandar duas peças para lavar, fechar e reabrir o app. Conferir a Lavanderia e liberar uma peça e depois todas.- [ ] No Perfil, salvar o backup em uma pasta e enviar para outro app. Desistir da escolha e repetir. Apagar o perfil de teste, restaurar e conferir fotos, favoritos e histórico.- [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
 - [ ] Revisar máscara, desfazer recorte e corrigir cor. Salvar, fechar o aplicativo e confirmar persistência de fotos no SQLite.
 - [ ] Cadastrar camiseta, calça e dois tênis. Marcar um para lavar, verificar a única opção e indisponibilizar o outro. Esperado pedido de calçado.
 - [ ] Reativar, fixar um item, trocar outro e confirmar que o fixado permanece. Confirmar bloqueio de cor e rejeição.

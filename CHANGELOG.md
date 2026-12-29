@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.3.0 · 28/12/2026 · Lavanderia
+
+[Detalhes e decisões](docs/historico/v0.3.0.md) e [capturas](docs/telas/v0.3.0). Sem teste em aparelho Android.
+
+- Depois de **Usei hoje**, o app pergunta o que vai para lavar. Partes de cima e peças únicas já vêm marcadas.
+- O Guarda-roupa mostra a **Lavanderia**, com as peças que estão fora das sugestões. Toque em uma para liberar só ela ou em **Liberar tudo**.
+- Sem combinação possível, o Início oferece liberar a lavanderia ali mesmo.
+- Uma peça fixada que vai para lavar deixa de estar fixada.
+- 48 testes, sendo 4 da lavanderia.
+
 ## 0.2.0 · 28/12/2026 · Backup e restauração
 
 [Detalhes e decisões](docs/historico/v0.2.0.md) e [capturas](docs/telas/v0.2.0). Sem teste em aparelho Android.
