@@ -18,7 +18,7 @@ import {
 } from "../domain/dates";
 import { bagOf, maxDays, packTrip, type Trip } from "../domain/trip";
 import { explain, tripForecast } from "../backend/weather";
-import { count } from "./Laundry";
+import { count } from "../domain/text";
 
 const days = (n: number) => n + (n === 1 ? " dia" : " dias");
 export function TripPlan({

@@ -3,6 +3,7 @@ import { View, Text } from "react-native";
 import { useTheme, Btn } from "../ui";
 import type { Data } from "../state/data";
 import { BackupError, backupName, pack, unpack } from "../state/backup";
+import { count, some } from "../domain/text";
 import { dateText } from "../domain/dates";
 import { canShare, pickFile, saveFile, shareFile } from "../backend/file";
 
@@ -68,16 +69,17 @@ export function Backup({
       <View style={s.box}>
         <Text style={s.sub}>Restaurar este backup?</Text>
         <Text style={s.body}>
-          {data.name} · {data.items.length} peças · {data.history.length}{" "}
-          registros{created ? " · feito em " + day(created) : ""}
+          {data.name} · {count(data.items.length)} ·{" "}
+          {some(data.history.length, "registro", "registros")}
+          {created ? " · feito em " + day(created) : ""}
         </Text>
         {!!missing && (
           <Text style={s.body}>{missing} sem foto neste arquivo.</Text>
         )}
         {!!db.name && (
           <Text style={s.body}>
-            Ele substitui o perfil atual, com {db.items.length} peças. O que não
-            estiver no arquivo será perdido.
+            Ele substitui o perfil atual, com {count(db.items.length)}. O que
+            não estiver no arquivo será perdido.
           </Text>
         )}
         <Btn

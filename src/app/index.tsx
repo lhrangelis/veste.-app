@@ -53,7 +53,7 @@ import {
 } from "../domain/looks";
 import { clean, read, restore, save, type Data } from "../state/data";
 import { Backup } from "../screens/Backup";
-import { LaundryBox, WashPrompt, count } from "../screens/Laundry";
+import { LaundryBox, WashPrompt } from "../screens/Laundry";
 import { clean as washed, dirty, wash } from "../domain/laundry";
 import { dateText, daysBetween, rollDay, toDate } from "../domain/dates";
 import { planFor } from "../domain/plan";
@@ -67,7 +67,7 @@ import { Records } from "../screens/Records";
 import { TripPlan } from "../screens/TripPlan";
 import { without } from "../domain/trip";
 import { PlanNotice } from "../screens/PlanNotice";
-import { briefly } from "../domain/text";
+import { briefly, count, placed, some } from "../domain/text";
 import { expired, savedAt } from "../domain/validity";
 import { degrees } from "../domain/number";
 import { isDark, modes } from "../domain/palette";
@@ -879,11 +879,7 @@ export default function Home() {
                               ? "Planejado para hoje"
                               : place < 0
                                 ? "Sua seleção"
-                                : place +
-                                  1 +
-                                  " de " +
-                                  looks.length +
-                                  " sugestões"}
+                                : placed(place, looks.length)}
                           </Text>
                           <Text style={s.sub}>
                             {pieces[0].name} + {pieces[1].name}
@@ -1031,7 +1027,10 @@ export default function Home() {
               )}
               {page === 1 && (
                 <>
-                  {top("Guarda-roupa", items.length + " peças cadastradas")}
+                  {top(
+                    "Guarda-roupa",
+                    some(items.length, "peça cadastrada", "peças cadastradas"),
+                  )}
                   <Btn
                     text="Adicionar peça"
                     kind="primary"
@@ -1358,14 +1357,17 @@ export default function Home() {
                   )}
                   <Text style={s.body}>
                     {db.name
-                      ? items.length +
-                        " peças · " +
-                        new Set(
-                          history
-                            .filter((r) => r.action === "use")
-                            .flatMap((r) => r.ids),
-                        ).size +
-                        " usadas"
+                      ? count(items.length) +
+                        " · " +
+                        some(
+                          new Set(
+                            history
+                              .filter((r) => r.action === "use")
+                              .flatMap((r) => r.ids),
+                          ).size,
+                          "usada",
+                          "usadas",
+                        )
                       : "Crie seu perfil neste aparelho. As fotos ficam aqui. Para consultar o clima, só a cidade é enviada ao Open-Meteo."}
                   </Text>
                   <Field

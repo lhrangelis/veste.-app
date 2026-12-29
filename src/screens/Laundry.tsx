@@ -3,8 +3,8 @@ import { View, Text, Pressable } from "react-native";
 import { useTheme, Btn, Photo } from "../ui";
 import type { Item } from "../domain/looks";
 import { usuallyWashed } from "../domain/laundry";
+import { count } from "../domain/text";
 
-export const count = (n: number) => n + (n === 1 ? " peça" : " peças");
 // Pergunta feita logo depois de "Usei hoje".
 export function WashPrompt({
   pieces,

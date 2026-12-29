@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { useTheme, Btn, Photo } from "../ui";
 import { limit, type Forgotten } from "../domain/forgotten";
-import { count } from "./Laundry";
+import { count } from "../domain/text";
 
 const shown = 8;
 export function ForgottenBox({
