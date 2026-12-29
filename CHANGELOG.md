@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.9.13 · 29/12/2026 · Camadas e acessórios variados
+
+[Detalhes e decisões](docs/historico/v0.9.13.md) e [capturas](docs/telas/v0.9.13). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Camada e acessório variam entre as sugestões.** Antes, as cinco traziam a mesma jaqueta e o mesmo relógio.
+- A troca só acontece por uma peça que aqueça tanto quanto a melhor e, com chuva, também proteja.
+- Com poucas roupas, outra camada já rende uma nova sugestão.
+- Recusar um look não descarta mais a mesma base com outra camada.
+- 119 testes.
+
 ## 0.9.12 · 29/12/2026 · Cores reconhecidas
 
 [Detalhes e decisões](docs/historico/v0.9.12.md) e [capturas](docs/telas/v0.9.12). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
