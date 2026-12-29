@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.9.10 · 29/12/2026 · Peça branca visível
+
+[Detalhes e decisões](docs/historico/v0.9.10.md) e [capturas](docs/telas/v0.9.10). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- O fundo atrás das fotos passa de branco a um **verde acinzentado claro**. Peças brancas aparecem, e as escuras continuam nítidas.
+- O tom foi ajustado também no modo escuro.
+
 ## 0.9.9 · 29/12/2026 · Fotos recortadas menores
 
 [Detalhes e decisões](docs/historico/v0.9.9.md) e [capturas](docs/telas/v0.9.9). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

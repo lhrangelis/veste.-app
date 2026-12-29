@@ -1,4 +1,4 @@
-# Veste. · Android 0.9.9
+# Veste. · Android 0.9.10
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.9
+## Novidades da 0.9.10
 
-- **Armário mais leve.** Fotos recortadas ocupam uma fração do espaço, e o backup fica menor.
+- **Roupa branca aparece.** O fundo das fotos ganhou um tom que destaca peças claras e escuras.
 
-<img src="docs/telas/v0.9.9/01-recorte.png" alt="Recorte em WebP" width="30%"> <img src="docs/telas/v0.9.9/02-restaurado.png" alt="Armário restaurado" width="30%">
+<img src="docs/telas/v0.9.10/01-claro.png" alt="Peça branca no tema claro" width="30%"> <img src="docs/telas/v0.9.10/02-escuro.png" alt="Peça branca no tema escuro" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

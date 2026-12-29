@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.9
+# QA • Veste. 0.9.10
 
 ## Executado no computador
 
@@ -143,8 +143,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 1 teste em `npm test`: WebP aceito, formato 1 ainda lido e outros tipos recusados.
 - BlueStacks, Android 9: duas fotos importadas, medidas no backup e restauradas em instalação limpa. Jaqueta de 561 para 34 KB e camiseta de 172 para 9 KB, em base64.
 
+### 0.9.10 · Peça branca visível, 29/12/2026
+
+- 1 teste de contraste em `npm test`.
+- BlueStacks, Android 9: bermuda branca importada, vista na revisão, no Guarda-roupa e no Início, nos dois temas.
+
 ## Pendente em Android físico
 
+- [ ] Conferir peças brancas e pretas em tela OLED e com brilho baixo.
 - [ ] Comparar o recorte de uma roupa com estampa ou renda antes e depois de salvar.
 - [ ] Com TalkBack, conferir se a confirmação é lida inteira antes de sumir.
 - [ ] Favoritar looks do próprio armário e conferir se a explicação faz sentido.
