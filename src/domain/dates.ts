@@ -14,6 +14,10 @@ export function toDate(text: string) {
     ? date
     : null;
 }
+// AAAA-MM-DD, para nomes de arquivo e para a previsão.
+export const isoText = (d: Date) => dateText(d).split("/").reverse().join("-");
+export const addDays = (d: Date, n: number) =>
+  new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 // Dias de calendário de `from` até `to`. Arredonda por causa do horário de verão.
 export const daysBetween = (from: Date, to: Date) =>
   Math.round(

@@ -95,6 +95,14 @@ with sync_playwright() as pw:
  shot('12-falha-ao-salvar')
  p.reload()
  p.get_by_text('Look do Dia').wait_for(timeout=20000)
+ # Repara a foto apagada, para as próximas telas ficarem completas.
+ click('Guarda-roupa')
+ click('Calça preta')
+ with p.expect_file_chooser() as chooser:click('Escolher da galeria')
+ chooser.value.set_files('.cache/4.png')
+ p.get_by_text('Confira a nova foto e toque em Salvar peça.').wait_for()
+ click('Salvar peça')
+ p.get_by_text('Peça salva.').wait_for()
  # Backup: baixar, apagar o perfil e restaurar em uma instalação vazia.
  click('Perfil')
  with p.expect_download() as baixado:click('Baixar backup')
@@ -217,6 +225,33 @@ with sync_playwright() as pw:
  click('Usei hoje')
  click('Nada por agora')
  p.get_by_text('Usar uma peça esquecida (1)').wait_for()
+ # Mala: clima digitado, lista marcada, agenda e nova abertura.
+ click('Planejamento')
+ click('Montar mala de viagem')
+ p.get_by_label('Destino').fill('Florianópolis')
+ p.get_by_label('Dias',exact=True).fill('3')
+ click('Praia')
+ shot('27-mala-dados')
+ click('Montar com estes valores')
+ p.get_by_text('Informe mínima, máxima e chuva entre 0 e 100%.').wait_for()
+ for campo,valor in [('Mínima °C','17'),('Máxima °C','24')]:p.get_by_label(campo,exact=True).fill(valor)
+ click('Montar com estes valores')
+ p.get_by_text('Dia a dia',exact=True).wait_for()
+ assert p.get_by_text('Planeje lavar antes de',exact=False).count()==1
+ click('Calça preta')
+ p.get_by_text('1 de ',exact=False).wait_for()
+ shot('28-mala-pronta')
+ click('Colocar os looks na agenda')
+ p.get_by_text('Looks da viagem na agenda.').wait_for()
+ agenda=lambda:sum(r['action']=='plan' for r in dados()['d']['history'])
+ assert agenda()==3
+ p.reload()
+ p.get_by_text('Look do Dia').wait_for(timeout=20000)
+ click('Planejamento')
+ click('Abrir a mala de viagem')
+ click('Colocar os looks na agenda')
+ p.get_by_text('Looks da viagem na agenda.').wait_for()
+ assert agenda()==3,'a agenda repetiu looks da viagem'
  b.close()
  print('OK')
 

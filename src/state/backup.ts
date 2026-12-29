@@ -8,16 +8,14 @@ import {
   type Item,
   type RecordLook,
 } from "../domain/looks.ts";
+import { maxDays, without, type Trip } from "../domain/trip.ts";
 import { tidy } from "../domain/adjust.ts";
+import { isoText, toDate } from "../domain/dates.ts";
 import { clean, type Data } from "./store.ts";
 
 // Mudar só quando um arquivo novo não puder ser lido por versões anteriores.
 const format = 1;
-const stamp = (d: Date) =>
-  [d.getFullYear(), d.getMonth() + 1, d.getDate()]
-    .map((n) => String(n).padStart(2, "0"))
-    .join("-");
-export const backupName = (d: Date) => "veste-backup-" + stamp(d) + ".json";
+export const backupName = (d: Date) => "veste-backup-" + isoText(d) + ".json";
 export const pack = (data: Data, now: Date) =>
   JSON.stringify({ app: "veste", format, created: now.getTime(), data });
 
@@ -61,6 +59,28 @@ const isRecord = (x: unknown) =>
   /^\d\d\/\d\d\/\d{4}$/.test(x.date) &&
   ["use", "fav", "no", "plan"].includes(x.action as string);
 
+const isTrip = (x: unknown) =>
+  isObject(x) &&
+  isText(x.city) &&
+  isText(x.source) &&
+  Array.isArray(x.packed) &&
+  x.packed.every(isText) &&
+  Array.isArray(x.washes) &&
+  x.washes.every((n) => isIndex(n, maxDays)) &&
+  Array.isArray(x.days) &&
+  x.days.length > 0 &&
+  x.days.length <= maxDays &&
+  x.days.every(
+    (d) =>
+      isObject(d) &&
+      isText(d.date) &&
+      toDate(d.date) !== null &&
+      isIndex(d.event, events.length) &&
+      [d.low, d.high, d.rain].every(Number.isFinite) &&
+      Array.isArray(d.ids) &&
+      d.ids.every(isText),
+  );
+
 export function unpack(text: string): { data: Data; created: number } {
   let file: unknown;
   try {
@@ -87,16 +107,21 @@ export function unpack(text: string): { data: Data; created: number } {
     !items.every(isItem) ||
     new Set(items.map((x) => x.id)).size !== items.length ||
     !Array.isArray(history) ||
-    !history.every(isRecord)
+    !history.every(isRecord) ||
+    (raw.trip !== null && !isTrip(raw.trip))
   )
     throw new BackupError("Este backup está danificado e não foi usado.");
   const ids = new Set(items.map((x) => x.id));
+  let trip = raw.trip as Trip | null;
+  for (const id of trip?.days.flatMap((d) => d.ids).concat(trip.packed) ?? [])
+    if (!ids.has(id)) trip = without(trip, id);
   const created = Number.isFinite(file.created) ? (file.created as number) : 0;
   return {
     created,
     data: {
       ...(raw as Data),
       backup: created,
+      trip,
       ctx: { ...ctx, locks: tidy(items, ctx.locks) },
       // Um registro só faz sentido com todas as suas peças.
       history: history.filter((r) => r.ids.every((id) => ids.has(id))),

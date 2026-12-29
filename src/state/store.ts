@@ -5,6 +5,7 @@ import {
   type RecordLook,
   type Context,
 } from "../domain/looks.ts";
+import type { Trip } from "../domain/trip.ts";
 export type Data = {
   name: string;
   items: Item[];
@@ -13,6 +14,7 @@ export type Data = {
   updated: number;
   // Instante do último backup feito neste aparelho.
   backup: number;
+  trip: Trip | null;
 };
 export type Storage = {
   getItem(key: string): Promise<string | null>;
@@ -26,6 +28,7 @@ export const clean: Data = {
   history: [],
   updated: 0,
   backup: 0,
+  trip: null,
 };
 const key = "veste-v1";
 const photoKey = (id: string) => "photo:" + id;
@@ -108,6 +111,11 @@ export function createStore(storage: Storage) {
       items: next.items.map((x) => ({ ...x, id: to(x.id) })),
       history: next.history.map((r) => ({ ...r, ids: r.ids.map(to) })),
       ctx: { ...next.ctx, locks: next.ctx.locks.map(to) },
+      trip: next.trip && {
+        ...next.trip,
+        packed: next.trip.packed.map(to),
+        days: next.trip.days.map((d) => ({ ...d, ids: d.ids.map(to) })),
+      },
     };
     const before = [...trash],
       added = data.items.filter((x) => x.photo);

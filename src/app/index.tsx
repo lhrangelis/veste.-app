@@ -58,6 +58,8 @@ import { pin, tidy } from "../domain/adjust";
 import { Adjust } from "../screens/Adjust";
 import { forgotten, rescue, since, type Forgotten } from "../domain/forgotten";
 import { ForgottenBox } from "../screens/ForgottenBox";
+import { TripPlan } from "../screens/TripPlan";
+import { without } from "../domain/trip";
 import { PlanNotice } from "../screens/PlanNotice";
 import { analyze } from "../backend/photo";
 import { forecast } from "../backend/weather";
@@ -204,7 +206,7 @@ export default function Home() {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (busy) return true;
       if (!page || !db.name) return false;
-      setPage(page === 5 || page === 6 ? 1 : 0);
+      setPage(page === 5 || page === 6 ? 1 : page === 9 ? 3 : 0);
       ask(false);
       note("");
       return true;
@@ -333,6 +335,18 @@ export default function Home() {
     go(0);
     note(pick.piece.name + ", " + since(pick) + ".");
   }
+  // Os looks da viagem substituem o que ela mesma já tinha agendado.
+  async function packAgenda() {
+    const looks: RecordLook[] = (db.trip?.days ?? [])
+      .filter((d) => d.ids.length)
+      .map((d) => ({ action: "plan", date: d.date, ids: d.ids }));
+    const same = (a: RecordLook, b: RecordLook) =>
+      a.action === "plan" && a.date === b.date && key(a.ids) === key(b.ids);
+    const rest = history.filter((r) => !looks.some((l) => same(r, l)));
+    if (!(await persist({ history: [...looks.reverse(), ...rest] }))) return;
+    go(3);
+    note("Looks da viagem na agenda.");
+  }
   function reset() {
     swap(null);
     select(0);
@@ -456,6 +470,7 @@ export default function Home() {
       {
         items: items.filter((i) => i.id !== x.id),
         history: history.filter((r) => !r.ids.includes(x.id)),
+        trip: without(db.trip, x.id),
         ctx: { ...ctx, locks: ctx.locks.filter((id) => id !== x.id) },
       },
       undefined,
@@ -572,7 +587,7 @@ export default function Home() {
       : history.filter((r) => r.action === "plan" || r.action === "use");
   const washing = items.filter((x) => x.status === dirty);
   const used = items.filter((x) => worn.includes(x.id) && !x.status);
-  const active = [0, 1, 2, 3, 4, 1, 1, 0, 0][page];
+  const active = [0, 1, 2, 3, 4, 1, 1, 0, 0, 3][page];
   return (
     <SafeAreaView style={s.screen}>
       <StatusBar style="dark" />
@@ -1245,9 +1260,40 @@ export default function Home() {
               <Btn text="Ver resultado" kind="primary" on={() => go(0)} />
             </>
           )}
+          {page === 9 && (
+            <>
+              {top("Mala de viagem", "Planejamento")}
+              <TripPlan
+                trip={db.trip}
+                items={items}
+                ctx={ctx}
+                history={history}
+                wait={setBusy}
+                note={note}
+                save={async (trip) => {
+                  const ok = await persist({ trip });
+                  // Marcar peças na lista não deve mover a tela.
+                  if (ok && trip?.days !== db.trip?.days)
+                    scroll.current?.scrollTo({ y: 0 });
+                  return ok;
+                }}
+                schedule={packAgenda}
+              />
+              <Btn text="Voltar ao planejamento" kind="link" on={() => go(3)} />
+            </>
+          )}
           {(page === 7 || page === 3) && (
             <>
               {top(page === 7 ? "Favoritos" : "Planejamento")}
+              {page === 3 && items.length > 0 && (
+                <Btn
+                  text={
+                    db.trip ? "Abrir a mala de viagem" : "Montar mala de viagem"
+                  }
+                  icon="briefcase"
+                  on={() => go(9)}
+                />
+              )}
               {page === 3 && !!pieces.length && (
                 <>
                   <Flat pieces={pieces} small />

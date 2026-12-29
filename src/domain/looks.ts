@@ -105,7 +105,8 @@ export const key = (ids: string[]) => [...ids].sort().join("|");
 export const feelToday = (c: Context, day: string) =>
   c.feelDay === day ? c.feel : 0;
 export const peak = (c: Context) => Math.max(c.temp, c.high ?? c.temp);
-export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
+// Todas as combinações possíveis, com nota e motivo.
+export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
   const blocked = blocker(ctx.avoid),
     occasion = guide(ctx.event);
   const available = items.filter((x) => x.status === 0 && !blocked(x));
@@ -127,9 +128,16 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
     return {
       message:
         "Uma peça fixada está indisponível ou bloqueada. Retire a fixação.",
-      looks: [],
+      options: [],
     };
-  function quality(x: Item) {
+  const notes = new Map<string, number>();
+  // Lida milhares de vezes por conta. Calcular uma vez por peça.
+  const quality = (x: Item) => {
+    let n = notes.get(x.id);
+    if (n === undefined) notes.set(x.id, (n = judge(x)));
+    return n;
+  };
+  function judge(x: Item) {
     const target =
       x.category === 2 ? (cold < 12 ? 2 : 1) : hot ? 0 : cold < 13 ? 2 : 1;
     return (
@@ -250,6 +258,16 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
         ctx.locks.every((id) => x.ids.includes(id)) &&
         !rejected.has(key(x.ids)),
     );
+  const message = !shoes.length
+    ? "Adicione ou libere um calçado."
+    : !bases.length
+      ? "Cadastre uma parte de cima e uma de baixo ou uma peça única."
+      : "Sem opções para estes filtros. Revise as peças fixadas ou limpe as recusas.";
+  return { options, message };
+}
+// Até cinco sugestões, com desconto para as que repetem peças.
+export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
+  const { options, message } = combine(items, ctx, history);
   const looks: typeof options = [];
   while (options.length && looks.length < 5) {
     const adjusted = (x: (typeof options)[number]) =>
@@ -264,10 +282,5 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
       if (adjusted(options[j]) > adjusted(options[best])) best = j;
     looks.push(options.splice(best, 1)[0]);
   }
-  const message = !shoes.length
-    ? "Adicione ou libere um calçado."
-    : !bases.length
-      ? "Cadastre uma parte de cima e uma de baixo ou uma peça única."
-      : "Sem opções para estes filtros. Revise as peças fixadas ou limpe as recusas.";
   return { looks, message };
 }
