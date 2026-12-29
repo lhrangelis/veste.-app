@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.8
+# QA • Veste. 0.9.9
 
 ## Executado no computador
 
@@ -138,8 +138,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 
 - BlueStacks, Android 9: confirmação some, erro permanece, toque fecha e avisos seguidos não se atropelam.
 
+### 0.9.9 · Fotos recortadas menores, 29/12/2026
+
+- 1 teste em `npm test`: WebP aceito, formato 1 ainda lido e outros tipos recusados.
+- BlueStacks, Android 9: duas fotos importadas, medidas no backup e restauradas em instalação limpa. Jaqueta de 561 para 34 KB e camiseta de 172 para 9 KB, em base64.
+
 ## Pendente em Android físico
 
+- [ ] Comparar o recorte de uma roupa com estampa ou renda antes e depois de salvar.
 - [ ] Com TalkBack, conferir se a confirmação é lida inteira antes de sumir.
 - [ ] Favoritar looks do próprio armário e conferir se a explicação faz sentido.
 - [ ] Em um dia acima de 32°, conferir se as sugestões do Início estão leves o bastante.

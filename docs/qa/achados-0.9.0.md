@@ -75,7 +75,7 @@ Desenvolvidas uma por versão e testadas no BlueStacks.
 | S03 · feita na 0.9.6 | Priorizar a peça leve no dia mais quente da mala | Dia de até 41° recebeu calça, e a bermuda foi para o de 34° |
 | S04 · feita na 0.9.7 | Manter o motivo da sugestão depois de favoritar | O texto vira uma lista como “Camiseta preta Preto”, com cor repetida |
 | S05 · feita na 0.9.8 | Fechar sozinhos os avisos de sucesso | “Look agendado” continuava na tela no dia seguinte |
-| S06 | Reduzir as fotos recortadas | A jaqueta ocupa 575 KB, e sete peças geram backup de 1,2 MB |
+| S06 · feita na 0.9.9 | Reduzir as fotos recortadas | A jaqueta ocupa 575 KB, e sete peças geram backup de 1,2 MB |
 | S07 | Contraste para peça branca no tema claro | A bermuda branca quase some no fundo branco |
 | S08 | Corrigir “1 de 1 sugestões” | Concordância |
 

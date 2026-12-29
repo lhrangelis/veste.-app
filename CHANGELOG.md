@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.9.9 · 29/12/2026 · Fotos recortadas menores
+
+[Detalhes e decisões](docs/historico/v0.9.9.md) e [capturas](docs/telas/v0.9.9). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- Fotos com o fundo removido passam a ser salvas em **WebP**, com a mesma transparência e muito menos espaço.
+- O backup fica menor. Arquivos das versões anteriores continuam válidos.
+
 ## 0.9.8 · 29/12/2026 · Avisos de sucesso somem sozinhos
 
 [Detalhes e decisões](docs/historico/v0.9.8.md) e [capturas](docs/telas/v0.9.8). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
