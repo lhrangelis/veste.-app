@@ -39,6 +39,7 @@ import {
   events,
   rank,
   key,
+  feelToday,
   peak,
   blocker,
   traits,
@@ -207,9 +208,10 @@ export default function Home() {
     });
     return () => sub.remove();
   }, [page, busy, db.name]);
+  const feel = feelToday(ctx, day);
   const { looks, message } = useMemo(
-    () => rank(items, ctx, history),
-    [items, ctx, history],
+    () => rank(items, { ...ctx, feel }, history),
+    [items, ctx, feel, history],
   );
   const look = looks[index % Math.max(1, looks.length)];
   const plan = useMemo(
@@ -287,6 +289,20 @@ export default function Home() {
         : count(list.length) +
             (list.length === 1 ? " liberada." : " liberadas."),
     );
+  }
+  // Um toque refaz a sugestão. Outro toque no mesmo botão volta ao normal.
+  async function feelNow(value: number) {
+    const next = { ...ctx, feel: feel === value ? 0 : value, feelDay: day };
+    const [best] = rank(items, next, history).looks;
+    if (!(await persist({ ctx: next }))) return;
+    if (plan) skip(day + key(plan.record.ids));
+    reset();
+    if (next.feel && best && key(best.ids) === key(ids))
+      note(
+        "Esta já é a opção mais " +
+          (value < 0 ? "quente" : "leve") +
+          " para esta ocasião.",
+      );
   }
   function reset() {
     swap(null);
@@ -599,6 +615,22 @@ export default function Home() {
                       })
                     : ""}
                 </Text>
+              )}
+              {items.length > 0 && (
+                <View style={s.wrap}>
+                  <Btn
+                    text="Estou com frio"
+                    icon="wind"
+                    kind={feel < 0 ? "active" : "normal"}
+                    on={() => feelNow(-1)}
+                  />
+                  <Btn
+                    text="Estou com calor"
+                    icon="thermometer"
+                    kind={feel > 0 ? "active" : "normal"}
+                    on={() => feelNow(1)}
+                  />
+                </View>
               )}
               {ctx.locks.length > 0 && (
                 <View style={s.wrap}>

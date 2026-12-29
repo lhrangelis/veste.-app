@@ -69,6 +69,9 @@ export type Context = {
   // IDs das peças fixadas, no máximo uma por lugar no look.
   locks: string[];
   formal: number;
+  // Como a pessoa está agora: -1 com frio, 1 com calor. Vale só em `feelDay`.
+  feel: number;
+  feelDay: string;
 };
 export type RecordLook = {
   ids: string[];
@@ -90,6 +93,8 @@ export const initial: Context = {
   avoid: "",
   locks: [],
   formal: 0,
+  feel: 0,
+  feelDay: "",
 };
 // Até a 0.4.0 havia uma só peça fixada, no campo `lock`.
 export function readContext(saved: Partial<Context> & { lock?: string }) {
@@ -97,13 +102,17 @@ export function readContext(saved: Partial<Context> & { lock?: string }) {
   return { ...initial, ...ctx, locks: ctx.locks ?? (lock ? [lock] : []) };
 }
 export const key = (ids: string[]) => [...ids].sort().join("|");
+export const feelToday = (c: Context, day: string) =>
+  c.feelDay === day ? c.feel : 0;
 export const peak = (c: Context) => Math.max(c.temp, c.high ?? c.temp);
 export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
   const blocked = blocker(ctx.avoid),
     occasion = guide(ctx.event);
   const available = items.filter((x) => x.status === 0 && !blocked(x));
-  const cold = Math.min(ctx.temp, ctx.low) + ctx.comfort * 4;
-  const hot = peak(ctx) + ctx.comfort * 4 >= 24;
+  // O que a pessoa sente agora pesa mais que a preferência do perfil.
+  const shift = ctx.comfort * 4 + ctx.feel * 6;
+  const cold = Math.min(ctx.temp, ctx.low) + shift;
+  const hot = ctx.feel >= 0 && peak(ctx) + shift >= 24;
   const goal = Math.max(0, Math.min(2, occasion.formal + ctx.formal));
   const uses = history.filter((r) => r.action === "use").slice(0, 7);
   const rejected = new Set(
@@ -126,7 +135,7 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
     return (
       10 -
       3 * Math.abs(goal - x.formal) -
-      2 * Math.abs(x.warm - target) +
+      (ctx.feel ? 4 : 2) * Math.abs(x.warm - target) +
       (x.style === ctx.style ? 4 : 0) +
       (occasion.styles.includes(x.style) ? 2 : 0) +
       (occasion.good(x.name) ? 3 : 0) -
@@ -157,7 +166,9 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
   ];
   const layer =
     jackets.find(fixed) ??
-    (cold < 19 || (ctx.rain >= 50 && jackets[0]?.rain) ? jackets[0] : null);
+    (cold < 19 || ctx.feel < 0 || (ctx.rain >= 50 && jackets[0]?.rain)
+      ? jackets[0]
+      : null);
   const extra =
     extras.find(fixed) ??
     extras.find(
@@ -199,9 +210,15 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
               casual.map((x) => x.name).join(", ") +
               "."
             : events[ctx.event] + " · " + levels[goal] + ".",
-          cold < 19
+          ctx.feel
+            ? "Refeito porque você está com " +
+              (ctx.feel < 0 ? "frio." : "calor.")
+            : "",
+          cold < 19 || ctx.feel < 0
             ? layer
-              ? "Leve " + layer.name + " para o período mais frio."
+              ? "Leve " +
+                layer.name +
+                (ctx.feel < 0 ? "." : " para o período mais frio.")
               : "Pode esfriar. Falta uma camada disponível."
             : hot
               ? ""

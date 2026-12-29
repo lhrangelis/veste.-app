@@ -48,6 +48,7 @@ const isContext = (x: Loose) =>
   Object.entries(initial).every(([k, v]) => typeof x[k] === typeof v) &&
   Array.isArray(x.locks) &&
   x.locks.every(isText) &&
+  [-1, 0, 1].includes(x.feel as number) &&
   isIndex(x.event, events.length) &&
   isIndex(x.style, styles.length) &&
   (x.high === undefined || Number.isFinite(x.high));

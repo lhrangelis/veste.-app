@@ -184,6 +184,23 @@ with sync_playwright() as pw:
  while fixas.count():
   n=fixas.count();fixas.first.click()
   p.wait_for_function("n=>JSON.parse(localStorage['veste-v1']).ctx.locks.length===n",arg=n-1)
+ # Frio e calor em um dia ameno.
+ click('Montar look')
+ click('Dia a dia')
+ for campo,valor in [('Saída °C','22'),('Mínima °C','20'),('Máxima °C','23')]:
+  p.get_by_label(campo,exact=True).fill(valor)
+ click('Ver combinações')
+ assert p.get_by_label('Jaqueta jeans').count()==0
+ click('Estou com frio')
+ p.get_by_text('Refeito porque você está com frio.',exact=False).wait_for()
+ assert p.get_by_label('Jaqueta jeans').count()==1
+ shot('23-estou-com-frio')
+ click('Estou com calor')
+ p.get_by_text('Refeito porque você está com calor.',exact=False).wait_for()
+ assert p.get_by_label('Jaqueta jeans').count()==0
+ shot('24-estou-com-calor')
+ click('Estou com calor')
+ p.get_by_text('Refeito porque',exact=False).wait_for(state='detached')
  b.close()
  print('OK')
 
