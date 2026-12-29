@@ -201,6 +201,22 @@ with sync_playwright() as pw:
  shot('24-estou-com-calor')
  click('Estou com calor')
  p.get_by_text('Refeito porque',exact=False).wait_for(state='detached')
+ # Peças esquecidas: último uso do tênis branco e da camiseta branca no passado.
+ assert p.get_by_text('Usar uma peça esquecida',exact=False).count()==0
+ p.evaluate("""()=>{const d=JSON.parse(localStorage['veste-v1']);const id=n=>d.items.find(x=>x.name===n).id;const f=n=>{const h=new Date();h.setDate(h.getDate()-n);return [h.getDate(),h.getMonth()+1,h.getFullYear()].map(n=>String(n).padStart(2,'0')).join('/')};
+ d.history=d.history.filter(r=>r.action==='fav');d.history.push({action:'use',date:f(45),ids:[id('Tênis branco')]},{action:'use',date:f(33),ids:[id('Camiseta branca')]});localStorage['veste-v1']=JSON.stringify(d)}""")
+ p.reload()
+ p.get_by_text('Look do Dia').wait_for(timeout=20000)
+ click('Guarda-roupa')
+ p.get_by_text('45 dias',exact=True).wait_for()
+ shot('25-esquecidas')
+ p.get_by_label('Montar look com Tênis branco, 45 dias').click()
+ p.get_by_text('Tênis branco, sem uso há 45 dias.').wait_for()
+ assert p.get_by_label('Tênis branco').count()==1
+ shot('26-look-com-esquecida')
+ click('Usei hoje')
+ click('Nada por agora')
+ p.get_by_text('Usar uma peça esquecida (1)').wait_for()
  b.close()
  print('OK')
 

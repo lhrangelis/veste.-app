@@ -56,6 +56,8 @@ import { dateText, daysBetween, toDate } from "../domain/dates";
 import { planFor } from "../domain/plan";
 import { pin, tidy } from "../domain/adjust";
 import { Adjust } from "../screens/Adjust";
+import { forgotten, rescue, since, type Forgotten } from "../domain/forgotten";
+import { ForgottenBox } from "../screens/ForgottenBox";
 import { PlanNotice } from "../screens/PlanNotice";
 import { analyze } from "../backend/photo";
 import { forecast } from "../backend/weather";
@@ -100,6 +102,7 @@ export default function Home() {
   // Look agendado que a pessoa dispensou para ver as sugestões.
   const [skipped, skip] = useState("");
   const [day, setDay] = useState(today);
+  const [turn, setTurn] = useState(0);
   const saving = useRef(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const { ctx, items, history } = db;
@@ -218,6 +221,10 @@ export default function Home() {
     () => planFor(day, items, history, ctx.avoid),
     [day, items, history, ctx.avoid],
   );
+  const asleep = useMemo(
+    () => forgotten(items, history, ctx.avoid, toDate(day) ?? new Date()),
+    [items, history, ctx.avoid, day],
+  );
   const planned =
     plan && !plan.problems.length && skipped !== day + key(plan.record.ids)
       ? plan.pieces
@@ -303,6 +310,28 @@ export default function Home() {
           (value < 0 ? "quente" : "leve") +
           " para esta ocasião.",
       );
+  }
+  // Cada toque sem peça escolhida passa para a próxima esquecida.
+  function wake(chosen?: Forgotten) {
+    const found = rescue(
+      chosen ? [chosen] : asleep,
+      items,
+      { ...ctx, feel },
+      history,
+    );
+    if (!found.length) {
+      note(
+        "Não há combinação com " +
+          (chosen ? chosen.piece.name : "estas peças") +
+          " agora. Confira o que está disponível ou limpe as recusas.",
+      );
+      return;
+    }
+    const pick = found[turn % found.length];
+    setTurn(chosen ? 0 : turn + 1);
+    swap(pick.look.pieces);
+    go(0);
+    note(pick.piece.name + ", " + since(pick) + ".");
   }
   function reset() {
     swap(null);
@@ -785,6 +814,13 @@ export default function Home() {
                   <Btn text="Revisar guarda-roupa" on={() => go(1)} />
                 </>
               )}
+              {asleep.length > 0 && (
+                <Btn
+                  text={"Usar uma peça esquecida (" + asleep.length + ")"}
+                  icon="refresh-cw"
+                  on={() => wake()}
+                />
+              )}
               <Btn
                 text="Alterar clima e ocasião"
                 kind="link"
@@ -816,6 +852,7 @@ export default function Home() {
                 pieces={washing}
                 release={(list) => launder(list, washed)}
               />
+              <ForgottenBox list={asleep} suggest={wake} />
               <Field
                 label="Buscar"
                 placeholder="Nome, cor ou situação"
