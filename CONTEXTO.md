@@ -2,7 +2,7 @@
 
 **Atualização em 28/12/2026 · MVP v0.9.11 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As versões 0.2.0 em diante são feitas na branch `feature`, uma feature por versão. A sequência terminou na 0.9.0 e aguarda a decisão de juntar à `main`. Em 29/12, um APK de teste rodou no BlueStacks. A correção dos [achados](docs/qa/achados-0.9.0.md) segue por etapas: críticos na 0.9.1, importantes na 0.9.2 e pontos de atenção na 0.9.3. Todos foram retestados no BlueStacks. As sugestões S01 a S08 saíram uma por versão, da 0.9.4 à 0.9.11, também testadas no BlueStacks. Próximo passo: celular físico, quando houver tempo, e a decisão de juntar a `feature` à `main`. A chave que assina o app fica em Documentos/Veste-chave, fora do Git, e precisa de uma cópia de segurança.
+> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As versões 0.2.0 em diante são feitas na branch `feature`, uma feature por versão. A sequência terminou na 0.9.0. Em 29/12, a `feature` foi levada à `main` com tudo até a 0.9.11, e a branch foi mantida. Em 29/12, um APK de teste rodou no BlueStacks. A correção dos [achados](docs/qa/achados-0.9.0.md) segue por etapas: críticos na 0.9.1, importantes na 0.9.2 e pontos de atenção na 0.9.3. Todos foram retestados no BlueStacks. As sugestões S01 a S08 saíram uma por versão, da 0.9.4 à 0.9.11, também testadas no BlueStacks. Próximo passo: celular físico, quando houver tempo. A chave que assina o app fica em Documentos/Veste-chave, fora do Git, e precisa de uma cópia de segurança.
 
 ## 1. Retomada em cinco minutos
 
@@ -225,8 +225,8 @@ Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), 
 | `c479f5e` | 0.1.1: novo treino do reconhecimento |
 | `921501a` | 0.1.1: contorno de peças claras e pedido de categoria na dúvida |
 | `c9a2881` | 0.1.2: máxima do dia, ocasiões, formalidade e bloqueio por palavra |
-| Tags `v0.9.1` a `v0.9.11` | Correções P01 a P14 e sugestões S01 a S08 do teste no BlueStacks, na branch `feature` |
-| Tags `v0.2.0` a `v0.9.0` | Uma feature por versão, na branch `feature`, com um commit da feature e um da versão |
+| Tags `v0.9.1` a `v0.9.11` | Correções P01 a P14 e sugestões S01 a S08 do teste no BlueStacks, feitas na branch `feature` e já na `main` |
+| Tags `v0.2.0` a `v0.9.0` | Uma feature por versão, feitas na branch `feature` e já na `main`, com um commit da feature e um da versão |
 
 **Ao encerrar cada sessão**
 
