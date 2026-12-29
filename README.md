@@ -1,4 +1,4 @@
-# Veste. · Android 0.9.15
+# Veste. · Android 0.10.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.15
+## Novidades da 0.10.0
 
-- **Histórico preservado.** Ao excluir uma peça, os dias em que ela foi usada continuam no calendário.
+- **Menos repetição.** Roupas usadas nos últimos dias, ou já agendadas, dão a vez às outras.
 
-<img src="docs/telas/v0.9.15/01-aviso.png" alt="Aviso antes de excluir" width="30%"> <img src="docs/telas/v0.9.15/02-calendario.png" alt="Uso com peça excluída" width="30%">
+<img src="docs/telas/v0.10.0/01-outra.png" alt="Outra peça na frente" width="30%"> <img src="docs/telas/v0.10.0/02-motivo.png" alt="Aviso de uso recente" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

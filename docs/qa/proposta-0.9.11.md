@@ -8,7 +8,7 @@
 | C02 · feita na 0.9.13 | Camada e acessório eram os mesmos nas cinco sugestões | Variar os dois, sem perder a proteção contra frio e chuva |
 | C03 · feita na 0.9.14 | A previsão usava a primeira cidade encontrada, que pode ser de outro estado | Mostrar as opções com o estado e guardar a escolha |
 | C04 · feita na 0.9.15 | Excluir uma peça apagava os usos dela do calendário | Manter o registro com a indicação de peça excluída |
-| R02 | Uso recente pesava pouco e a agenda não contava | Segurar peças usadas há poucos dias ou já agendadas |
+| R02 · feita na 0.10.0 | Uso recente pesava pouco e a agenda não contava | Segurar peças usadas há poucos dias ou já agendadas |
 | R01 | O look agendado não olhava a previsão da data | Avisar quando o clima do dia não combina com a roupa |
 | R03 | “Não curti” não dizia o motivo | Perguntar o motivo e usar nas próximas sugestões |
 | R04 | Não havia visão do uso do armário | Peças mais usadas, parte do armário em uso e custo por uso |

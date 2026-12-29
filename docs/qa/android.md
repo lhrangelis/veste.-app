@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.15
+# QA • Veste. 0.10.0
 
 ## Executado no computador
 
@@ -174,8 +174,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 4 testes em `npm test`: exclusão, contagens, backup e restauração com identificadores repetidos.
 - BlueStacks, Android 9: exclusão com uso, favorito e plano, reabertura do app e restauração de um backup do formato 1.
 
+### 0.10.0 · Menos repetição, 29/12/2026
+
+- 4 testes em `npm test`: uso recente, reserva, explicação e datas inválidas.
+- BlueStacks, Android 9: favorita usada ontem ou agendada cede a vez, e volta uma semana depois, com a data do aparelho alterada.
+
 ## Pendente em Android físico
 
+- [ ] Registrar o uso por uma semana e avaliar se a pausa de quatro dias é adequada.
 - [ ] Excluir uma peça já usada e conferir o calendário.
 - [ ] Consultar a própria cidade e conferir o estado mostrado.
 - [ ] Conferir se as jaquetas alternadas fazem sentido em um armário real.

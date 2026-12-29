@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.10.0 · 29/12/2026 · Menos repetição
+
+[Detalhes e decisões](docs/historico/v0.10.0.md) e [capturas](docs/telas/v0.10.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Peça usada há menos de quatro dias dá a vez às outras.** Pesa mais nas partes de cima e peças únicas, menos nas de baixo e quase nada em calçado, camada e acessório.
+- **Peça agendada para os próximos três dias fica reservada** e deixa de encabeçar as sugestões.
+- Quando não há alternativa, o look aparece e diz: “último uso ontem” ou “está no look de 31/12”.
+- 133 testes.
+
 ## 0.9.15 · 29/12/2026 · Histórico preservado
 
 [Detalhes e decisões](docs/historico/v0.9.15.md) e [capturas](docs/telas/v0.9.15). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
