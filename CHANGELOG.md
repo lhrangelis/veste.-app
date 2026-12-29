@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.15.0 · 29/12/2026 · Lembretes
+
+[Detalhes e decisões](docs/historico/v0.15.0.md) e [capturas](docs/telas/v0.15.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Lembrete do look do dia**, todo dia no horário escolhido.
+- **Lembrete de backup**, um mês depois do último, ou uma semana depois da primeira peça se ainda não houver nenhum.
+- Os dois são opcionais, começam desligados e ficam no Perfil. Funcionam sem internet e sem conta.
+- 151 testes.
+
 ## 0.14.0 · 29/12/2026 · Armário grande
 
 [Detalhes e decisões](docs/historico/v0.14.0.md) e [capturas](docs/telas/v0.14.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

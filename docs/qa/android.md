@@ -1,4 +1,4 @@
-# QA • Veste. 0.14.0
+# QA • Veste. 0.15.0
 
 ## Executado no computador
 
@@ -199,8 +199,16 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - Medição com 10, 50, 100 e 200 peças, antes e depois. Com 200, o quadro mediano na rolagem caiu de 300 para 5 ms e a memória, de 342 para 161 MB.
 - BlueStacks, Android 9, com 200 peças: busca, foco do campo, filtro, abertura de uma peça, lista vazia e fim da lista.
 
+### 0.15.0 · Lembretes, 29/12/2026
+
+- 3 testes em `npm test`: horários, data do lembrete de backup e restauração.
+- BlueStacks, Android 9: ligar, reabrir sem duplicar, receber o aviso com o app fechado, abrir pelo aviso e desligar. A data do aparelho foi adiantada para o teste.
+
 ## Pendente em Android físico
 
+- [ ] Lembretes no Android 13 ou mais novo: conceder e negar a permissão, inclusive depois de negar uma vez.
+- [ ] Receber o aviso com o aparelho parado por horas e depois de reiniciar.
+- [ ] Ver o ícone do aviso na barra de status.
 - [ ] Rolar o Guarda-roupa com um armário real e observar travamentos.
 - [ ] Digitar preço com vírgula no teclado do aparelho.
 - [ ] Recusar looks com motivo por alguns dias e avaliar se as sugestões melhoram.

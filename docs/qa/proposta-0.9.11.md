@@ -13,6 +13,6 @@
 | R03 · feita na 0.12.0 | “Não curti” não dizia o motivo | Perguntar o motivo e usar nas próximas sugestões |
 | R04 · feita na 0.13.0 | Não havia visão do uso do armário | Peças mais usadas, parte do armário em uso e custo por uso |
 | R06 · feita na 0.14.0 | Todas as fotos são carregadas ao abrir | Medir com 50, 100 e 200 peças e corrigir se ficar lento |
-| R05 | Não havia lembretes | Look do dia no horário escolhido e backup atrasado, opcionais |
+| R05 · feita na 0.15.0 | Não havia lembretes | Look do dia no horário escolhido e backup atrasado, opcionais |
 
 Ficam de fora por enquanto: login, sincronização na nuvem e provador virtual.
