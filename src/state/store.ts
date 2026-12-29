@@ -1,5 +1,6 @@
 import {
   initial,
+  readContext,
   type Item,
   type RecordLook,
   type Context,
@@ -53,6 +54,7 @@ export function createStore(storage: Storage) {
       ...clean,
       ...JSON.parse(raw),
     };
+    data.ctx = readContext(data.ctx);
     // Sem a foto, a peça abre com photo "" e pode ser fotografada de novo.
     for (const x of data.items)
       x.photo = (await storage.getItem(photoKey(x.id)).catch(() => null)) ?? "";
@@ -105,7 +107,7 @@ export function createStore(storage: Storage) {
       ...next,
       items: next.items.map((x) => ({ ...x, id: to(x.id) })),
       history: next.history.map((r) => ({ ...r, ids: r.ids.map(to) })),
-      ctx: { ...next.ctx, lock: to(next.ctx.lock) },
+      ctx: { ...next.ctx, locks: next.ctx.locks.map(to) },
     };
     const before = [...trash],
       added = data.items.filter((x) => x.photo);

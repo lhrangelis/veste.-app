@@ -1,4 +1,5 @@
-import type { Context, Item } from "./looks";
+import { tidy } from "./adjust.ts";
+import type { Context, Item } from "./looks.ts";
 
 export const clean = 0,
   dirty = 1;
@@ -17,9 +18,8 @@ export function wash(
   const items = data.items.map((x) =>
     ids.includes(x.id) && x.status === from ? { ...x, status: to } : x,
   );
-  const locked = items.find((x) => x.id === data.ctx.lock);
   return {
     items,
-    ctx: locked?.status ? { ...data.ctx, lock: "" } : data.ctx,
+    ctx: { ...data.ctx, locks: tidy(items, data.ctx.locks) },
   };
 }

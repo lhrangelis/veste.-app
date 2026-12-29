@@ -135,7 +135,9 @@ test("acessório que não combina com a ocasião fica de fora", () => {
   assert.ok(!first(stock, event("Academia")).includes("Gravata"));
   assert.ok(first(stock, event("Casamento")).includes("Gravata"));
   assert.ok(
-    first(stock, { ...event("Academia"), lock: "Gravata" }).includes("Gravata"),
+    first(stock, { ...event("Academia"), locks: ["Gravata"] }).includes(
+      "Gravata",
+    ),
   );
 });
 

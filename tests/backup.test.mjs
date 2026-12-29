@@ -22,7 +22,7 @@ const profile = (name, items, other = {}) => ({
   ...clean,
   name,
   items,
-  ctx: { ...clean.ctx, lock: items[0]?.id ?? "" },
+  ctx: { ...clean.ctx, locks: items.slice(0, 1).map((x) => x.id) },
   history: items.length
     ? [{ ids: items.map((x) => x.id), action: "use", date: "28/12/2026" }]
     : [],
@@ -64,7 +64,7 @@ const shape = (d) => ({
     ...r,
     ids: r.ids.map((id) => d.items.findIndex((x) => x.id === id)),
   })),
-  lock: d.items.findIndex((x) => x.id === d.ctx.lock),
+  locks: d.ctx.locks.map((id) => d.items.findIndex((x) => x.id === id)),
 });
 
 test("o arquivo leva tudo para uma instalação vazia", async () => {
@@ -154,10 +154,10 @@ test("completa campos novos e descarta referências perdidas", () => {
   const file = JSON.parse(pack(profile("Ravi", [piece("a")]), now));
   delete file.data.backup;
   delete file.data.ctx.formal;
-  file.data.ctx.lock = "sumiu";
+  file.data.ctx.locks = ["sumiu", "a"];
   file.data.history.push({ ids: ["sumiu"], action: "fav", date: "01/01/2026" });
   const { data } = unpack(JSON.stringify(file));
   assert.equal(data.ctx.formal, 0);
-  assert.equal(data.ctx.lock, "");
+  assert.deepEqual(data.ctx.locks, ["a"]);
   assert.equal(data.history.length, 1);
 });

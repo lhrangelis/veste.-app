@@ -28,10 +28,10 @@ test("só inclui IDs disponíveis, inclusive com fixação", () => {
   for (const status of [1, 2, 3]) {
     const stock = [...basic, item("outro", 4, { status })];
     assert.equal(looks(stock).length, 1);
-    assert.equal(looks(stock, { lock: "outro" }).length, 0);
+    assert.equal(looks(stock, { locks: ["outro"] }).length, 0);
   }
   assert.equal(looks(basic, { avoid: "TENIS" }).length, 0);
-  assert.equal(looks(basic, { lock: "desconhecido" }).length, 0);
+  assert.equal(looks(basic, { locks: ["desconhecido"] }).length, 0);
 });
 test("gera até cinco opções únicas e respeita a peça fixa", () => {
   const stock = [
@@ -39,7 +39,7 @@ test("gera até cinco opções únicas e respeita a peça fixa", () => {
     ...Array.from({ length: 9 }, (_, i) => item(String(i), 0)),
     item("bota", 4),
   ];
-  const options = looks(stock, { lock: "bota" });
+  const options = looks(stock, { locks: ["bota"] });
   assert.equal(new Set(options.map((l) => key(l.ids))).size, 5);
   assert.ok(
     options.every(

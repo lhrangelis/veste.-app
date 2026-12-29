@@ -66,7 +66,8 @@ export type Context = {
   comfort: number;
   color: string;
   avoid: string;
-  lock: string;
+  // IDs das peças fixadas, no máximo uma por lugar no look.
+  locks: string[];
   formal: number;
 };
 export type RecordLook = {
@@ -87,9 +88,14 @@ export const initial: Context = {
   comfort: 0,
   color: "",
   avoid: "",
-  lock: "",
+  locks: [],
   formal: 0,
 };
+// Até a 0.4.0 havia uma só peça fixada, no campo `lock`.
+export function readContext(saved: Partial<Context> & { lock?: string }) {
+  const { lock, ...ctx } = saved;
+  return { ...initial, ...ctx, locks: ctx.locks ?? (lock ? [lock] : []) };
+}
 export const key = (ids: string[]) => [...ids].sort().join("|");
 export const peak = (c: Context) => Math.max(c.temp, c.high ?? c.temp);
 export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
@@ -107,11 +113,11 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
       .map((r) => key(r.ids)),
   );
   const favorites = history.filter((r) => r.action === "fav");
-  const disabled = ctx.lock && !available.some((x) => x.id === ctx.lock);
-  if (disabled)
+  const fixed = (x: Item) => ctx.locks.includes(x.id);
+  if (!ctx.locks.every((id) => available.some((x) => x.id === id)))
     return {
       message:
-        "A peça fixada está indisponível ou bloqueada. Retire a fixação.",
+        "Uma peça fixada está indisponível ou bloqueada. Retire a fixação.",
       looks: [],
     };
   function quality(x: Item) {
@@ -136,8 +142,7 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
       .filter((x) => x.category === i)
       .sort(
         (a, b) =>
-          Number(b.id === ctx.lock) - Number(a.id === ctx.lock) ||
-          quality(b) - quality(a),
+          Number(fixed(b)) - Number(fixed(a)) || quality(b) - quality(a),
       )
       .slice(0, 10);
   }
@@ -151,10 +156,10 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
     ...tops.flatMap((x) => pants.map((y) => [x, y])),
   ];
   const layer =
-    jackets.find((x) => x.id === ctx.lock) ??
+    jackets.find(fixed) ??
     (cold < 19 || (ctx.rain >= 50 && jackets[0]?.rain) ? jackets[0] : null);
   const extra =
-    extras.find((x) => x.id === ctx.lock) ??
+    extras.find(fixed) ??
     extras.find(
       (x) =>
         (x.liked || x.style === ctx.style || occasion.good(x.name)) &&
@@ -225,7 +230,8 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
     )
     .filter(
       (x) =>
-        (!ctx.lock || x.ids.includes(ctx.lock)) && !rejected.has(key(x.ids)),
+        ctx.locks.every((id) => x.ids.includes(id)) &&
+        !rejected.has(key(x.ids)),
     );
   const looks: typeof options = [];
   while (options.length && looks.length < 5) {
@@ -245,6 +251,6 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
     ? "Adicione ou libere um calçado."
     : !bases.length
       ? "Cadastre uma parte de cima e uma de baixo ou uma peça única."
-      : "Sem opções para estes filtros. Revise a peça fixada ou limpe as recusas.";
+      : "Sem opções para estes filtros. Revise as peças fixadas ou limpe as recusas.";
   return { looks, message };
 }

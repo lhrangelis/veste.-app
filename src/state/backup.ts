@@ -2,11 +2,13 @@ import {
   categories,
   events,
   initial,
+  readContext,
   statuses,
   styles,
   type Item,
   type RecordLook,
 } from "../domain/looks.ts";
+import { tidy } from "../domain/adjust.ts";
 import { clean, type Data } from "./store.ts";
 
 // Mudar só quando um arquivo novo não puder ser lido por versões anteriores.
@@ -44,6 +46,8 @@ const isItem = (x: unknown) =>
   /^($|data:image\/(jpeg|png);base64,)/.test(x.photo);
 const isContext = (x: Loose) =>
   Object.entries(initial).every(([k, v]) => typeof x[k] === typeof v) &&
+  Array.isArray(x.locks) &&
+  x.locks.every(isText) &&
   isIndex(x.event, events.length) &&
   isIndex(x.style, styles.length) &&
   (x.high === undefined || Number.isFinite(x.high));
@@ -70,7 +74,7 @@ export function unpack(text: string): { data: Data; created: number } {
       "Este backup foi feito em uma versão mais nova do Veste. Atualize o app.",
     );
   const raw: Loose = { ...clean, ...file.data };
-  const ctx = { ...initial, ...(isObject(raw.ctx) ? raw.ctx : {}) };
+  const ctx = readContext(isObject(raw.ctx) ? raw.ctx : {});
   const items = raw.items as Item[],
     history = raw.history as RecordLook[];
   if (
@@ -92,7 +96,7 @@ export function unpack(text: string): { data: Data; created: number } {
     data: {
       ...(raw as Data),
       backup: created,
-      ctx: ids.has(ctx.lock) ? ctx : { ...ctx, lock: "" },
+      ctx: { ...ctx, locks: tidy(items, ctx.locks) },
       // Um registro só faz sentido com todas as suas peças.
       history: history.filter((r) => r.ids.every((id) => ids.has(id))),
     },

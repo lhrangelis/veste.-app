@@ -53,6 +53,8 @@ import { LaundryBox, WashPrompt, count } from "../screens/Laundry";
 import { clean as washed, dirty, wash } from "../domain/laundry";
 import { dateText, daysBetween, toDate } from "../domain/dates";
 import { planFor } from "../domain/plan";
+import { pin, tidy } from "../domain/adjust";
+import { Adjust } from "../screens/Adjust";
 import { PlanNotice } from "../screens/PlanNotice";
 import { analyze } from "../backend/photo";
 import { forecast } from "../backend/weather";
@@ -387,12 +389,13 @@ export default function Home() {
       return;
     }
     const exists = items.some((x) => x.id === draft.id);
+    const next = exists
+      ? items.map((x) => (x.id === draft.id ? draft : x))
+      : [draft, ...items];
     const ok = await persist(
       {
-        items: exists
-          ? items.map((x) => (x.id === draft.id ? draft : x))
-          : [draft, ...items],
-        ctx: draft.status && draft.id === ctx.lock ? { ...ctx, lock: "" } : ctx,
+        items: next,
+        ctx: { ...ctx, locks: tidy(next, ctx.locks) },
       },
       newPhoto(draft),
     );
@@ -408,7 +411,7 @@ export default function Home() {
       {
         items: items.filter((i) => i.id !== x.id),
         history: history.filter((r) => !r.ids.includes(x.id)),
-        ctx: ctx.lock === x.id ? { ...ctx, lock: "" } : ctx,
+        ctx: { ...ctx, locks: ctx.locks.filter((id) => id !== x.id) },
       },
       undefined,
       [x.id],
@@ -596,6 +599,28 @@ export default function Home() {
                       })
                     : ""}
                 </Text>
+              )}
+              {ctx.locks.length > 0 && (
+                <View style={s.wrap}>
+                  {items
+                    .filter((x) => ctx.locks.includes(x.id))
+                    .map((x) => (
+                      <Btn
+                        key={x.id}
+                        text={"Desafixar " + x.name}
+                        icon="lock"
+                        kind="active"
+                        on={() =>
+                          persist({
+                            ctx: {
+                              ...ctx,
+                              locks: ctx.locks.filter((id) => id !== x.id),
+                            },
+                          })
+                        }
+                      />
+                    ))}
+                </View>
               )}
               {!!used.length && (
                 <WashPrompt
@@ -940,12 +965,16 @@ export default function Home() {
                       text="Quero usar esta peça"
                       on={async () => {
                         if (!draft.name.trim()) return;
+                        const next = items.map((x) =>
+                          x.id === draft.id ? draft : x,
+                        );
                         const ok = await persist(
                           {
-                            ctx: { ...ctx, lock: draft.id },
-                            items: items.map((x) =>
-                              x.id === draft.id ? draft : x,
-                            ),
+                            ctx: {
+                              ...ctx,
+                              locks: pin(next, ctx.locks, draft.id),
+                            },
+                            items: next,
                           },
                           newPhoto(draft),
                         );
@@ -987,13 +1016,19 @@ export default function Home() {
                 value={c.formal + 1}
                 set={(n) => update({ formal: n - 1 })}
               />
-              {!!c.lock && (
-                <Btn
-                  text={"Desafixar " + items.find((x) => x.id === c.lock)?.name}
-                  icon="x"
-                  on={() => update({ lock: "" })}
-                />
-              )}
+              {items
+                .filter((x) => c.locks.includes(x.id))
+                .map((x) => (
+                  <Btn
+                    key={x.id}
+                    text={"Desafixar " + x.name}
+                    icon="lock"
+                    kind="active"
+                    on={() =>
+                      update({ locks: c.locks.filter((id) => id !== x.id) })
+                    }
+                  />
+                ))}
               <Field
                 label="Cidade no Brasil"
                 value={c.city}
@@ -1126,52 +1161,18 @@ export default function Home() {
           {page === 8 && (
             <>
               {top("Ajustar peças")}
-              <Flat pieces={pieces} />
-              {pieces.map((p, i) => (
-                <View key={p.id} style={{ gap: 8 }}>
-                  <Text style={s.label}>
-                    {p.name} · {p.color}
-                  </Text>
-                  {p.id === ctx.lock ? (
-                    <Btn
-                      text="Desafixar"
-                      on={async () => {
-                        if (await persist({ ctx: { ...ctx, lock: "" } }))
-                          swap(pieces);
-                      }}
-                    />
-                  ) : (
-                    <View style={s.wrap}>
-                      {items
-                        .filter(
-                          (x) =>
-                            !x.status &&
-                            x.category === p.category &&
-                            x.id !== p.id &&
-                            !blocked(x),
-                        )
-                        .map((x) => (
-                          <Btn
-                            key={x.id}
-                            icon="repeat"
-                            text={x.name + " " + x.color}
-                            on={() =>
-                              swap(pieces.map((z, j) => (j === i ? x : z)))
-                            }
-                          />
-                        ))}
-                      <Btn
-                        kind="link"
-                        text="Fixar"
-                        on={async () => {
-                          if (await persist({ ctx: { ...ctx, lock: p.id } }))
-                            swap(pieces);
-                        }}
-                      />
-                    </View>
-                  )}
-                </View>
-              ))}
+              <Adjust
+                pieces={pieces}
+                stock={items.filter((x) => !x.status && !blocked(x))}
+                locks={ctx.locks}
+                change={swap}
+                lock={async (id, on) => {
+                  const locks = on
+                    ? pin(items, ctx.locks, id)
+                    : ctx.locks.filter((x) => x !== id);
+                  if (await persist({ ctx: { ...ctx, locks } })) swap(pieces);
+                }}
+              />
               <Btn text="Ver resultado" kind="primary" on={() => go(0)} />
             </>
           )}
@@ -1218,7 +1219,9 @@ export default function Home() {
                         <Btn
                           text="Abrir look"
                           on={async () => {
-                            if (!(await persist({ ctx: { ...ctx, lock: "" } })))
+                            if (
+                              !(await persist({ ctx: { ...ctx, locks: [] } }))
+                            )
                               return;
                             swap(outfit);
                             go(0);

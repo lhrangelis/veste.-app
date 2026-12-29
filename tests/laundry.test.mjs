@@ -23,7 +23,7 @@ const items = [
   item("jaqueta", 2, 2),
 ];
 const status = (data) => data.items.map((x) => x.status).join("");
-const data = (lock = "") => ({ items, ctx: { ...initial, lock } });
+const data = (...locks) => ({ items, ctx: { ...initial, locks } });
 
 test("sugere lavar só o que fica junto ao corpo", () => {
   assert.deepEqual(usuallyWashed([...items, item("vestido", 3)]), [
@@ -50,6 +50,8 @@ test("não muda emprestada nem peça fora da lista", () => {
   assert.equal(status(wash(data(), [], dirty)), "00012");
 });
 test("peça na lavanderia deixa de estar fixada", () => {
-  assert.equal(wash(data("camisa"), ["camisa"], dirty).ctx.lock, "");
-  assert.equal(wash(data("calça"), ["camisa"], dirty).ctx.lock, "calça");
+  assert.deepEqual(wash(data("camisa", "calça"), ["camisa"], dirty).ctx.locks, [
+    "calça",
+  ]);
+  assert.deepEqual(wash(data("calça"), ["camisa"], dirty).ctx.locks, ["calça"]);
 });

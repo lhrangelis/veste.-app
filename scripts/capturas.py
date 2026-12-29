@@ -165,6 +165,25 @@ with sync_playwright() as pw:
  click('Usei hoje')
  click('Nada por agora')
  assert p.get_by_text('Voltar ao look planejado').count()==0
+ # Ajuste: retira a camada, inclui de novo e fixa duas peças.
+ click('Ajustar peças')
+ click('Retirar')
+ p.get_by_text('Nenhuma neste look').wait_for()
+ click('Ver resultado')
+ assert p.get_by_label('Jaqueta jeans').count()==0
+ click('Ajustar peças')
+ click('Jaqueta jeans Azul')
+ for i in (0,1):
+  p.get_by_text('Fixar',exact=True).nth(i).click()
+  p.wait_for_function("n=>JSON.parse(localStorage['veste-v1']).ctx.locks.length===n",arg=i+1)
+ p.evaluate("()=>document.activeElement?.blur()")
+ shot('21-ajuste-completo')
+ click('Ver resultado')
+ shot('22-pecas-fixadas')
+ fixas=p.get_by_text('Desafixar',exact=False)
+ while fixas.count():
+  n=fixas.count();fixas.first.click()
+  p.wait_for_function("n=>JSON.parse(localStorage['veste-v1']).ctx.locks.length===n",arg=n-1)
  b.close()
  print('OK')
 
