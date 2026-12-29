@@ -1,8 +1,8 @@
 # Achados do teste no BlueStacks · Veste. 0.9.0
 
-29/12/2026. APK em modo release, gerado neste computador a partir da branch `feature`, em Android 9 (API 28), tela de 415 × 900 dp. Perfil fictício e nove imagens sintéticas. As correções posteriores estão marcadas em cada item.
+29/12/2026. APK em modo release, gerado neste computador a partir da branch `feature`, em Android 9 (API 28). **Correção em 29/12:** esta rodada foi registrada como 415 × 900 dp, mas o emulador ignorou o ajuste de densidade e a tela tinha 553 × 1200 dp, mais larga que um celular. As telas foram repetidas em 360 × 780 dp a partir da 0.9.2, o que revelou o P14. Perfil fictício e nove imagens sintéticas. As correções posteriores estão marcadas em cada item.
 
-**Resultado:** dos 67 itens testados, 56 passaram, 8 passaram com ressalva e 3 falharam. Outros 7 dependem de aparelho físico. Nenhum fechamento inesperado e nenhum erro de JavaScript no registro do Android. Detalhe por item no [checklist](checklist-0.9.0.md).
+**Resultado:** dos 67 itens testados, 55 passaram, 9 passaram com ressalva e 3 falharam. Outros 7 dependem de aparelho físico. Nenhum fechamento inesperado e nenhum erro de JavaScript no registro do Android. Detalhe por item no [checklist](checklist-0.9.0.md).
 
 ## Erros críticos
 
@@ -34,11 +34,15 @@ O npm instalou react-native-worklets 0.15.0 e react-native-reanimated 4.9.0. O E
 
 ### P04 · O teclado cobre o campo em edição
 
+**Corrigido na 0.9.2** e retestado no BlueStacks em 29/12.
+
 Em Montar look, “Chuva %” some atrás do teclado. Na mala, mínima e máxima ficam cortadas. A tela não encolhe quando o teclado abre. Os campos numéricos também abrem o teclado de letras, porque o tipo usado em src/ui.tsx só existe no iPhone.
 
 **Correção sugerida:** ajustar a área visível à altura do teclado, também no Android, e usar `decimal-pad` ou `number-pad`. Conferir temperaturas negativas. [Captura](achados-0.9.0/p04-teclado.png).
 
 ### P05 · A abertura mostra o desenho padrão do Expo e pisca claro no tema escuro
+
+**Corrigido na 0.9.2** e retestado no BlueStacks em 29/12, com vídeo da abertura.
 
 Ao abrir, aparecem círculos e linhas do modelo do Expo, sobre fundo claro, mesmo com Escuro salvo. Só ocorre no APK.
 
@@ -56,6 +60,7 @@ Ao abrir, aparecem círculos e linhas do modelo do Expo, sobre fundo claro, mesm
 | P11 | O Início mostra peças fixadas junto de um look planejado que não as contém | Esconder os fixados enquanto o planejado estiver na tela |
 | P12 | O APK pede permissão para se sobrepor a outros apps, que o Veste. não usa | Incluir `SYSTEM_ALERT_WINDOW` em blockedPermissions |
 | P13 | O APK de teste usa uma chave de desenvolvimento. Um APK futuro com outra chave exige desinstalar, o que apaga os dados | Criar a chave definitiva antes do uso real e fazer backup em pasta antes de trocar |
+| P14 | Em celular de 360 dp com fonte grande, “Guarda-roupa” e “Planejamento” quebram na barra de abas e o cartão do clima passa da borda | Limitar a ampliação na barra de abas e deixar o cartão quebrar linha |
 
 ## Sugestões de melhoria
 
@@ -91,4 +96,4 @@ JDK 17, Android SDK 37 e NDK 27.1, em uma cópia do projeto. Além de P01 e P02,
 1. P03, porque dá falsa segurança sobre os dados.
 2. P01 e P02, para o projeto gerar APK sem contornos.
 3. P04 e P05, que aparecem no primeiro uso.
-4. P06 a P13, e depois as sugestões.
+4. P06 a P14, e depois as sugestões.

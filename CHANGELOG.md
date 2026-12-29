@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.9.2 · 29/12/2026 · Teclado e tela de abertura
+
+[Detalhes e decisões](docs/historico/v0.9.2.md) e [capturas](docs/telas/v0.9.2). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Teclado:** a tela encolhe e rola até o campo em edição, que não fica mais coberto. A barra de abas sai enquanto se digita (P04).
+- Campos de número abrem o teclado numérico, que aceita temperatura negativa e vírgula.
+- **Abertura:** a camiseta da marca sobre verde, no lugar do desenho padrão do Expo. O app aparece já no tema escolhido, sem clarão no modo escuro (P05).
+
 ## 0.9.1 · 29/12/2026 · Backup sem falsa confirmação e APK sem contornos
 
 [Detalhes e decisões](docs/historico/v0.9.1.md) e [capturas](docs/telas/v0.9.1). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

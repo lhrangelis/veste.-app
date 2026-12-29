@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.1
+# QA • Veste. 0.9.2
 
 ## Executado no computador
 
@@ -104,8 +104,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 88 testes em `npm test`. APK gerado por `npm run build:apk`, sem alteração manual.
 - BlueStacks, Android 9: envio com desistência não muda a data do backup. Salvar em pasta muda e grava o arquivo inteiro.
 
+### 0.9.2 · Teclado e tela de abertura, 29/12/2026
+
+- 89 testes em `npm test`, tipagem, lint e Expo Doctor.
+- BlueStacks, Android 9: campos no fim de Montar look, Mala, Revisar peça e Perfil visíveis com o teclado aberto. Abertura gravada em vídeo com tema escuro salvo e aparelho claro.
+
 ## Pendente em Android físico
 
+- [ ] Em Android 13 ou mais novo, conferir a abertura e o teclado, com navegação por gestos e por botões.
 - [ ] Enviar o backup por um app de mensagens e pelo Google Drive, abrir no destino e restaurar.
 - [ ] Alternar o tema do aparelho com o app em Automático. Conferir barra de status, teclado e leitura no sol. Quando houver APK, conferir o ícone em formatos diferentes.
 - [ ] Montar uma mala com a previsão real e outra com clima digitado. Marcar peças, fechar, reabrir e colocar os looks na agenda. Medir o tempo com o armário cheio.

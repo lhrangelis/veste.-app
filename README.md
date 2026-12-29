@@ -1,4 +1,4 @@
-# Veste. · Android 0.9.1
+# Veste. · Android 0.9.2
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,12 +8,12 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.1
+## Novidades da 0.9.2
 
-- **Backup honesto.** Enviar para outro app não conta como backup concluído. Só o arquivo salvo em uma pasta e conferido conta.
-- **APK de teste** gerado com um comando, neste computador.
+- **Teclado que não atrapalha.** O campo em edição fica sempre visível, e números abrem o teclado numérico.
+- **Abertura com a marca**, sem clarão no modo escuro.
 
-<img src="docs/telas/v0.9.1/01-envio.png" alt="Aviso depois de um envio" width="30%"> <img src="docs/telas/v0.9.1/02-pasta.png" alt="Backup salvo em uma pasta" width="30%">
+<img src="docs/telas/v0.9.2/01-teclado.png" alt="Campo visível com o teclado aberto" width="30%"> <img src="docs/telas/v0.9.2/02-abertura.png" alt="Tela de abertura" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

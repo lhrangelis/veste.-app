@@ -6,7 +6,7 @@ Cobre as correções da 0.1.1 e da 0.1.2 e os recursos da 0.2.0 à 0.9.0. São 7
 
 **Resultado.** ⬜ não executado, ✅ passou, ⚠️ passou com ressalva, ❌ falhou, 📱 aguarda aparelho físico.
 
-**Rodada de 29/12/2026.** APK 0.9.0 (versionCode 11) no BlueStacks, Android 9: 56 passaram, 8 passaram com ressalva, 3 falharam e 7 aguardam aparelho físico. Ver [achados](achados-0.9.0.md).
+**Rodada de 29/12/2026.** APK 0.9.0 (versionCode 11) no BlueStacks, Android 9: 55 passaram, 9 passaram com ressalva, 3 falharam e 7 aguardam aparelho físico. Ver [achados](achados-0.9.0.md).
 
 Use um perfil de teste, com imagens sem pessoas nem dados pessoais. Observações com número, como P01, estão no relatório de achados.
 
@@ -143,8 +143,8 @@ Use um perfil de teste, com imagens sem pessoas nem dados pessoais. Observaçõe
 | --- | --- | --- | --- | --- | --- |
 | M1 | Botão voltar em cada tela | Volta à tela anterior e não fecha o app por engano | E | ⚠️ | Navegação certa. Edição descartada sem aviso: P09 |
 | M2 | Teclado aberto em Perfil, Revisar peça e Mala | O campo em edição continua visível | E | ❌ | Campo coberto e teclado de letras em campo numérico: P04 |
-| M3 | Fonte do sistema no máximo | Textos inteiros e botões alcançáveis | E | ✅ | Escala 1,3, o máximo dos ajustes do Android 9 |
-| M4 | Tela em pé, em proporção de celular | Nada cortado nem escondido pela barra do sistema | E | ✅ | 830 × 1800, 415 × 900 dp |
+| M3 | Fonte do sistema no máximo | Textos inteiros e botões alcançáveis | E | ⚠️ | Passou em tela larga. Em 360 dp, abas e clima quebram: P14 |
+| M4 | Tela em pé, em proporção de celular | Nada cortado nem escondido pela barra do sistema | E | ✅ | Repetido em 360 × 780 dp na 0.9.2. A rodada original usou 553 × 1200 dp |
 | M5 | Erros do app no registro do Android | Nenhum fechamento inesperado ou erro de JavaScript | E | ✅ | Nenhum fechamento ou erro de JavaScript |
 | M6 | TalkBack em um cadastro completo | Botões e imagens com nome falado | F | 📱 | |
 | M7 | Tempo de abertura e de análise da foto em aparelho de entrada | Sem travar por mais de alguns segundos | F | 📱 | |
