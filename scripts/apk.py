@@ -6,7 +6,7 @@ Requer o JDK 17 (jdk17) e o Android SDK (sdk) em C:/veste-android. Mude a pasta
 com VESTE_ANDROID. O build roda em uma cópia em C:/v (VESTE_COPIA), porque o
 Windows limita caminhos a 260 caracteres e o NDK falha com acentos.
 Arquiteturas: x86_64 para emulador, arm64-v8a e armeabi-v7a para celular."""
-import json,os,shutil,subprocess as sp,sys,time
+import hashlib,json,os,shutil,subprocess as sp,sys,time
 from pathlib import Path
 RAIZ=Path(__file__).resolve().parent.parent
 FERRAMENTAS=Path(os.environ.get('VESTE_ANDROID','C:/veste-android'))
@@ -34,8 +34,13 @@ def main():
   if not (FERRAMENTAS/item).is_dir():sys.exit(f'Não encontrei {FERRAMENTAS/item}. Veja docs/execucao/android.md.')
  inicio=time.time();(FERRAMENTAS/'tmp').mkdir(exist_ok=True)
  copiar();dependencias()
- rodar('npx expo prebuild --platform android --no-install --clean',COPIA)
  android=COPIA/'android'
+ # O projeto nativo só muda com a configuração, as dependências ou os ícones.
+ nativo=hashlib.sha256()
+ for arquivo in [COPIA/'app.json',COPIA/'package-lock.json',*sorted(COPIA.glob('plugins/*')),*sorted(COPIA.glob('assets/*.png'))]:nativo.update(arquivo.read_bytes())
+ marca=android/'.veste-nativo'
+ if not marca.exists() or marca.read_text()!=nativo.hexdigest():
+  rodar('npx expo prebuild --platform android --no-install --clean',COPIA);marca.write_text(nativo.hexdigest())
  rodar([str(android/'gradlew.bat'),'assembleRelease','-PreactNativeArchitectures='+ARQ,'-Pveste.staging='+(COPIA/'x').as_posix(),'--max-workers=4','--console=plain'],android)
  versao=json.loads((RAIZ/'package.json').read_text(encoding='utf-8'))['version']
  destino=RAIZ/'builds'/f'veste-{versao}-teste.apk';destino.parent.mkdir(exist_ok=True)

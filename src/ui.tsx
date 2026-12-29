@@ -181,7 +181,10 @@ export function Field({
         placeholderTextColor={c.hint}
         keyboardType={
           number && Platform.OS !== "web"
-            ? "numbers-and-punctuation"
+            ? // No Android, "numeric" aceita sinal e vírgula.
+              Platform.OS === "ios"
+              ? "numbers-and-punctuation"
+              : "numeric"
             : "default"
         }
         style={s.input}

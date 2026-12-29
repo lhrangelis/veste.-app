@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { View, Text } from "react-native";
+import { degrees } from "../domain/number";
 import { useTheme, Btn, Field, Flat } from "../ui";
 import {
   categories,
@@ -84,7 +85,7 @@ export function TripPlan({
         wait("");
       }
     } else {
-      const [low, high, rain] = nums.map(Number);
+      const [low, high, rain] = nums.map(degrees);
       if (
         nums.some((x) => !x.trim()) ||
         ![low, high, rain].every(Number.isFinite) ||

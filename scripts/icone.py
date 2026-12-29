@@ -5,7 +5,7 @@ CAMISETA='M372 262 232 330c-22 11-37 30-43 54l-29 118c-5 20 8 40 28 44l86 17v182
 def svg(fundo,cor,escala):
  # O botão é um furo, para servir também ao ícone de uma cor só do Android.
  return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="100%" height="100%" style="display:block"><rect width="1024" height="1024" fill="{fundo}"/><path transform="translate(512 512) scale({escala}) translate(-512 -524)" fill="{cor}" fill-rule="evenodd" d="{CAMISETA}M548 640a36 36 0 1 0-72 0a36 36 0 1 0 72 0Z"/></svg>'''
-ICONES=[('icon',1024,'#38543b','#fcfbf6',1),('adaptive-foreground',1024,'none','#fcfbf6',.78),('adaptive-monochrome',1024,'none','#ffffff',.78),('favicon',96,'#38543b','#fcfbf6',1.15)]
+ICONES=[('icon',1024,'#38543b','#fcfbf6',1),('adaptive-foreground',1024,'none','#fcfbf6',.78),('adaptive-monochrome',1024,'none','#ffffff',.78),('splash',800,'none','#fcfbf6',1.1),('favicon',96,'#38543b','#fcfbf6',1.15)]
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome')
  for nome,lado,fundo,cor,escala in ICONES:
