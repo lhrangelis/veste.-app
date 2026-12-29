@@ -115,6 +115,22 @@ with sync_playwright() as pw:
  click('Restaurar')
  p.get_by_text('Backup restaurado.').wait_for()
  assert dados()==antes,'o backup não devolveu os mesmos dados'
+ # Lavanderia: usar, mandar para lavar e liberar tudo.
+ situacoes=lambda:sorted(x['status'] for x in dados()['d']['items'])
+ click('Usei hoje')
+ p.get_by_text('O que vai para lavar?').wait_for()
+ shot('17-o-que-lavar')
+ click('Mandar para lavar')
+ p.get_by_text('1 peça na lavanderia.').wait_for()
+ click('Usei hoje')
+ click('Mandar para lavar')
+ assert situacoes().count(1)==2
+ p.get_by_text('Vamos montar seu primeiro look?').wait_for()
+ click('Guarda-roupa')
+ shot('18-lavanderia')
+ click('Liberar tudo')
+ p.get_by_text('2 peças liberadas.').wait_for()
+ assert situacoes().count(1)==0
  b.close()
  print('OK')
 

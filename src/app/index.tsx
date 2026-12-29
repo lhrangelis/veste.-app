@@ -48,6 +48,8 @@ import {
 } from "../domain/looks";
 import { clean, read, restore, save, type Data } from "../state/data";
 import { Backup } from "../screens/Backup";
+import { LaundryBox, WashPrompt, count } from "../screens/Laundry";
+import { clean as washed, dirty, wash } from "../domain/laundry";
 import { analyze } from "../backend/photo";
 import { forecast } from "../backend/weather";
 
@@ -91,6 +93,8 @@ export default function Home() {
     [name, setName] = useState(""),
     [date, setDate] = useState(today());
   const [photoPair, pair] = useState<string[]>([]);
+  // Peças do último uso, à espera da resposta sobre a lavagem.
+  const [worn, wear] = useState<string[]>([]);
   const saving = useRef(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const { ctx, items, history } = db;
@@ -145,6 +149,7 @@ export default function Home() {
       setNums(fresh(next.ctx));
       edit(null);
       reset();
+      wear([]);
       setPage(0);
       scroll.current?.scrollTo({ y: 0, animated: false });
       note("Backup restaurado.");
@@ -237,6 +242,7 @@ export default function Home() {
         : [{ action, ids, date: action === "plan" ? date : today() }, ...old],
     });
     if (!ok) return;
+    if (action === "use") wear(ids);
     if (action !== "no") swap(pieces);
     else {
       swap(null);
@@ -253,6 +259,17 @@ export default function Home() {
           }[action],
     );
     scroll.current?.scrollTo({ y: 0 });
+  }
+  async function launder(list: string[], to: typeof washed | typeof dirty) {
+    if (!(await persist(wash({ items, ctx }, list, to)))) return;
+    wear([]);
+    reset();
+    note(
+      to === dirty
+        ? count(list.length) + " na lavanderia."
+        : count(list.length) +
+            (list.length === 1 ? " liberada." : " liberadas."),
+    );
   }
   function reset() {
     swap(null);
@@ -490,6 +507,8 @@ export default function Home() {
     page === 7
       ? history.filter((r) => r.action === "fav")
       : history.filter((r) => r.action === "plan" || r.action === "use");
+  const washing = items.filter((x) => x.status === dirty);
+  const used = items.filter((x) => worn.includes(x.id) && !x.status);
   const active = [0, 1, 2, 3, 4, 1, 1, 0, 0][page];
   return (
     <SafeAreaView style={s.screen}>
@@ -563,6 +582,14 @@ export default function Home() {
                     : ""}
                 </Text>
               )}
+              {!!used.length && (
+                <WashPrompt
+                  key={worn.join()}
+                  pieces={used}
+                  send={(list) => launder(list, dirty)}
+                  skip={() => wear([])}
+                />
+              )}
               {pieces.length ? (
                 <>
                   <Flat pieces={pieces} />
@@ -635,6 +662,18 @@ export default function Home() {
                     icon="plus"
                     on={() => go(5)}
                   />
+                  {!!washing.length && (
+                    <Btn
+                      text={"Liberar lavanderia (" + washing.length + ")"}
+                      icon="check"
+                      on={() =>
+                        launder(
+                          washing.map((x) => x.id),
+                          washed,
+                        )
+                      }
+                    />
+                  )}
                   <Btn text="Revisar guarda-roupa" on={() => go(1)} />
                 </>
               )}
@@ -664,6 +703,10 @@ export default function Home() {
                 kind="primary"
                 icon="plus"
                 on={() => go(5)}
+              />
+              <LaundryBox
+                pieces={washing}
+                release={(list) => launder(list, washed)}
               />
               <Field
                 label="Buscar"
