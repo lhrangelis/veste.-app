@@ -73,6 +73,13 @@ export type Context = {
   feel: number;
   feelDay: string;
 };
+export type Look = {
+  ids: string[];
+  pieces: Item[];
+  score: number;
+  reason: string;
+  title: string;
+};
 export type RecordLook = {
   ids: string[];
   action: "use" | "fav" | "no" | "plan";
@@ -137,6 +144,7 @@ export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
       message:
         "Uma peça fixada está indisponível ou bloqueada. Retire a fixação.",
       options: [],
+      variants: () => [],
     };
   const wanted = matcher([ctx.color]);
   const notes = new Map<string, number>();
@@ -182,97 +190,140 @@ export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
     ...group(3).map((x) => [x]),
     ...tops.flatMap((x) => pants.map((y) => [x, y])),
   ];
-  const layer =
-    jackets.find(fixed) ??
-    (cold < 19 || ctx.feel < 0 || (ctx.rain >= 50 && jackets[0]?.rain)
-      ? jackets[0]
-      : null);
-  const extra =
-    extras.find(fixed) ??
-    extras.find(
+  // Só troca por uma que aqueça e proteja tanto quanto a melhor, com nota
+  // próxima. As outras opções aparecem ao variar as sugestões.
+  const near = (list: Item[], serves: (x: Item) => boolean = () => true) =>
+    list.filter(fixed).length
+      ? list.filter(fixed)
+      : list
+          .filter((x) => quality(x) >= quality(list[0]) - 3 && serves(x))
+          .slice(0, 3);
+  const wet = ctx.rain >= 50;
+  const layers =
+    jackets.some(fixed) ||
+    cold < 19 ||
+    ctx.feel < 0 ||
+    (wet && jackets[0]?.rain)
+      ? near(
+          jackets,
+          (x) =>
+            x.warm >= jackets[0].warm && (!wet || x.rain >= jackets[0].rain),
+        )
+      : [];
+  const extra = near(
+    extras.filter(
       (x) =>
-        (x.liked || x.style === ctx.style || occasion.good(x.name)) &&
-        !occasion.bad(x.name),
-    );
-  const options = bases
-    .flatMap((base) =>
-      shoes.map((shoe) => {
-        const pieces = [
-          ...base,
-          ...(layer ? [layer] : []),
-          shoe,
-          ...(extra ? [extra] : []),
-        ];
-        const ids = pieces.map((x) => x.id);
-        const colors = new Set(pieces.flatMap((x) => hues(x.color)));
-        const score =
-          pieces.reduce((a, x) => a + quality(x), 0) / pieces.length -
-          Math.max(0, colors.size - 2) * 2 +
-          (favorites.some((r) => key(r.ids) === key(ids)) ? 2 : 0) -
-          (uses.some((r) => key(r.ids) === key(ids)) ? 4 : 0);
-        const casual = pieces.filter(
-          (x) => x.category !== 5 && x.formal < goal,
-        );
-        const reason = [
-          casual.length
-            ? events[ctx.event] +
-              " pede um visual " +
-              levels[goal] +
-              ". Peças mais casuais que o ideal: " +
-              casual.map((x) => x.name).join(", ") +
-              "."
-            : events[ctx.event] + " · " + levels[goal] + ".",
-          ctx.feel
-            ? "Refeito porque você está com " +
-              (ctx.feel < 0 ? "frio." : "calor.")
-            : "",
-          cold < 19 || ctx.feel < 0
-            ? layer
-              ? "Leve " +
-                layer.name +
-                (ctx.feel < 0 ? "." : " para o período mais frio.")
-              : "Pode esfriar. Falta uma camada disponível."
-            : hot
-              ? ""
-              : "Priorizei o conforto térmico.",
-          hot && peak(ctx) >= 24 ? "Pode chegar a " + peak(ctx) + "°." : "",
-          hot && base.every((x) => !x.warm) ? "Escolhi peças leves." : "",
-          ctx.rain >= 50
-            ? shoe.rain
-              ? "Calçado resistente à chuva."
-              : "Atenção à chuva no trajeto."
-            : "",
-          pieces.some((x) => x.style === ctx.style)
-            ? "Inclui seu estilo " + styles[ctx.style].toLowerCase() + "."
-            : "",
-        ]
-          .filter(Boolean)
-          .join(" ");
-        return {
-          ids,
-          pieces,
-          score,
-          reason,
-          title: base[0].name + " + " + (base[1] || shoe).name,
-        };
-      }),
-    )
-    .filter(
-      (x) =>
-        ctx.locks.every((id) => x.ids.includes(id)) &&
-        !rejected.has(key(x.ids)),
-    );
+        fixed(x) ||
+        ((x.liked || x.style === ctx.style || occasion.good(x.name)) &&
+          !occasion.bad(x.name)),
+    ),
+  );
+  const finishes = (layers.length ? layers : [null]).flatMap((layer) =>
+    (extra.length ? extra : [null]).map((x) => [layer, x] as const),
+  );
+  const build = (
+    base: Item[],
+    shoe: Item,
+    [layer, extra]: (typeof finishes)[number],
+  ) => {
+    const pieces = [
+      ...base,
+      ...(layer ? [layer] : []),
+      shoe,
+      ...(extra ? [extra] : []),
+    ];
+    const ids = pieces.map((x) => x.id);
+    const colors = new Set(pieces.flatMap((x) => hues(x.color)));
+    const score =
+      pieces.reduce((a, x) => a + quality(x), 0) / pieces.length -
+      Math.max(0, colors.size - 2) * 2 +
+      (favorites.some((r) => key(r.ids) === key(ids)) ? 2 : 0) -
+      (uses.some((r) => key(r.ids) === key(ids)) ? 4 : 0);
+    const casual = pieces.filter((x) => x.category !== 5 && x.formal < goal);
+    const reason = [
+      casual.length
+        ? events[ctx.event] +
+          " pede um visual " +
+          levels[goal] +
+          ". Peças mais casuais que o ideal: " +
+          casual.map((x) => x.name).join(", ") +
+          "."
+        : events[ctx.event] + " · " + levels[goal] + ".",
+      ctx.feel
+        ? "Refeito porque você está com " + (ctx.feel < 0 ? "frio." : "calor.")
+        : "",
+      cold < 19 || ctx.feel < 0
+        ? layer
+          ? "Leve " +
+            layer.name +
+            (ctx.feel < 0 ? "." : " para o período mais frio.")
+          : "Pode esfriar. Falta uma camada disponível."
+        : hot
+          ? ""
+          : "Priorizei o conforto térmico.",
+      hot && peak(ctx) >= 24 ? "Pode chegar a " + peak(ctx) + "°." : "",
+      hot && base.every((x) => !x.warm) ? "Escolhi peças leves." : "",
+      wet
+        ? shoe.rain
+          ? "Calçado resistente à chuva."
+          : "Atenção à chuva no trajeto."
+        : "",
+      pieces.some((x) => x.style === ctx.style)
+        ? "Inclui seu estilo " + styles[ctx.style].toLowerCase() + "."
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    return {
+      ids,
+      pieces,
+      score,
+      reason,
+      title: base[0].name + " + " + (base[1] || shoe).name,
+    };
+  };
+  const allowed = (x: Look) =>
+    ctx.locks.every((id) => x.ids.includes(id)) && !rejected.has(key(x.ids));
+  // Uma opção por base e calçado, com a melhor camada e o melhor acessório que
+  // não foram recusados juntos.
+  const options = bases.flatMap((base) =>
+    shoes.flatMap((shoe) => {
+      for (const finish of finishes) {
+        const look = build(base, shoe, finish);
+        if (allowed(look)) return look;
+      }
+      return [];
+    }),
+  );
+  // O mesmo look com as outras camadas e os outros acessórios que servem.
+  const variants = (ids: string[]): Look[] => {
+    const has = (x: Item) => ids.includes(x.id),
+      base = bases.find((b) => b.every(has)),
+      shoe = shoes.find(has);
+    return base && shoe
+      ? finishes.map((f) => build(base, shoe, f)).filter(allowed)
+      : [];
+  };
   const message = !shoes.length
     ? "Adicione ou libere um calçado."
     : !bases.length
       ? "Cadastre uma parte de cima e uma de baixo ou uma peça única."
       : "Sem opções para estes filtros. Revise as peças fixadas ou limpe as recusas.";
-  return { options, message };
+  return { options, message, variants };
 }
 // Até cinco sugestões, com desconto para as que repetem peças.
 export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
-  const { options, message } = combine(items, ctx, history);
-  const looks: typeof options = [];
+  const { options, message, variants } = combine(items, ctx, history);
+  const looks: Look[] = [];
+  // Camada e acessório que já apareceram dão a vez aos outros.
+  const repeats = (x: Look) =>
+    x.pieces
+      .filter((p) => p.category === 2 || p.category === 5)
+      .reduce(
+        (n, p) => n + looks.filter((l) => l.ids.includes(p.id)).length,
+        0,
+      );
+  const value = (x: Look) => x.score - repeats(x) * 1.2;
   while (options.length && looks.length < 5) {
     const adjusted = (x: (typeof options)[number]) =>
       x.score -
@@ -284,7 +335,26 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
     let best = 0;
     for (let j = 1; j < options.length; j++)
       if (adjusted(options[j]) > adjusted(options[best])) best = j;
-    looks.push(options.splice(best, 1)[0]);
+    const [chosen] = options.splice(best, 1);
+    looks.push(
+      variants(chosen.ids).reduce(
+        (a, b) => (value(b) > value(a) ? b : a),
+        chosen,
+      ),
+    );
+  }
+  // Com poucas bases, outra camada ainda rende um look diferente.
+  const layer = (x: Look) => x.pieces.find((p) => p.category === 2)?.id;
+  const core = (x: Look) =>
+    key(x.pieces.filter((p) => ![2, 5].includes(p.category)).map((p) => p.id));
+  while (looks.length < 5) {
+    const spare = looks
+      .flatMap((l) => variants(l.ids))
+      .filter(
+        (x) => !looks.some((l) => core(l) === core(x) && layer(l) === layer(x)),
+      );
+    if (!spare.length) break;
+    looks.push(spare.reduce((a, b) => (value(b) > value(a) ? b : a)));
   }
   return { looks, message };
 }

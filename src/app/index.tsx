@@ -310,9 +310,9 @@ export default function Home() {
   const reason = useMemo(
     () =>
       looks[place]?.reason ??
-      combine(items, { ...ctx, feel, locks: [] }, history).options.find(
-        (x) => key(x.ids) === key(ids),
-      )?.reason,
+      combine(items, { ...ctx, feel, locks: [] }, history)
+        .variants(ids)
+        .find((x) => key(x.ids) === key(ids))?.reason,
     [looks, place, items, ctx, feel, history, key(ids)], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const onPlan = !!planned && key(ids) === key(planned.map((x) => x.id));
