@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.13.0 · 29/12/2026 · Estatísticas do armário
+
+[Detalhes e decisões](docs/historico/v0.13.0.md) e [capturas](docs/telas/v0.13.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Estatísticas, no Perfil.** Parte do armário em uso, peças mais usadas e peças paradas, em 30 dias, 90 dias ou em todo o histórico.
+- **Preço opcional em cada peça**, para ver quanto cada uso custou e quanto está parado sem uso.
+- Tocar em uma peça parada abre o cadastro dela.
+- O botão Voltar do Android passa a abrir a tela anterior no topo.
+- 147 testes.
+
 ## 0.12.0 · 29/12/2026 · Motivo da recusa
 
 [Detalhes e decisões](docs/historico/v0.12.0.md) e [capturas](docs/telas/v0.12.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

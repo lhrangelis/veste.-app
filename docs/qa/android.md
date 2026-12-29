@@ -1,4 +1,4 @@
-# QA • Veste. 0.12.0
+# QA • Veste. 0.13.0
 
 ## Executado no computador
 
@@ -189,8 +189,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 5 testes em `npm test`: cada motivo, limites do ajuste, backup e restauração.
 - BlueStacks, Android 9: peça recusada perde a vez, “pouco quente” traz a jaqueta, a resposta persiste e “Limpar recusas” desfaz.
 
+### 0.13.0 · Estatísticas do armário, 29/12/2026
+
+- 4 testes em `npm test`: períodos, custo, leitura do preço e validação do backup.
+- BlueStacks, Android 9: percentuais, ordem, custo por uso, preço inválido, preço salvo e reabertura.
+
 ## Pendente em Android físico
 
+- [ ] Digitar preço com vírgula no teclado do aparelho.
 - [ ] Recusar looks com motivo por alguns dias e avaliar se as sugestões melhoram.
 - [ ] Agendar um look para a semana e comparar o aviso com o clima do dia.
 - [ ] Registrar o uso por uma semana e avaliar se a pausa de quatro dias é adequada.
