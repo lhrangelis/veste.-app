@@ -1,6 +1,6 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 28/12/2026 · MVP v0.5.0 · Android primeiro · Português brasileiro**
+**Atualização em 28/12/2026 · MVP v0.6.0 · Android primeiro · Português brasileiro**
 
 > **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As versões 0.2.0 em diante são feitas na branch `feature/novas-funcionalidades`, uma feature por versão.
 
@@ -16,7 +16,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.5.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.6.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
 **Como interpretar este arquivo** — Ele registra o estado conhecido em 27/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
@@ -50,7 +50,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | Guarda-roupa | Câmera ou galeria, revisão, salvar e adicionar outra, grade, busca, filtros, edição, exclusão, favorita e quatro situações | Uma peça por foto. Captura física ainda pendente |
 | Visão | Sugestão de categoria, nome e cor. Recorte automático quando possível, com restauração na revisão | Modelo por silhueta. Tecido, caimento e conforto não são inferidos automaticamente |
 | Montar look | 14 ocasiões com regras próprias, ajuste de formalidade, cidade, horários, sensação na saída, mínima, máxima e chance de chuva | Horas inteiras. A cidade precisa ser confirmada e a previsão consultada manualmente |
-| Início | Look do Dia, fotos, motivo, outra opção, ajuste com inclusão e retirada de camada e acessório, várias fixações, favorito, recusa e uso | O nome “Look do Dia” não implica atualização automática ou push |
+| Início | Look do Dia, fotos, motivo, outra opção, frio ou calor em um toque, ajuste com inclusão e retirada de camada e acessório, várias fixações, favorito, recusa e uso | O nome “Look do Dia” não implica atualização automática ou push |
 | Planejamento | Agendar combinação de hoje em diante, ver histórico, reabrir ou remover registro. No dia, o look abre o Início e avisa se faltar peça | Lista por registro. Sem calendário mensal, previsão da data futura ou reserva automática da peça |
 | Lavanderia | Pergunta após o uso, lista de peças para lavar, liberação individual ou de todas | Não lembra a escolha por peça |
 | Backup | Arquivo com peças, fotos, preferências e histórico. Restauração com confirmação | Manual, sem senha. Substitui o armário, não mistura |
@@ -68,7 +68,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 | Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.5.0, versionCode 7 |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.6.0, versionCode 8 |
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Fluxos, estado de tela, câmera, navegação, ações e mensagens. Hoje várias telas compartilham uma rota |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
 | [src/domain/looks.ts](src/domain/looks.ts) | Tipos, categorias, estilos, ocasiões, filtros, composição e ordenação |

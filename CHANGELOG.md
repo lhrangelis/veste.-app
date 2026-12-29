@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.6.0 · 28/12/2026 · Estou com frio, estou com calor
+
+[Detalhes e decisões](docs/historico/v0.6.0.md) e [capturas](docs/telas/v0.6.0). Sem teste em aparelho Android.
+
+- **Estou com frio** e **Estou com calor** no Início refazem a sugestão na hora. Outro toque volta ao normal.
+- Com frio, o look ganha uma camada até em dia quente, como em um lugar com ar-condicionado. Com calor, sai a camada, a não ser que esteja frio de verdade.
+- O app avisa quando a sugestão já era a mais quente ou a mais leve para a ocasião.
+- Vale só no dia. A preferência do Perfil não muda.
+- 66 testes, sendo 5 de frio e calor.
+
 ## 0.5.0 · 28/12/2026 · Ajuste completo do look
 
 [Detalhes e decisões](docs/historico/v0.5.0.md) e [capturas](docs/telas/v0.5.0). Sem teste em aparelho Android.

@@ -1,4 +1,4 @@
-# QA • Veste. 0.5.0
+# QA • Veste. 0.6.0
 
 ## Executado no computador
 
@@ -77,9 +77,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 61 testes em `npm test`, sendo 7 do ajuste, com conversão de dados e backups anteriores.
 - Chrome em 390 × 844: retirar e incluir camada, fixar duas peças e soltar pelo Início, com conferência dos dados salvos.
 
+### 0.6.0 · Estou com frio, estou com calor, 28/12/2026
+
+- 66 testes em `npm test`, sendo 5 de frio e calor.
+- Chrome em 390 × 844 a 22 °C: frio inclui a jaqueta, calor retira, segundo toque volta ao normal.
+
 ## Pendente em Android físico
 
-- [ ] Em Ajustar peças, retirar e incluir a camada, fixar duas peças, gerar outras sugestões e reabrir o app. As fixadas devem continuar.- [ ] Agendar um look para o dia seguinte, deixar o app em segundo plano durante a noite e conferir o Início pela manhã.- [ ] Registrar um uso, mandar duas peças para lavar, fechar e reabrir o app. Conferir a Lavanderia e liberar uma peça e depois todas.- [ ] No Perfil, salvar o backup em uma pasta e enviar para outro app. Desistir da escolha e repetir. Apagar o perfil de teste, restaurar e conferir fotos, favoritos e histórico.- [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
+- [ ] Tocar em “Estou com frio” e “Estou com calor” em dias diferentes. Conferir se o look muda como esperado e se volta ao normal no dia seguinte.- [ ] Em Ajustar peças, retirar e incluir a camada, fixar duas peças, gerar outras sugestões e reabrir o app. As fixadas devem continuar.- [ ] Agendar um look para o dia seguinte, deixar o app em segundo plano durante a noite e conferir o Início pela manhã.- [ ] Registrar um uso, mandar duas peças para lavar, fechar e reabrir o app. Conferir a Lavanderia e liberar uma peça e depois todas.- [ ] No Perfil, salvar o backup em uma pasta e enviar para outro app. Desistir da escolha e repetir. Apagar o perfil de teste, restaurar e conferir fotos, favoritos e histórico.- [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
 - [ ] Revisar máscara, desfazer recorte e corrigir cor. Salvar, fechar o aplicativo e confirmar persistência de fotos no SQLite.
 - [ ] Cadastrar camiseta, calça e dois tênis. Marcar um para lavar, verificar a única opção e indisponibilizar o outro. Esperado pedido de calçado.
 - [ ] Reativar, fixar um item, trocar outro e confirmar que o fixado permanece. Confirmar bloqueio de cor e rejeição.

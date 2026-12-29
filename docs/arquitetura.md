@@ -1,4 +1,4 @@
-# Arquitetura • 0.5.0
+# Arquitetura • 0.6.0
 
 - **src/app** reúne a rota do Expo Router, o estado da sessão e as cinco seções. **src/ui.tsx** define componentes, paleta e DM Serif Display.
 - **src/backend/photo.ts** recebe a imagem do [seletor Expo](https://docs.expo.dev/versions/v58.0.0/sdk/imagepicker/), limita a maior dimensão a 544 px e analisa uma miniatura. O algoritmo estima o fundo pelas bordas e retira regiões conectadas de cor próxima. O recorte pode ser desfeito antes de salvar. Sem IA, ainda é possível preencher manualmente se o JPEG for legível.

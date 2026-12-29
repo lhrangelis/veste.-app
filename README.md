@@ -1,4 +1,4 @@
-# Veste. · Android 0.5.0
+# Veste. · Android 0.6.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,13 +8,13 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.5.0
+## Novidades da 0.6.0
 
-- **Ajuste de verdade.** Inclua ou retire jaqueta e acessório do look sugerido.
-- **Várias peças fixadas.** Escolha o que não abre mão e deixe o app completar.
-- **Fixações à vista.** Elas aparecem no Início, com um toque para soltar.
+- **Estou com frio.** Um toque inclui uma camada e peças mais quentes.
+- **Estou com calor.** Um toque deixa o look mais leve.
+- **Só por hoje.** Sua preferência no Perfil continua a mesma.
 
-<img src="docs/telas/v0.5.0/21-ajuste-completo.png" alt="Ajuste das peças" width="30%"> <img src="docs/telas/v0.5.0/22-pecas-fixadas.png" alt="Peças fixadas no Início" width="30%">
+<img src="docs/telas/v0.6.0/23-estou-com-frio.png" alt="Sugestão para quem está com frio" width="30%"> <img src="docs/telas/v0.6.0/24-estou-com-calor.png" alt="Sugestão para quem está com calor" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 
