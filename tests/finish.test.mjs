@@ -77,3 +77,10 @@ test("backup leva a aparência e recusa valor inválido", () => {
   assert.equal(unpack(text).data.theme, 2);
   assert.throws(() => unpack(text.replace('"theme":2', '"theme":7')));
 });
+test("peça branca e peça preta se destacam atrás da foto nos dois temas", () => {
+  for (const c of [light, dark]) {
+    // 1,25 separa o branco do fundo sem escurecer a tela.
+    assert.ok(contrast("#ffffff", c.plate) >= 1.25, c.plate);
+    assert.ok(contrast("#1c1c1c", c.plate) >= 10, c.plate);
+  }
+});

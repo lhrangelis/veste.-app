@@ -1,5 +1,6 @@
 export const modes = ["Automático", "Claro", "Escuro"];
-// `plate` fica clara nos dois temas: roupa escura some em fundo escuro.
+// `plate`, atrás das fotos, é um verde acinzentado claro nos dois temas: roupa
+// preta some em fundo escuro e roupa branca some em fundo branco.
 export const light = {
   cream: "#fcfbf6",
   ink: "#252d25",
@@ -9,7 +10,7 @@ export const light = {
   note: "#536152",
   hint: "#636a60",
   line: "#e0e4db",
-  plate: "#ffffff",
+  plate: "#e3e7dc",
   plateInk: "#38543b",
   veil: "#fcfbf6ec",
 };
@@ -23,7 +24,7 @@ export const dark: Palette = {
   note: "#c3cdbd",
   hint: "#aab4a5",
   line: "#485348",
-  plate: "#eceee6",
+  plate: "#d9ddd0",
   plateInk: "#38543b",
   veil: "#1e251fec",
 };
