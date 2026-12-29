@@ -1,4 +1,4 @@
-# Veste. · Android 0.3.0
+# Veste. · Android 0.4.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,13 +8,13 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.3.0
+## Novidades da 0.4.0
 
-- **O que vai para lavar?** A pergunta aparece logo depois de “Usei hoje”.
-- **Lavanderia no Guarda-roupa.** Veja o que está fora das sugestões e libere uma peça ou todas.
-- **Sem beco sem saída.** Se faltar roupa limpa, o Início oferece liberar a lavanderia.
+- **O look planejado aparece no dia.** Ele abre o Início antes das sugestões.
+- **Aviso antes de se vestir.** Se faltar uma peça, o app diz qual e por quê.
+- **Agenda só para frente.** Datas passadas não são aceitas.
 
-<img src="docs/telas/v0.3.0/17-o-que-lavar.png" alt="Pergunta depois do uso" width="30%"> <img src="docs/telas/v0.3.0/18-lavanderia.png" alt="Lavanderia no guarda-roupa" width="30%">
+<img src="docs/telas/v0.4.0/19-planejado-hoje.png" alt="Look planejado para hoje" width="30%"> <img src="docs/telas/v0.4.0/20-planejado-indisponivel.png" alt="Aviso de peça para lavar" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

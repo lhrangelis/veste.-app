@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## 0.4.0 · 28/12/2026 · Look planejado no Início
+
+[Detalhes e decisões](docs/historico/v0.4.0.md) e [capturas](docs/telas/v0.4.0). Sem teste em aparelho Android.
+
+- No dia marcado, o look planejado aparece primeiro no **Início**. “Ver outras sugestões” mostra as demais e dá para voltar a ele.
+- Se alguma peça estiver para lavar, emprestada, indisponível ou em “Nunca sugerir”, um aviso diz qual e por quê, com sugestões logo abaixo.
+- Quando só falta lavar, **Já lavei, liberar** resolve ali mesmo.
+- Depois de “Usei hoje”, o look planejado dá lugar às sugestões.
+- Não é mais possível agendar para uma data que já passou.
+- 54 testes, sendo 6 de datas e agenda.
+
 ## 0.3.0 · 28/12/2026 · Lavanderia
 
 [Detalhes e decisões](docs/historico/v0.3.0.md) e [capturas](docs/telas/v0.3.0). Sem teste em aparelho Android.

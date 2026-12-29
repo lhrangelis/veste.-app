@@ -1,4 +1,4 @@
-# QA • Veste. 0.3.0
+# QA • Veste. 0.4.0
 
 ## Executado no computador
 
@@ -67,9 +67,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 48 testes em `npm test`, sendo 4 da lavanderia.
 - Chrome em 390 × 844: dois usos seguidos com envio para lavar, armário sem combinações e liberação em lote. A situação de cada peça foi conferida nos dados salvos.
 
+### 0.4.0 · Look planejado no Início, 28/12/2026
+
+- 54 testes em `npm test`, sendo 6 de datas e agenda, com virada de ano e ordem de dois looks no mesmo dia.
+- Chrome em 390 × 844: data passada recusada, look do dia, ida e volta às sugestões, peça para lavar, liberação e uso. A chegada do dia foi simulada mudando a data nos dados salvos.
+
 ## Pendente em Android físico
 
-- [ ] Registrar um uso, mandar duas peças para lavar, fechar e reabrir o app. Conferir a Lavanderia e liberar uma peça e depois todas.- [ ] No Perfil, salvar o backup em uma pasta e enviar para outro app. Desistir da escolha e repetir. Apagar o perfil de teste, restaurar e conferir fotos, favoritos e histórico.- [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
+- [ ] Agendar um look para o dia seguinte, deixar o app em segundo plano durante a noite e conferir o Início pela manhã.- [ ] Registrar um uso, mandar duas peças para lavar, fechar e reabrir o app. Conferir a Lavanderia e liberar uma peça e depois todas.- [ ] No Perfil, salvar o backup em uma pasta e enviar para outro app. Desistir da escolha e repetir. Apagar o perfil de teste, restaurar e conferir fotos, favoritos e histórico.- [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
 - [ ] Revisar máscara, desfazer recorte e corrigir cor. Salvar, fechar o aplicativo e confirmar persistência de fotos no SQLite.
 - [ ] Cadastrar camiseta, calça e dois tênis. Marcar um para lavar, verificar a única opção e indisponibilizar o outro. Esperado pedido de calçado.
 - [ ] Reativar, fixar um item, trocar outro e confirmar que o fixado permanece. Confirmar bloqueio de cor e rejeição.
