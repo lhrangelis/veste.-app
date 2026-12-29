@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.9.1 · 29/12/2026 · Backup sem falsa confirmação e APK sem contornos
+
+[Detalhes e decisões](docs/historico/v0.9.1.md) e [capturas](docs/telas/v0.9.1). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Enviar para outro app** não conta mais como backup feito. O app pede para conferir se o arquivo chegou, e a data do último backup só muda em “Salvar em uma pasta”, que confere o arquivo gravado (P03).
+- O projeto volta a gerar APK: o ponto de “Veste.” não vai mais para o nome interno do Gradle (P01).
+- react-native-reanimated e react-native-worklets ficam nas versões que o Expo SDK 58 espera (P02).
+- `npm run build:apk` gera o APK de teste neste computador, sem conta e sem enviar o código.
+- 88 testes, sendo 3 da configuração Android.
+
 ## 0.9.0 · 28/12/2026 · Modo escuro, ícone próprio e calendário
 
 [Detalhes e decisões](docs/historico/v0.9.0.md) e [capturas](docs/telas/v0.9.0). Sem teste em aparelho Android.

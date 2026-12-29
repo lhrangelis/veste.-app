@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.0
+# QA • Veste. 0.9.1
 
 ## Executado no computador
 
@@ -99,8 +99,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - Chrome em 390 × 844: calendário com uso, agenda e viagem, tema escuro salvo e modo automático seguindo o sistema.
 - Chrome em 320 × 640: dados no formato da 0.1.2, com peça fixada, abertos nas cinco abas sem erro nem rolagem lateral.
 
+### 0.9.1 · Backup sem falsa confirmação e APK sem contornos, 29/12/2026
+
+- 88 testes em `npm test`. APK gerado por `npm run build:apk`, sem alteração manual.
+- BlueStacks, Android 9: envio com desistência não muda a data do backup. Salvar em pasta muda e grava o arquivo inteiro.
+
 ## Pendente em Android físico
 
+- [ ] Enviar o backup por um app de mensagens e pelo Google Drive, abrir no destino e restaurar.
 - [ ] Alternar o tema do aparelho com o app em Automático. Conferir barra de status, teclado e leitura no sol. Quando houver APK, conferir o ícone em formatos diferentes.
 - [ ] Montar uma mala com a previsão real e outra com clima digitado. Marcar peças, fechar, reabrir e colocar os looks na agenda. Medir o tempo com o armário cheio.
 - [ ] Depois de 30 dias de uso real, conferir se a lista de esquecidas faz sentido e se o toque responde rápido.

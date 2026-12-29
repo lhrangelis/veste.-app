@@ -1,4 +1,4 @@
-# Veste. · Android 0.9.0
+# Veste. · Android 0.9.1
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,15 +8,12 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.0
+## Novidades da 0.9.1
 
-- **Modo escuro.** Automático, claro ou escuro, no Perfil.
-- **Calendário mensal.** Veja o que planejou e usou e agende com um toque.
-- **Ícone próprio.** A camiseta que forma o “V.” da marca.
+- **Backup honesto.** Enviar para outro app não conta como backup concluído. Só o arquivo salvo em uma pasta e conferido conta.
+- **APK de teste** gerado com um comando, neste computador.
 
-Esta versão fecha a sequência iniciada na 0.2.0: backup, lavanderia, look planejado, ajuste completo, frio ou calor, peças esquecidas e mala de viagem.
-
-<img src="docs/telas/v0.9.0/29-calendario.png" alt="Calendário mensal" width="30%"> <img src="docs/telas/v0.9.0/30-inicio-escuro.png" alt="Início no modo escuro" width="30%"> <img src="docs/telas/v0.9.0/31-armario-escuro.png" alt="Guarda-roupa no modo escuro" width="30%">
+<img src="docs/telas/v0.9.1/01-envio.png" alt="Aviso depois de um envio" width="30%"> <img src="docs/telas/v0.9.1/02-pasta.png" alt="Backup salvo em uma pasta" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

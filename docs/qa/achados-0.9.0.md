@@ -1,6 +1,6 @@
 # Achados do teste no BlueStacks · Veste. 0.9.0
 
-29/12/2026. APK em modo release, gerado neste computador a partir da branch `feature`, em Android 9 (API 28), tela de 415 × 900 dp. Perfil fictício e nove imagens sintéticas. Nenhuma correção foi feita no app nesta rodada.
+29/12/2026. APK em modo release, gerado neste computador a partir da branch `feature`, em Android 9 (API 28), tela de 415 × 900 dp. Perfil fictício e nove imagens sintéticas. As correções posteriores estão marcadas em cada item.
 
 **Resultado:** dos 67 itens testados, 56 passaram, 8 passaram com ressalva e 3 falharam. Outros 7 dependem de aparelho físico. Nenhum fechamento inesperado e nenhum erro de JavaScript no registro do Android. Detalhe por item no [checklist](checklist-0.9.0.md).
 
@@ -8,17 +8,23 @@
 
 ### P01 · O projeto não gera APK por causa do ponto no nome
 
+**Corrigido na 0.9.1** e retestado no BlueStacks em 29/12.
+
 O Gradle recusa projeto com nome terminado em ponto: `The project name 'Veste.' must not start or end with a '.'`. O nome vem de app.json e deve afetar também a build na nuvem.
 
 **Correção sugerida:** um pequeno plugin de configuração que defina `rootProject.name` como `Veste`, mantendo “Veste.” como nome visível.
 
 ### P02 · O projeto não gera APK por causa de uma dependência indireta
 
+**Corrigido na 0.9.1** e retestado no BlueStacks em 29/12.
+
 O npm instalou react-native-worklets 0.15.0 e react-native-reanimated 4.9.0. O Expo SDK 58 espera 0.13.3 e 4.7.1, e a compilação nativa falha com `Define WORKLETS_STABLE_API_TARGET`. O Expo Doctor passava em 20 de 20 e não acusou.
 
 **Correção sugerida:** declarar as duas versões esperadas em package.json. O APK testado usa essas versões.
 
 ### P03 · Desistir do envio conta como backup feito
+
+**Corrigido na 0.9.1** e retestado no BlueStacks em 29/12.
 
 **Passos:** Perfil › Enviar para outro app › voltar sem escolher um app. **Resultado:** aparece “Backup concluído” e a data do último backup é gravada, sem nenhum arquivo guardado. A pessoa pode apagar o perfil confiando nele. O Android não informa ao app se o envio foi concluído.
 
