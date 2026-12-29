@@ -1,4 +1,4 @@
-# Veste. · Android 0.10.0
+# Veste. · Android 0.11.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.10.0
+## Novidades da 0.11.0
 
-- **Menos repetição.** Roupas usadas nos últimos dias, ou já agendadas, dão a vez às outras.
+- **Previsão na agenda.** Ao planejar um look, o app avisa se o clima do dia não combina com a roupa.
 
-<img src="docs/telas/v0.10.0/01-outra.png" alt="Outra peça na frente" width="30%"> <img src="docs/telas/v0.10.0/02-motivo.png" alt="Aviso de uso recente" width="30%">
+<img src="docs/telas/v0.11.0/01-aviso.png" alt="Aviso ao agendar" width="30%"> <img src="docs/telas/v0.11.0/02-agenda.png" alt="Previsão na agenda" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 
@@ -32,7 +32,7 @@ Conecte computador e celular à mesma rede de confiança. No Expo Go, leia o QR 
 1. Crie um perfil local e escolha preferências. Não há login remoto.
 2. Fotografe uma camiseta, uma calça aberta e um calçado, ou um vestido e um calçado. Use fundo contrastante e deixe as bordas livres. Revise tipo, cor, aquecimento e recorte.
 3. Abra **Montar look**, defina ocasião, cidade e horários, toque em **Consultar previsão** e confira a cidade retornada. Sem internet, preencha saída, mínima, máxima e chuva. Toque em **Ver combinações**.
-4. Adicione mais peças para variar. Fixe, troque, avalie e registre o uso. Em Planejamento, toque em um dia do calendário para agendar a combinação atual. A agenda não refaz a previsão para o futuro. Ali também fica a mala de viagem.
+4. Adicione mais peças para variar. Fixe, troque, avalie e registre o uso. Em Planejamento, toque em um dia do calendário para agendar a combinação atual. A agenda confere a previsão dos próximos 16 dias e avisa se o look não combina. Ali também fica a mala de viagem.
 5. Em **Perfil**, faça um backup antes de trocar de aparelho ou limpar dados.
 
 ## Limites

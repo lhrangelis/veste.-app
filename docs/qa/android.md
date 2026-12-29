@@ -1,4 +1,4 @@
-# QA • Veste. 0.10.0
+# QA • Veste. 0.11.0
 
 ## Executado no computador
 
@@ -179,8 +179,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 4 testes em `npm test`: uso recente, reserva, explicação e datas inválidas.
 - BlueStacks, Android 9: favorita usada ontem ou agendada cede a vez, e volta uma semana depois, com a data do aparelho alterada.
 
+### 0.11.0 · Previsão na agenda, 29/12/2026
+
+- 5 testes em `npm test`: avisos, sensação térmica, alcance, destino da viagem, dia sem previsão e backup.
+- BlueStacks, Android 9, com o serviço real: suéter agendado em Natal gera aviso, a previsão persiste e, sem rede, o agendamento continua funcionando.
+
 ## Pendente em Android físico
 
+- [ ] Agendar um look para a semana e comparar o aviso com o clima do dia.
 - [ ] Registrar o uso por uma semana e avaliar se a pausa de quatro dias é adequada.
 - [ ] Excluir uma peça já usada e conferir o calendário.
 - [ ] Consultar a própria cidade e conferir o estado mostrado.

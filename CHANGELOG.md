@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.11.0 · 29/12/2026 · Previsão na agenda
+
+[Detalhes e decisões](docs/historico/v0.11.0.md) e [capturas](docs/telas/v0.11.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Ao agendar um look, o app confere a previsão daquele dia** e avisa se falta camada, se há peça quente demais ou se nada resiste à chuva.
+- **“Conferir a previsão dos looks”**, em Planejamento, atualiza todos os agendados nos próximos 16 dias. Cada look mostra temperatura, chuva, data da consulta e avisos.
+- Looks da mala de viagem usam o destino da viagem.
+- No dia, o look planejado também é comparado com o clima do Início.
+- 138 testes.
+
 ## 0.10.0 · 29/12/2026 · Menos repetição
 
 [Detalhes e decisões](docs/historico/v0.10.0.md) e [capturas](docs/telas/v0.10.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
