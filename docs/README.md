@@ -3,6 +3,7 @@
 - [Executar no Android e configurar APK](execucao/android.md)
 - [Decisões de arquitetura e tratamento dos dados](arquitetura.md)
 - [Testes, resultados e roteiro no aparelho](qa/android.md)
+- [Checklist de testes da 0.9.0](qa/checklist-0.9.0.md)
 - Capturas da versão [0.9.0](telas/v0.9.0), da [0.8.0](telas/v0.8.0), da [0.7.0](telas/v0.7.0), da [0.6.0](telas/v0.6.0), da [0.5.0](telas/v0.5.0), da [0.4.0](telas/v0.4.0), da [0.3.0](telas/v0.3.0), da [0.2.0](telas/v0.2.0), da [0.1.2](telas/v0.1.2), da [0.1.1](telas/v0.1.1) e da [0.1.0](telas/v0.1.0)
 - [Proposta original e simulação](historico/prototipo/Veste.md)
 - Histórico de implementação da [0.9.0](historico/v0.9.0.md), da [0.8.0](historico/v0.8.0.md), da [0.7.0](historico/v0.7.0.md), da [0.6.0](historico/v0.6.0.md), da [0.5.0](historico/v0.5.0.md), da [0.4.0](historico/v0.4.0.md), da [0.3.0](historico/v0.3.0.md), da [0.2.0](historico/v0.2.0.md), da [0.1.2](historico/v0.1.2.md), da [0.1.1](historico/v0.1.1.md) e da [0.1.0](historico/v0.1.0.md), e [changelog](../CHANGELOG.md)
