@@ -1,4 +1,4 @@
-# Veste. · Android 0.9.7
+# Veste. · Android 0.9.8
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.7
+## Novidades da 0.9.8
 
-- **Explicação que fica.** Favoritar um look não apaga mais o motivo da sugestão.
+- **Tela limpa.** Confirmações somem sozinhas. Erros ficam até você resolver.
 
-<img src="docs/telas/v0.9.7/01-favorito.png" alt="Look favoritado continua numerado" width="30%"> <img src="docs/telas/v0.9.7/02-ajustar.png" alt="Nomes sem cor repetida" width="30%">
+<img src="docs/telas/v0.9.8/01-aviso.png" alt="Confirmação na tela" width="30%"> <img src="docs/telas/v0.9.8/02-depois.png" alt="Segundos depois" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

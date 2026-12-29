@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.7
+# QA • Veste. 0.9.8
 
 ## Executado no computador
 
@@ -134,8 +134,13 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 2 testes em `npm test`: cor no nome e motivo mantido em cada sugestão favoritada.
 - BlueStacks, Android 9: favoritar a segunda sugestão, seguir para outra e conferir Ajustar peças.
 
+### 0.9.8 · Avisos de sucesso somem sozinhos, 29/12/2026
+
+- BlueStacks, Android 9: confirmação some, erro permanece, toque fecha e avisos seguidos não se atropelam.
+
 ## Pendente em Android físico
 
+- [ ] Com TalkBack, conferir se a confirmação é lida inteira antes de sumir.
 - [ ] Favoritar looks do próprio armário e conferir se a explicação faz sentido.
 - [ ] Em um dia acima de 32°, conferir se as sugestões do Início estão leves o bastante.
 - [ ] Consultar a previsão em modo avião e com sinal fraco, e conferir a mensagem.

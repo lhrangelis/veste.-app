@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.9.8 · 29/12/2026 · Avisos de sucesso somem sozinhos
+
+[Detalhes e decisões](docs/historico/v0.9.8.md) e [capturas](docs/telas/v0.9.8). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- Confirmações como “Peça salva” e “Look favoritado” **somem em cerca de 5 segundos**. Um toque ainda fecha antes.
+- Erros e orientações, como “Informe nome e categoria”, continuam até a pessoa agir.
+
 ## 0.9.7 · 29/12/2026 · O motivo continua depois de favoritar
 
 [Detalhes e decisões](docs/historico/v0.9.7.md) e [capturas](docs/telas/v0.9.7). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
