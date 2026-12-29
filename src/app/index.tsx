@@ -67,6 +67,7 @@ import { Records } from "../screens/Records";
 import { TripPlan } from "../screens/TripPlan";
 import { without } from "../domain/trip";
 import { PlanNotice } from "../screens/PlanNotice";
+import { briefly } from "../domain/text";
 import { expired, savedAt } from "../domain/validity";
 import { degrees } from "../domain/number";
 import { isDark, modes } from "../domain/palette";
@@ -96,7 +97,7 @@ export default function Home() {
     [ready, setReady] = useState(false),
     [page, setPage] = useState(0);
   const [draft, edit] = useState<Item | null>(null),
-    [msg, note] = useState(""),
+    [notice, setNotice] = useState({ text: "", brief: false }),
     [busy, setBusy] = useState(""),
     [error, fail] = useState(""),
     [confirm, ask] = useState(false);
@@ -108,6 +109,19 @@ export default function Home() {
     [nums, setNums] = useState(fresh(c)),
     [name, setName] = useState(""),
     [date, setDate] = useState(today());
+  const msg = notice.text;
+  // Erros e orientações ficam até a pessoa agir. Confirmações somem sozinhas.
+  const note = (text: string) => setNotice({ text, brief: false });
+  const done = (text: string) => setNotice({ text, brief: true });
+  useEffect(() => {
+    if (!notice.brief) return;
+    const timer = setTimeout(
+      () =>
+        setNotice((now) => (now === notice ? { text: "", brief: false } : now)),
+      briefly(notice.text),
+    );
+    return () => clearTimeout(timer);
+  }, [notice]);
   const [photoPair, pair] = useState<string[]>([]);
   // Peças do último uso, à espera da resposta sobre a lavagem.
   const [worn, wear] = useState<string[]>([]);
@@ -190,7 +204,7 @@ export default function Home() {
       wear([]);
       setPage(0);
       scroll.current?.scrollTo({ y: 0, animated: false });
-      note("Backup restaurado.");
+      done("Backup restaurado.");
       return true;
     } catch {
       note(
@@ -209,7 +223,7 @@ export default function Home() {
       note={note}
       restore={restoreAll}
       exported={async () => {
-        if (await persist({ backup: Date.now() })) note("Backup concluído.");
+        if (await persist({ backup: Date.now() })) done("Backup concluído.");
       }}
     />
   );
@@ -340,7 +354,7 @@ export default function Home() {
       select(0);
       if (onPlan) skip(day + key(ids));
     }
-    note(
+    done(
       remove
         ? "Removido dos favoritos."
         : {
@@ -356,7 +370,7 @@ export default function Home() {
     if (!(await persist(wash({ items, ctx }, list, to)))) return;
     wear([]);
     reset();
-    note(
+    done(
       to === dirty
         ? count(list.length) + " na lavanderia."
         : count(list.length) +
@@ -371,7 +385,7 @@ export default function Home() {
     if (plan) skip(day + key(plan.record.ids));
     reset();
     if (next.feel && best && key(best.ids) === key(ids))
-      note(
+      done(
         "Esta já é a opção mais " +
           (value < 0 ? "quente" : "leve") +
           " para esta ocasião.",
@@ -397,7 +411,7 @@ export default function Home() {
     setTurn(chosen ? 0 : turn + 1);
     swap(pick.look.pieces);
     go(0);
-    note(pick.piece.name + ", " + since(pick) + ".");
+    done(pick.piece.name + ", " + since(pick) + ".");
   }
   // Os looks da viagem substituem o que ela mesma já tinha agendado.
   async function packAgenda() {
@@ -409,7 +423,7 @@ export default function Home() {
     const rest = history.filter((r) => !looks.some((l) => same(r, l)));
     if (!(await persist({ history: [...looks.reverse(), ...rest] }))) return;
     go(3);
-    note("Looks da viagem na agenda.");
+    done("Looks da viagem na agenda.");
   }
   function reset() {
     swap(null);
@@ -527,7 +541,7 @@ export default function Home() {
     filterBy(0);
     find("");
     go(again ? 5 : 1);
-    note("Peça salva.");
+    done("Peça salva.");
   }
   async function removeItem(x: Item) {
     const ok = await persist(
@@ -568,7 +582,7 @@ export default function Home() {
     if (!(await persist({ ctx: { ...ctx, ...result }, updated: Date.now() })))
       return;
     reset();
-    note("Previsão atualizada.");
+    done("Previsão atualizada.");
   }
   async function applyWeather(online: boolean) {
     const [start, end] = nums.map(Number),
@@ -1410,7 +1424,7 @@ export default function Home() {
                           edit(null);
                           reset();
                           ask(false);
-                          note("Dados removidos.");
+                          done("Dados removidos.");
                         }}
                       />
                     </>
