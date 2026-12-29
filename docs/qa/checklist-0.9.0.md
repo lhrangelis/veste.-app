@@ -8,6 +8,8 @@ Cobre as correções da 0.1.1 e da 0.1.2 e os recursos da 0.2.0 à 0.9.0. São 7
 
 **Rodada de 29/12/2026.** APK 0.9.0 (versionCode 11) no BlueStacks, Android 9: 55 passaram, 9 passaram com ressalva, 3 falharam e 7 aguardam aparelho físico. Ver [achados](achados-0.9.0.md).
 
+**Reteste até a 0.9.3.** Os itens com ressalva ou falha ligados a P01 a P14 foram corrigidos e retestados. A tabela mantém o resultado da rodada original.
+
 Use um perfil de teste, com imagens sem pessoas nem dados pessoais. Observações com número, como P01, estão no relatório de achados.
 
 ## A · Instalação e abertura (APK)

@@ -50,6 +50,8 @@ Ao abrir, aparecem círculos e linhas do modelo do Expo, sobre fundo claro, mesm
 
 ## Pontos de atenção
 
+**Todos corrigidos na 0.9.3** e retestados no BlueStacks em 29/12, em 360 × 780 dp: 21 verificações, 21 aprovadas. O P10 foi conferido com as mesmas imagens desenhadas. Falta medir com fotos reais.
+
 | Nº | O que acontece | Sugestão |
 | --- | --- | --- |
 | P06 | Com as peças na lavanderia, o Início diz “Vamos montar seu primeiro look?” e destaca “Adicionar peça”. [Captura](achados-0.9.0/p06-lavanderia.png) | Outro título quando já há peças e “Liberar lavanderia” como ação principal |
@@ -63,6 +65,8 @@ Ao abrir, aparecem círculos e linhas do modelo do Expo, sobre fundo claro, mesm
 | P14 | Em celular de 360 dp com fonte grande, “Guarda-roupa” e “Planejamento” quebram na barra de abas e o cartão do clima passa da borda | Limitar a ampliação na barra de abas e deixar o cartão quebrar linha |
 
 ## Sugestões de melhoria
+
+Ainda não iniciadas.
 
 | Nº | Sugestão | Motivo |
 | --- | --- | --- |
@@ -85,6 +89,7 @@ Ao abrir, aparecem círculos e linhas do modelo do Expo, sobre fundo claro, mesm
 - [ ] Cadastro completo com TalkBack (M6). Os botões com ícone expõem um caractere extra no nome. Ouvir se ele atrapalha.
 - [ ] Tempo de abertura e de análise em aparelho de entrada (M7). No emulador, até 2,5 s por foto, com a medição incluída.
 - [ ] Repetir em Android 13 ou mais novo: teclado, gesto de voltar, ícone de uma cor, seletor de fotos e barras do sistema. O emulador é Android 9.
+- [ ] Atualizar da 0.9.3 para uma versão seguinte, por cima, e conferir se os dados continuam.
 - [ ] Reconhecimento com fotos reais de roupas. As imagens deste teste são sintéticas.
 
 ## Como o APK foi gerado

@@ -1,4 +1,4 @@
-# Veste. · Android 0.9.2
+# Veste. · Android 0.9.3
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,12 +8,13 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.2
+## Novidades da 0.9.3
 
-- **Teclado que não atrapalha.** O campo em edição fica sempre visível, e números abrem o teclado numérico.
-- **Abertura com a marca**, sem clarão no modo escuro.
+- **Nada se perde sem aviso.** Sair de uma peça com mudanças pergunta antes de descartar.
+- **Lavanderia mais clara**, bermudas reconhecidas melhor e agenda que acompanha a virada do dia.
+- **Chave definitiva.** A partir desta versão, um APK novo atualiza o anterior sem apagar os dados.
 
-<img src="docs/telas/v0.9.2/01-teclado.png" alt="Campo visível com o teclado aberto" width="30%"> <img src="docs/telas/v0.9.2/02-abertura.png" alt="Tela de abertura" width="30%">
+<img src="docs/telas/v0.9.3/01-descartar.png" alt="Pergunta antes de descartar" width="30%"> <img src="docs/telas/v0.9.3/02-lavanderia.png" alt="Início sem roupa limpa" width="30%"> <img src="docs/telas/v0.9.3/03-fonte-grande.png" alt="Fonte grande em celular estreito" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

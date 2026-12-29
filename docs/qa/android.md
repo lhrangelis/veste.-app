@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.2
+# QA • Veste. 0.9.3
 
 ## Executado no computador
 
@@ -109,8 +109,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 89 testes em `npm test`, tipagem, lint e Expo Doctor.
 - BlueStacks, Android 9: campos no fim de Montar look, Mala, Revisar peça e Perfil visíveis com o teclado aberto. Abertura gravada em vídeo com tema escuro salvo e aparelho claro.
 
+### 0.9.3 · Pontos de atenção do teste no Android, 29/12/2026
+
+- 93 testes em `npm test`, tipagem, lint e Expo Doctor. Percurso completo no Chrome com `scripts/capturas.py`.
+- BlueStacks, Android 9, em 360 × 780 dp, com o APK assinado: P06 a P14 retestados. Ver [achados](achados-0.9.0.md).
+
 ## Pendente em Android físico
 
+- [ ] Cadastrar bermudas e calças reais, abertas e dobradas, e anotar quando o nome sair trocado.
 - [ ] Em Android 13 ou mais novo, conferir a abertura e o teclado, com navegação por gestos e por botões.
 - [ ] Enviar o backup por um app de mensagens e pelo Google Drive, abrir no destino e restaurar.
 - [ ] Alternar o tema do aparelho com o app em Automático. Conferir barra de status, teclado e leitura no sol. Quando houver APK, conferir o ícone em formatos diferentes.

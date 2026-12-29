@@ -1,5 +1,21 @@
 # Histórico de versões
 
+## 0.9.3 · 29/12/2026 · Pontos de atenção do teste no Android
+
+[Detalhes e decisões](docs/historico/v0.9.3.md) e [capturas](docs/telas/v0.9.3). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- Com roupas na lavanderia e sem look possível, o Início diz **Falta roupa limpa** e destaca **Liberar lavanderia** (P06).
+- “Salvo às” e a data do backup seguem o relógio do aparelho. No Android 9, a hora aparecia adiantada (P07).
+- Na virada do dia, o Planejamento passa para hoje (P08).
+- Sair de uma peça com mudanças não salvas **pergunta antes de descartar** (P09).
+- **Bermuda** deixa de ser sugerida como calça quando a peça é quase tão larga quanto alta (P10).
+- As peças fixadas não aparecem junto de um look planejado que não depende delas (P11).
+- O app não pede mais permissão para se sobrepor a outros apps (P12).
+- O APK passa a usar uma **chave definitiva**, criada uma vez neste computador e guardada fora do projeto (P13).
+- Com fonte grande em celular estreito, os nomes das abas e o cartão do clima cabem na tela (P14).
+- No navegador, baixar o backup volta a contar como backup feito. Era uma falha da 0.9.1. O Android não foi afetado.
+- 93 testes, sendo 4 destes pontos.
+
 ## 0.9.2 · 29/12/2026 · Teclado e tela de abertura
 
 [Detalhes e decisões](docs/historico/v0.9.2.md) e [capturas](docs/telas/v0.9.2). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
