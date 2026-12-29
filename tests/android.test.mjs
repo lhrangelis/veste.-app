@@ -53,3 +53,20 @@ test("assina com a chave definitiva só quando ela é informada", () => {
   assert.match(once, /debug \{\n\s*signingConfig signingConfigs\.debug\n/);
   assert.equal(plugin.releaseKey(once), once);
 });
+test("o app não pede permissões de contadores e mensagens remotas", () => {
+  const blocked = json("app.json").expo.android.blockedPermissions;
+  const text = readFileSync(
+    new URL(
+      "../node_modules/expo-notifications/android/src/main/AndroidManifest.xml",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  // As duas que os lembretes usam continuam liberadas.
+  for (const name of ["RECEIVE_BOOT_COMPLETED", "POST_NOTIFICATIONS"]) {
+    assert.match(text, new RegExp(name));
+    assert.ok(!blocked.includes("android.permission." + name));
+  }
+  assert.ok(blocked.includes("com.google.android.c2dm.permission.RECEIVE"));
+  assert.ok(blocked.some((x) => x.includes("badge")));
+});

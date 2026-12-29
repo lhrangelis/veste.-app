@@ -6,6 +6,7 @@ import {
   type Context,
 } from "../domain/looks.ts";
 import type { Trip } from "../domain/trip.ts";
+import { off, type Reminders } from "../domain/reminders.ts";
 import type { Outlook } from "../domain/outlook.ts";
 export type Data = {
   name: string;
@@ -18,6 +19,8 @@ export type Data = {
   trip: Trip | null;
   // Previsão dos dias com look agendado.
   outlook: Outlook | null;
+  // Avisos deste aparelho.
+  reminders: Reminders;
   // Aparência: 0 segue o aparelho, 1 claro, 2 escuro.
   theme: number;
 };
@@ -35,6 +38,7 @@ export const clean: Data = {
   backup: 0,
   trip: null,
   outlook: null,
+  reminders: off,
   theme: 0,
 };
 const key = "veste-v1";

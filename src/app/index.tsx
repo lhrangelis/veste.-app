@@ -75,6 +75,9 @@ import { briefly, count, placed, some } from "../domain/text";
 import { expired, savedAt } from "../domain/validity";
 import { degrees, price, typed } from "../domain/number";
 import { Stats } from "../screens/Stats";
+import { Reminders } from "../screens/Reminders";
+import { backupDue } from "../domain/reminders";
+import { canRemind, schedule } from "../backend/notify";
 import { isDark, modes } from "../domain/palette";
 import { version } from "../../package.json";
 import { analyze } from "../backend/photo";
@@ -212,7 +215,10 @@ export default function Home() {
     saving.current = true;
     setBusy("Restaurando…");
     try {
-      const next = await restore(data);
+      const next = await restore({
+        ...data,
+        reminders: latest.current.reminders,
+      });
       latest.current = next;
       setDb(next);
       setName(next.name);
@@ -293,6 +299,19 @@ export default function Home() {
     });
     return () => sub.remove();
   }, [page, busy, db.name, unsaved, exit]);
+  // Refaz os avisos ao abrir, mudar as opções ou concluir um backup. Sem nenhum
+  // ligado desde a abertura, não há o que cancelar.
+  const armed = useRef(false);
+  const { reminders, backup: backedUp } = db;
+  useEffect(() => {
+    const on = !!reminders.look || reminders.backup;
+    if (!canRemind || !ready || (!on && !armed.current)) return;
+    armed.current = on;
+    schedule(
+      reminders,
+      backupDue({ items: latest.current.items, backup: backedUp }, new Date()),
+    ).catch(() => {});
+  }, [ready, reminders, backedUp, items.length]);
   // Com o teclado aberto, a barra de abas sai para sobrar espaço ao campo.
   const [typing, setTyping] = useState(false);
   useEffect(() => {
@@ -1567,6 +1586,15 @@ export default function Home() {
                       />
                     )}
                     {backup}
+                    {canRemind && !!db.name && (
+                      <Reminders
+                        value={reminders}
+                        note={note}
+                        save={async (next, message) => {
+                          if (await persist({ reminders: next })) done(message);
+                        }}
+                      />
+                    )}
                     {db.name && (
                       <>
                         <Text style={s.note}>

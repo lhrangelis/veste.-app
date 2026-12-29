@@ -12,6 +12,7 @@ import { maxDays, without, type Trip } from "../domain/trip.ts";
 import { modes } from "../domain/palette.ts";
 import { tidy } from "../domain/adjust.ts";
 import { keep } from "../domain/history.ts";
+import { off } from "../domain/reminders.ts";
 import { whys, type Why } from "../domain/opinions.ts";
 import { isoText, toDate } from "../domain/dates.ts";
 import { clean, type Data } from "./store.ts";
@@ -144,6 +145,8 @@ export function unpack(text: string): { data: Data; created: number } {
     data: {
       ...(raw as Data),
       backup: created,
+      // Lembretes dependem da permissão de cada aparelho.
+      reminders: off,
       trip,
       ctx: { ...ctx, locks: tidy(items, ctx.locks) },
       history: keep(history, items),
