@@ -202,6 +202,7 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 ### 0.15.0 · Lembretes, 29/12/2026
 
 - 3 testes em `npm test`: horários, data do lembrete de backup e restauração.
+- APK final assinado, três arquiteturas, 74 MB. Atualização sobre a 0.9.11 manteve peças, usos e calendário. As 21 verificações da regressão P06 a P14 passaram, e o percurso completo no Chrome também.
 - BlueStacks, Android 9: ligar, reabrir sem duplicar, receber o aviso com o app fechado, abrir pelo aviso e desligar. A data do aparelho foi adiantada para o teste.
 
 ## Pendente em Android físico
