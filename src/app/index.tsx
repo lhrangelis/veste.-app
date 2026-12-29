@@ -53,6 +53,8 @@ import {
 } from "../domain/looks";
 import { clean, read, restore, save, type Data } from "../state/data";
 import { Backup } from "../screens/Backup";
+import { WhyNot } from "../screens/WhyNot";
+import type { Why } from "../domain/opinions";
 import { LaundryBox, WashPrompt } from "../screens/Laundry";
 import { clean as washed, dirty, wash } from "../domain/laundry";
 import { dateText, daysBetween, rollDay, toDate } from "../domain/dates";
@@ -130,6 +132,8 @@ export default function Home() {
   const [towns, setTowns] = useState<string[]>([]);
   // Peças do último uso, à espera da resposta sobre a lavagem.
   const [worn, wear] = useState<string[]>([]);
+  // Recusa recém-gravada, à espera do motivo.
+  const [refused, refuse] = useState<RecordLook | null>(null);
   // Look agendado que a pessoa dispensou para ver as sugestões.
   const [skipped, skip] = useState("");
   const [day, setDay] = useState(today);
@@ -162,6 +166,7 @@ export default function Home() {
     setPage(n);
     ask(false);
     setTowns([]);
+    refuse(null);
     note("");
     scroll.current?.scrollTo({ y: 0, animated: false });
     if (n === 2 || n === 4) {
@@ -352,12 +357,14 @@ export default function Home() {
         ),
     );
     const remove = action === "fav" && favorite;
-    const ok = await persist({
-      history: remove
-        ? old
-        : [{ action, ids, date: action === "plan" ? date : today() }, ...old],
-    });
+    const record: RecordLook = {
+      action,
+      ids,
+      date: action === "plan" ? date : today(),
+    };
+    const ok = await persist({ history: remove ? old : [record, ...old] });
     if (!ok) return;
+    refuse(action === "no" ? record : null);
     if (action === "use") wear(ids);
     if (action !== "no") swap(pieces);
     else {
@@ -443,6 +450,17 @@ export default function Home() {
         dateText(new Date(db.outlook!.saved)).slice(0, 5),
       warnings: mismatch(outfit, sky, ctx.comfort),
     };
+  }
+  async function explainNo(why: Why, piece?: string) {
+    const ok = await persist({
+      history: latest.current.history.map((r) =>
+        r === refused ? { ...r, why, ...(piece ? { piece } : {}) } : r,
+      ),
+    });
+    if (!ok) return;
+    refuse(null);
+    reset();
+    done("Anotado. As sugestões já consideram isso.");
   }
   async function launder(list: string[], to: typeof washed | typeof dirty) {
     if (!(await persist(wash({ items, ctx }, list, to)))) return;
@@ -958,6 +976,16 @@ export default function Home() {
                       skip={() => wear([])}
                     />
                   )}
+                  {refused && (
+                    <WhyNot
+                      key={key(refused.ids)}
+                      pieces={refused.ids.flatMap(
+                        (id) => items.find((x) => x.id === id) ?? [],
+                      )}
+                      send={explainNo}
+                      skip={() => refuse(null)}
+                    />
+                  )}
                   {!!plan?.problems.length && (
                     <PlanNotice
                       plan={plan}
@@ -1124,7 +1152,9 @@ export default function Home() {
                         const ok = await persist({
                           history: history.filter((r) => r.action !== "no"),
                         });
-                        if (ok) reset();
+                        if (!ok) return;
+                        refuse(null);
+                        reset();
                       }}
                     />
                   )}

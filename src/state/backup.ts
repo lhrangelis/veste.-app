@@ -12,6 +12,7 @@ import { maxDays, without, type Trip } from "../domain/trip.ts";
 import { modes } from "../domain/palette.ts";
 import { tidy } from "../domain/adjust.ts";
 import { keep } from "../domain/history.ts";
+import { whys, type Why } from "../domain/opinions.ts";
 import { isoText, toDate } from "../domain/dates.ts";
 import { clean, type Data } from "./store.ts";
 
@@ -60,7 +61,9 @@ const isRecord = (x: unknown) =>
   x.ids.every(isText) &&
   isText(x.date) &&
   /^\d\d\/\d\d\/\d{4}$/.test(x.date) &&
-  ["use", "fav", "no", "plan"].includes(x.action as string);
+  ["use", "fav", "no", "plan"].includes(x.action as string) &&
+  (x.why === undefined || whys.includes(x.why as Why)) &&
+  (x.piece === undefined || isText(x.piece));
 
 const isTrip = (x: unknown) =>
   isObject(x) &&

@@ -1,3 +1,4 @@
+import { core, learn, type Why } from "./opinions.ts";
 import { repeated, resting, tired } from "./rest.ts";
 import { blocker, guide, hues, matcher } from "./rules.ts";
 export { blocker, normalized, traits } from "./rules.ts";
@@ -85,6 +86,9 @@ export type RecordLook = {
   ids: string[];
   action: "use" | "fav" | "no" | "plan";
   date: string;
+  // Só em recusas: o motivo e a peça de que a pessoa não gosta.
+  why?: Why;
+  piece?: string;
 };
 export const initial: Context = {
   city: "",
@@ -130,7 +134,8 @@ export function combine(
     occasion = guide(ctx.event);
   const available = items.filter((x) => x.status === 0 && !blocked(x));
   // O que a pessoa sente agora pesa mais que a preferência do perfil.
-  const shift = ctx.comfort * 4 + ctx.feel * 6;
+  const { shift: learned, disliked, clashes } = learn(history, items);
+  const shift = ctx.comfort * 4 + ctx.feel * 6 + learned;
   const cold = Math.min(ctx.temp, ctx.low) + shift;
   const hot = ctx.feel >= 0 && peak(ctx) + shift >= 24;
   // Acima de 30°, cada grau pesa contra roupa quente, até um limite. Assim o
@@ -178,7 +183,8 @@ export function combine(
       (wanted(x.color) ? 3 : 0) +
       (ctx.rain >= 50 && x.rain ? 5 : 0) -
       uses.filter((r) => r.ids.includes(x.id)).length -
-      tired(x, rests.get(x.id))
+      tired(x, rests.get(x.id)) -
+      (disliked.get(x.id) ?? 0)
     );
   }
   function group(i: number) {
@@ -247,7 +253,8 @@ export function combine(
       pieces.reduce((a, x) => a + quality(x), 0) / pieces.length -
       Math.max(0, colors.size - 2) * 2 +
       (favorites.some((r) => key(r.ids) === key(ids)) ? 2 : 0) -
-      (uses.some((r) => key(r.ids) === key(ids)) ? 4 : 0);
+      (uses.some((r) => key(r.ids) === key(ids)) ? 4 : 0) -
+      (clashes.has(core(pieces)) ? 4 : 0);
     const casual = pieces.filter((x) => x.category !== 5 && x.formal < goal);
     const reason = [
       casual.length
@@ -260,6 +267,10 @@ export function combine(
         : events[ctx.event] + " · " + levels[goal] + ".",
       ctx.feel
         ? "Refeito porque você está com " + (ctx.feel < 0 ? "frio." : "calor.")
+        : "",
+      learned && !ctx.feel
+        ? "Ajustado: você achou looks " +
+          (learned > 0 ? "quentes demais." : "pouco quentes.")
         : "",
       cold < 19 || ctx.feel < 0
         ? layer
@@ -360,13 +371,13 @@ export function rank(
   }
   // Com poucas bases, outra camada ainda rende um look diferente.
   const layer = (x: Look) => x.pieces.find((p) => p.category === 2)?.id;
-  const core = (x: Look) =>
+  const same = (x: Look) =>
     key(x.pieces.filter((p) => ![2, 5].includes(p.category)).map((p) => p.id));
   while (looks.length < 5) {
     const spare = looks
       .flatMap((l) => variants(l.ids))
       .filter(
-        (x) => !looks.some((l) => core(l) === core(x) && layer(l) === layer(x)),
+        (x) => !looks.some((l) => same(l) === same(x) && layer(l) === layer(x)),
       );
     if (!spare.length) break;
     looks.push(spare.reduce((a, b) => (value(b) > value(a) ? b : a)));

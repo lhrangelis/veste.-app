@@ -122,7 +122,11 @@ export function createStore(storage: Storage) {
     const data: Data = {
       ...next,
       items: next.items.map((x) => ({ ...x, id: to(x.id) })),
-      history: next.history.map((r) => ({ ...r, ids: r.ids.map(to) })),
+      history: next.history.map((r) => ({
+        ...r,
+        ids: r.ids.map(to),
+        ...(r.piece ? { piece: to(r.piece) } : {}),
+      })),
       ctx: { ...next.ctx, locks: next.ctx.locks.map(to) },
       trip: next.trip && {
         ...next.trip,
