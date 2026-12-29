@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.3
+# QA • Veste. 0.9.4
 
 ## Executado no computador
 
@@ -114,8 +114,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 93 testes em `npm test`, tipagem, lint e Expo Doctor. Percurso completo no Chrome com `scripts/capturas.py`.
 - BlueStacks, Android 9, em 360 × 780 dp, com o APK assinado: P06 a P14 retestados. Ver [achados](achados-0.9.0.md).
 
+### 0.9.4 · Idade da previsão, 29/12/2026
+
+- 5 testes de validade em `npm test`, com noite que vira o dia, véspera e saída de 24 horas.
+- BlueStacks, Android 9, em 360 × 780 dp: aviso dois dias depois, atualização real pelo Open-Meteo e reabertura.
+
 ## Pendente em Android físico
 
+- [ ] Usar por alguns dias e conferir se o aviso de clima antigo aparece na hora certa.
 - [ ] Cadastrar bermudas e calças reais, abertas e dobradas, e anotar quando o nome sair trocado.
 - [ ] Em Android 13 ou mais novo, conferir a abertura e o teclado, com navegação por gestos e por botões.
 - [ ] Enviar o backup por um app de mensagens e pelo Google Drive, abrir no destino e restaurar.

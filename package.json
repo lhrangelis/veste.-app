@@ -1,7 +1,7 @@
 {
   "name": "veste-app",
   "private": true,
-  "version": "0.9.3",
+  "version": "0.9.4",
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start --go",

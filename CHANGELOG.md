@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.9.4 · 29/12/2026 · Idade da previsão
+
+[Detalhes e decisões](docs/historico/v0.9.4.md) e [capturas](docs/telas/v0.9.4). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- Quando a saída para a qual o clima valia já passou, o Início avisa **“Este clima era para 29/12”**.
+- **Atualizar previsão** refaz a consulta com um toque, com a mesma cidade, horário e ocasião. Sem cidade, abre os campos.
+- “Salvo às” passa a mostrar também o dia, quando não for hoje.
+
 ## 0.9.3 · 29/12/2026 · Pontos de atenção do teste no Android
 
 [Detalhes e decisões](docs/historico/v0.9.3.md) e [capturas](docs/telas/v0.9.3). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

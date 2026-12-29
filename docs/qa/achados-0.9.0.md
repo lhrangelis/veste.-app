@@ -66,11 +66,11 @@ Ao abrir, aparecem círculos e linhas do modelo do Expo, sobre fundo claro, mesm
 
 ## Sugestões de melhoria
 
-Ainda não iniciadas.
+Desenvolvidas uma por versão e testadas no BlueStacks.
 
 | Nº | Sugestão | Motivo |
 | --- | --- | --- |
-| S01 | Mostrar a data da previsão e avisar quando for de outro dia | 38 dias depois, o Início ainda sugeria com o mesmo clima, só com “salvo às 10:07” |
+| S01 · feita na 0.9.4 | Mostrar a data da previsão e avisar quando for de outro dia | 38 dias depois, o Início ainda sugeria com o mesmo clima, só com “salvo às 10:07” |
 | S02 | Separar “sem internet” de “cidade não encontrada” | A mensagem é a mesma nos dois casos |
 | S03 | Priorizar a peça leve no dia mais quente da mala | Dia de até 41° recebeu calça, e a bermuda foi para o de 34° |
 | S04 | Manter o motivo da sugestão depois de favoritar | O texto vira uma lista como “Camiseta preta Preto”, com cor repetida |

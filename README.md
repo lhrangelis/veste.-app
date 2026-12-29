@@ -1,4 +1,4 @@
-# Veste. · Android 0.9.3
+# Veste. · Android 0.9.4
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,13 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.3
+## Novidades da 0.9.4
 
-- **Nada se perde sem aviso.** Sair de uma peça com mudanças pergunta antes de descartar.
-- **Lavanderia mais clara**, bermudas reconhecidas melhor e agenda que acompanha a virada do dia.
-- **Chave definitiva.** A partir desta versão, um APK novo atualiza o anterior sem apagar os dados.
+- **Previsão com data.** O Início avisa quando o clima salvo já passou e atualiza com um toque.
 
-<img src="docs/telas/v0.9.3/01-descartar.png" alt="Pergunta antes de descartar" width="30%"> <img src="docs/telas/v0.9.3/02-lavanderia.png" alt="Início sem roupa limpa" width="30%"> <img src="docs/telas/v0.9.3/03-fonte-grande.png" alt="Fonte grande em celular estreito" width="30%">
+<img src="docs/telas/v0.9.4/01-clima-antigo.png" alt="Aviso de clima antigo" width="30%"> <img src="docs/telas/v0.9.4/02-atualizado.png" alt="Previsão atualizada" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 
