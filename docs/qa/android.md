@@ -1,4 +1,4 @@
-# QA • Veste. 0.13.0
+# QA • Veste. 0.14.0
 
 ## Executado no computador
 
@@ -194,8 +194,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 4 testes em `npm test`: períodos, custo, leitura do preço e validação do backup.
 - BlueStacks, Android 9: percentuais, ordem, custo por uso, preço inválido, preço salvo e reabertura.
 
+### 0.14.0 · Armário grande, 29/12/2026
+
+- Medição com 10, 50, 100 e 200 peças, antes e depois. Com 200, o quadro mediano na rolagem caiu de 300 para 5 ms e a memória, de 342 para 161 MB.
+- BlueStacks, Android 9, com 200 peças: busca, foco do campo, filtro, abertura de uma peça, lista vazia e fim da lista.
+
 ## Pendente em Android físico
 
+- [ ] Rolar o Guarda-roupa com um armário real e observar travamentos.
 - [ ] Digitar preço com vírgula no teclado do aparelho.
 - [ ] Recusar looks com motivo por alguns dias e avaliar se as sugestões melhoram.
 - [ ] Agendar um look para a semana e comparar o aviso com o clima do dia.

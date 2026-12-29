@@ -1,4 +1,4 @@
-# Veste. · Android 0.13.0
+# Veste. · Android 0.14.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.13.0
+## Novidades da 0.14.0
 
-- **Estatísticas do armário.** Veja o que você mais usa, o que está parado e, com o preço, quanto custou cada uso.
+- **Armário grande.** O Guarda-roupa continua fluido com 200 peças.
 
-<img src="docs/telas/v0.13.0/01-uso.png" alt="Uso do armário" width="30%"> <img src="docs/telas/v0.13.0/02-custo.png" alt="Custo por uso" width="30%">
+<img src="docs/telas/v0.14.0/01-armario.png" alt="Guarda-roupa com 200 peças" width="30%"> <img src="docs/telas/v0.14.0/02-rolagem.png" alt="Fim da lista" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

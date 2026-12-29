@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.14.0 · 29/12/2026 · Armário grande
+
+[Detalhes e decisões](docs/historico/v0.14.0.md) e [capturas](docs/telas/v0.14.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **O Guarda-roupa rola bem com muitas peças.** Só os cartões perto da tela são montados.
+- 147 testes.
+
 ## 0.13.0 · 29/12/2026 · Estatísticas do armário
 
 [Detalhes e decisões](docs/historico/v0.13.0.md) e [capturas](docs/telas/v0.13.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
