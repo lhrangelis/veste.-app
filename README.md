@@ -1,4 +1,4 @@
-# Veste. · Android 0.11.0
+# Veste. · Android 0.12.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.11.0
+## Novidades da 0.12.0
 
-- **Previsão na agenda.** Ao planejar um look, o app avisa se o clima do dia não combina com a roupa.
+- **Motivo da recusa.** “Não curti” agora pergunta o que não funcionou e ajusta as próximas sugestões.
 
-<img src="docs/telas/v0.11.0/01-aviso.png" alt="Aviso ao agendar" width="30%"> <img src="docs/telas/v0.11.0/02-agenda.png" alt="Previsão na agenda" width="30%">
+<img src="docs/telas/v0.12.0/01-motivo.png" alt="O que não funcionou" width="30%"> <img src="docs/telas/v0.12.0/02-peca.png" alt="Escolha da peça" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

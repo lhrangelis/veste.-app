@@ -10,7 +10,7 @@
 | C04 · feita na 0.9.15 | Excluir uma peça apagava os usos dela do calendário | Manter o registro com a indicação de peça excluída |
 | R02 · feita na 0.10.0 | Uso recente pesava pouco e a agenda não contava | Segurar peças usadas há poucos dias ou já agendadas |
 | R01 · feita na 0.11.0 | O look agendado não olhava a previsão da data | Avisar quando o clima do dia não combina com a roupa |
-| R03 | “Não curti” não dizia o motivo | Perguntar o motivo e usar nas próximas sugestões |
+| R03 · feita na 0.12.0 | “Não curti” não dizia o motivo | Perguntar o motivo e usar nas próximas sugestões |
 | R04 | Não havia visão do uso do armário | Peças mais usadas, parte do armário em uso e custo por uso |
 | R06 | Todas as fotos são carregadas ao abrir | Medir com 50, 100 e 200 peças e corrigir se ficar lento |
 | R05 | Não havia lembretes | Look do dia no horário escolhido e backup atrasado, opcionais |

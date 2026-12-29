@@ -1,4 +1,4 @@
-# QA • Veste. 0.11.0
+# QA • Veste. 0.12.0
 
 ## Executado no computador
 
@@ -184,8 +184,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 5 testes em `npm test`: avisos, sensação térmica, alcance, destino da viagem, dia sem previsão e backup.
 - BlueStacks, Android 9, com o serviço real: suéter agendado em Natal gera aviso, a previsão persiste e, sem rede, o agendamento continua funcionando.
 
+### 0.12.0 · Motivo da recusa, 29/12/2026
+
+- 5 testes em `npm test`: cada motivo, limites do ajuste, backup e restauração.
+- BlueStacks, Android 9: peça recusada perde a vez, “pouco quente” traz a jaqueta, a resposta persiste e “Limpar recusas” desfaz.
+
 ## Pendente em Android físico
 
+- [ ] Recusar looks com motivo por alguns dias e avaliar se as sugestões melhoram.
 - [ ] Agendar um look para a semana e comparar o aviso com o clima do dia.
 - [ ] Registrar o uso por uma semana e avaliar se a pausa de quatro dias é adequada.
 - [ ] Excluir uma peça já usada e conferir o calendário.

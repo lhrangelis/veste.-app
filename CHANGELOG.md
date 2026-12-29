@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.12.0 · 29/12/2026 · Motivo da recusa
+
+[Detalhes e decisões](docs/historico/v0.12.0.md) e [capturas](docs/telas/v0.12.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Depois de “Não curti”, o app pergunta o motivo**, com resposta opcional: muito quente, pouco quente, não combinam ou não gosto de uma peça.
+- “Quente” e “pouco quente” ajustam em 2° o clima considerado a cada resposta, até 6°, e o texto da sugestão avisa.
+- “Não combinam” afasta aquela parte de cima daquela parte de baixo. “Não gosto” deixa a peça escolhida para o fim.
+- “Limpar recusas” desfaz tudo.
+- 143 testes.
+
 ## 0.11.0 · 29/12/2026 · Previsão na agenda
 
 [Detalhes e decisões](docs/historico/v0.11.0.md) e [capturas](docs/telas/v0.11.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
