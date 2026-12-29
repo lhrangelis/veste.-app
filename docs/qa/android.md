@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.14
+# QA • Veste. 0.9.15
 
 ## Executado no computador
 
@@ -169,8 +169,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - Serviço real com 15 cidades: as homônimas pedem a escolha, e capitais como Curitiba, São Paulo e Manaus não.
 - BlueStacks, Android 9, com o serviço real: escolha em Montar look e na mala, nome com sigla e cidade única.
 
+### 0.9.15 · Histórico preservado, 29/12/2026
+
+- 4 testes em `npm test`: exclusão, contagens, backup e restauração com identificadores repetidos.
+- BlueStacks, Android 9: exclusão com uso, favorito e plano, reabertura do app e restauração de um backup do formato 1.
+
 ## Pendente em Android físico
 
+- [ ] Excluir uma peça já usada e conferir o calendário.
 - [ ] Consultar a própria cidade e conferir o estado mostrado.
 - [ ] Conferir se as jaquetas alternadas fazem sentido em um armário real.
 - [ ] Conferir as sugestões com cores escritas à mão em um armário real.

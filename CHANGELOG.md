@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.9.15 · 29/12/2026 · Histórico preservado
+
+[Detalhes e decisões](docs/historico/v0.9.15.md) e [capturas](docs/telas/v0.9.15). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Excluir uma peça não apaga mais os usos dela.** O calendário mantém o dia, com “1 peça excluída” no lugar da peça.
+- Favoritos, looks agendados e recusas com a peça ainda saem, porque o look não pode mais ser montado. A tela avisa antes de confirmar.
+- O backup leva esses registros. Arquivos antigos continuam abrindo.
+- 129 testes.
+
 ## 0.9.14 · 29/12/2026 · A cidade certa
 
 [Detalhes e decisões](docs/historico/v0.9.14.md) e [capturas](docs/telas/v0.9.14). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

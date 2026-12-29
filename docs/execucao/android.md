@@ -14,7 +14,7 @@ Requer Python, o JDK 17 e o Android SDK em `C:/veste-android` (pastas `jdk17` e 
 
 ## Build na nuvem
 
-Aplicativo **com.luisangelis.veste**, versão 0.9.14, versionCode 25. O [perfil qa](../../eas.json) pede distribuição interna em APK. Production pede AAB. Não há projeto EAS vinculado nem chave de assinatura neste repositório. Não foi enviada build à nuvem.
+Aplicativo **com.luisangelis.veste**, versão 0.9.15, versionCode 26. O [perfil qa](../../eas.json) pede distribuição interna em APK. Production pede AAB. Não há projeto EAS vinculado nem chave de assinatura neste repositório. Não foi enviada build à nuvem.
 
 Para a primeira build autorizada, entrar na conta da equipe com `npx eas-cli login`, conferir a organização e vincular o projeto correto com `npx eas-cli init`. Revisar o projectId e a credencial Android com o responsável antes de executar `npm run build:qa`. Registrar URL, código e resultado no histórico. Ver [referência de APK do Expo](https://docs.expo.dev/build-reference/apk/).
 
