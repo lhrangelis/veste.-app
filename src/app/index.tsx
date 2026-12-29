@@ -20,7 +20,6 @@ import {
 } from "@expo-google-fonts/dm-serif-display";
 import Feather from "@expo/vector-icons/Feather";
 import * as picker from "expo-image-picker";
-import Constants from "expo-constants";
 import { setBackgroundColorAsync } from "expo-system-ui";
 import {
   Theme,
@@ -65,6 +64,7 @@ import { TripPlan } from "../screens/TripPlan";
 import { without } from "../domain/trip";
 import { PlanNotice } from "../screens/PlanNotice";
 import { isDark, modes } from "../domain/palette";
+import { version } from "../../package.json";
 import { analyze } from "../backend/photo";
 import { forecast } from "../backend/weather";
 
@@ -1211,9 +1211,7 @@ export default function Home() {
               <>
                 {top(
                   db.name ? "Meu perfil" : "Seu armário, novas combinações.",
-                  db.name
-                    ? "Veste. • " + Constants.expoConfig?.version
-                    : "Boas-vindas",
+                  db.name ? "Veste. • " + version : "Boas-vindas",
                 )}
                 <Text style={s.body}>
                   {db.name

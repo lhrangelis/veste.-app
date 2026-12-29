@@ -259,6 +259,8 @@ with sync_playwright() as pw:
  p.get_by_text('Próximos looks').wait_for()
  shot('29-calendario')
  click('Perfil')
+ versao=json.loads(Path('package.json').read_text(encoding='utf-8'))['version']
+ p.get_by_text('Veste. • '+versao).wait_for()
  click('Escuro')
  p.wait_for_function("()=>JSON.parse(localStorage['veste-v1']).theme===2")
  p.reload()
