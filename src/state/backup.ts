@@ -11,6 +11,7 @@ import {
 import { maxDays, without, type Trip } from "../domain/trip.ts";
 import { modes } from "../domain/palette.ts";
 import { tidy } from "../domain/adjust.ts";
+import { keep } from "../domain/history.ts";
 import { isoText, toDate } from "../domain/dates.ts";
 import { clean, type Data } from "./store.ts";
 
@@ -126,8 +127,7 @@ export function unpack(text: string): { data: Data; created: number } {
       backup: created,
       trip,
       ctx: { ...ctx, locks: tidy(items, ctx.locks) },
-      // Um registro só faz sentido com todas as suas peças.
-      history: history.filter((r) => r.ids.every((id) => ids.has(id))),
+      history: keep(history, items),
     },
   };
 }

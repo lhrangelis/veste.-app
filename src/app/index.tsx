@@ -57,6 +57,7 @@ import { LaundryBox, WashPrompt } from "../screens/Laundry";
 import { clean as washed, dirty, wash } from "../domain/laundry";
 import { dateText, daysBetween, rollDay, toDate } from "../domain/dates";
 import { planFor } from "../domain/plan";
+import { keep, usedIds } from "../domain/history";
 import { pin, tidy } from "../domain/adjust";
 import { Adjust } from "../screens/Adjust";
 import { forgotten, rescue, since, type Forgotten } from "../domain/forgotten";
@@ -548,10 +549,11 @@ export default function Home() {
     done("Peça salva.");
   }
   async function removeItem(x: Item) {
+    const rest = items.filter((i) => i.id !== x.id);
     const ok = await persist(
       {
-        items: items.filter((i) => i.id !== x.id),
-        history: history.filter((r) => !r.ids.includes(x.id)),
+        items: rest,
+        history: keep(history, rest),
         trip: without(db.trip, x.id),
         ctx: { ...ctx, locks: ctx.locks.filter((id) => id !== x.id) },
       },
@@ -1259,8 +1261,8 @@ export default function Home() {
                       )}
                       {confirm && (
                         <Text style={s.body}>
-                          Também serão removidos os registros de looks com esta
-                          peça.
+                          Os usos continuam no calendário. Favoritos e looks
+                          agendados com esta peça serão removidos.
                         </Text>
                       )}
                       <Btn
@@ -1374,15 +1376,7 @@ export default function Home() {
                     {db.name
                       ? count(items.length) +
                         " · " +
-                        some(
-                          new Set(
-                            history
-                              .filter((r) => r.action === "use")
-                              .flatMap((r) => r.ids),
-                          ).size,
-                          "usada",
-                          "usadas",
-                        )
+                        some(usedIds(history, items).length, "usada", "usadas")
                       : "Crie seu perfil neste aparelho. As fotos ficam aqui. Para consultar o clima, só a cidade é enviada ao Open-Meteo."}
                   </Text>
                   <Field

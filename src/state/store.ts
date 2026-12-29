@@ -99,7 +99,13 @@ export function createStore(storage: Storage) {
     const raw = await storage.getItem(key);
     const current: Data = { ...clean, ...(raw ? JSON.parse(raw) : {}) };
     const old = new Set(current.items.map((x) => x.id)),
-      used = new Set([...old, ...trash, ...next.items.map((x) => x.id)]),
+      // O histórico pode citar peças já excluídas. Um ID novo não as assume.
+      used = new Set([
+        ...old,
+        ...trash,
+        ...next.items.map((x) => x.id),
+        ...next.history.flatMap((r) => r.ids),
+      ]),
       renamed = new Map<string, string>();
     for (const { id } of next.items)
       if (old.has(id) || trash.has(id)) {
