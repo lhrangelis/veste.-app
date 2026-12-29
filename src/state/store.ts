@@ -6,6 +6,7 @@ import {
   type Context,
 } from "../domain/looks.ts";
 import type { Trip } from "../domain/trip.ts";
+import type { Outlook } from "../domain/outlook.ts";
 export type Data = {
   name: string;
   items: Item[];
@@ -15,6 +16,8 @@ export type Data = {
   // Instante do último backup feito neste aparelho.
   backup: number;
   trip: Trip | null;
+  // Previsão dos dias com look agendado.
+  outlook: Outlook | null;
   // Aparência: 0 segue o aparelho, 1 claro, 2 escuro.
   theme: number;
 };
@@ -31,6 +34,7 @@ export const clean: Data = {
   updated: 0,
   backup: 0,
   trip: null,
+  outlook: null,
   theme: 0,
 };
 const key = "veste-v1";

@@ -84,6 +84,19 @@ const isTrip = (x: unknown) =>
       d.ids.every(isText),
   );
 
+const isOutlook = (x: unknown) =>
+  isObject(x) &&
+  Number.isFinite(x.saved) &&
+  Array.isArray(x.days) &&
+  x.days.every(
+    (d) =>
+      isObject(d) &&
+      isText(d.city) &&
+      isText(d.date) &&
+      toDate(d.date) !== null &&
+      [d.low, d.high, d.rain].every(Number.isFinite),
+  );
+
 export function unpack(text: string): { data: Data; created: number } {
   let file: unknown;
   try {
@@ -112,7 +125,8 @@ export function unpack(text: string): { data: Data; created: number } {
     new Set(items.map((x) => x.id)).size !== items.length ||
     !Array.isArray(history) ||
     !history.every(isRecord) ||
-    (raw.trip !== null && !isTrip(raw.trip))
+    (raw.trip !== null && !isTrip(raw.trip)) ||
+    (raw.outlook !== null && !isOutlook(raw.outlook))
   )
     throw new BackupError("Este backup está danificado e não foi usado.");
   const ids = new Set(items.map((x) => x.id));

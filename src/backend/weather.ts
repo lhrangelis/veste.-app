@@ -107,6 +107,12 @@ export async function forecast(c: Context) {
     city: label,
   };
 }
+const span = (place: Place) =>
+  "https://api.open-meteo.com/v1/forecast?latitude=" +
+  place.latitude +
+  "&longitude=" +
+  place.longitude +
+  "&hourly=apparent_temperature,precipitation_probability&timezone=auto&forecast_days=16";
 // Resumo de cada dia entre 8h e 22h, quando a roupa faz diferença. `dates` no
 // formato AAAA-MM-DD. A previsão alcança 16 dias.
 export function daily(data: any, dates: string[]): TripWeather[] {
@@ -127,14 +133,21 @@ export function daily(data: any, dates: string[]): TripWeather[] {
     };
   });
 }
+// Só os dias que a previsão cobre por inteiro.
+export async function planForecast(city: string, dates: string[]) {
+  const { place, label } = await locate(city);
+  const data = await query(span(place));
+  return dates.flatMap((date) => {
+    try {
+      const [day] = daily(data, [date.split("/").reverse().join("-")]);
+      return { ...day, date, city: label };
+    } catch {
+      return [];
+    }
+  });
+}
 export async function tripForecast(city: string, dates: string[]) {
   const { place, label } = await locate(city);
-  const data = await query(
-    "https://api.open-meteo.com/v1/forecast?latitude=" +
-      place.latitude +
-      "&longitude=" +
-      place.longitude +
-      "&hourly=apparent_temperature,precipitation_probability&timezone=auto&forecast_days=16",
-  );
+  const data = await query(span(place));
   return { city: label, days: daily(data, dates) };
 }

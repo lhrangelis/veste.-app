@@ -74,7 +74,8 @@ import { degrees } from "../domain/number";
 import { isDark, modes } from "../domain/palette";
 import { version } from "../../package.json";
 import { analyze } from "../backend/photo";
-import { cities, explain, forecast } from "../backend/weather";
+import { cities, explain, forecast, planForecast } from "../backend/weather";
+import { mismatch, pending, reach } from "../domain/outlook";
 import { CityChoice } from "../screens/CityChoice";
 
 const tabs = [
@@ -136,6 +137,8 @@ export default function Home() {
   // Página de destino à espera da decisão sobre a peça não salva.
   const [exit, setExit] = useState<number | null>(null);
   const saving = useRef(false);
+  // Dados já gravados, para uma consulta que termina depois de outra mudança.
+  const latest = useRef<Data>(clean);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const { ctx, items, history } = db;
   const night = isDark(db.theme, useColorScheme() === "dark");
@@ -178,8 +181,9 @@ export default function Home() {
     saving.current = true;
     const slow = setTimeout(() => setBusy("Salvando…"), 300);
     try {
-      const next = { ...db, ...change };
+      const next = { ...latest.current, ...change };
       await save(next, added, removed);
+      latest.current = next;
       setDb(next);
       note("");
       return true;
@@ -200,6 +204,7 @@ export default function Home() {
     setBusy("Restaurando…");
     try {
       const next = await restore(data);
+      latest.current = next;
       setDb(next);
       setName(next.name);
       setC(next.ctx);
@@ -235,6 +240,7 @@ export default function Home() {
   useEffect(() => {
     read()
       .then((data) => {
+        latest.current = data;
         setDb(data);
         setName(data.name);
         setC(data.ctx);
@@ -370,6 +376,73 @@ export default function Home() {
           }[action],
     );
     scroll.current?.scrollTo({ y: 0 });
+    // A cidade já foi confirmada em uma consulta anterior.
+    if (action === "plan" && date !== day && ctx.city.includes(" • "))
+      void checkPlans(date);
+  }
+  // Consulta os dias agendados. Ao agendar, `only` avisa sobre a data escolhida
+  // e uma falha não incomoda: a consulta pode ser repetida em Planejamento.
+  async function checkPlans(only?: string) {
+    const list = pending(
+      latest.current.history,
+      db.trip,
+      ctx.city,
+      toDate(day)!,
+    );
+    if (!list.length) {
+      if (!only)
+        note(
+          ctx.city.trim()
+            ? "A previsão só alcança 16 dias."
+            : "Informe a cidade em Montar look para conferir a previsão.",
+        );
+      return;
+    }
+    if (!only) setBusy("Consultando a previsão…");
+    let days;
+    try {
+      days = (
+        await Promise.all(list.map((x) => planForecast(x.city, x.dates)))
+      ).flat();
+    } catch (error) {
+      if (!only) note(explain(error, "confira a cidade em Montar look"));
+      return;
+    } finally {
+      if (!only) setBusy("");
+    }
+    if (!(await persist({ outlook: { saved: Date.now(), days } }))) return;
+    const found = days.find((d) => d.date === only);
+    if (!only) done("Previsão dos próximos looks atualizada.");
+    else if (found) {
+      const [warning] = mismatch(pieces, found, ctx.comfort);
+      const text = "Look agendado para " + only + ". ";
+      if (warning) note(text + warning);
+      else done(text + "Previsão de " + found.low + "° a " + found.high + "°.");
+    } else done("Look agendado para " + only + ".");
+  }
+  // Previsão guardada para um look da agenda, com o que não combina.
+  function weatherOf(r: RecordLook, outfit: Item[]) {
+    const found = db.outlook?.days.filter((d) => d.date === r.date) ?? [];
+    const away = db.trip?.days.some(
+      (d) => d.date === r.date && key(d.ids) === key(r.ids),
+    );
+    const sky =
+      found.find((d) => d.city === (away ? db.trip!.city : ctx.city)) ??
+      found[0];
+    if (!sky || daysBetween(toDate(day)!, toDate(r.date)!) < 0) return null;
+    return {
+      text:
+        sky.city.split(" • ")[0] +
+        ", das 8h às 22h: " +
+        sky.low +
+        "° a " +
+        sky.high +
+        "° · chuva " +
+        sky.rain +
+        "% · consulta de " +
+        dateText(new Date(db.outlook!.saved)).slice(0, 5),
+      warnings: mismatch(outfit, sky, ctx.comfort),
+    };
   }
   async function launder(list: string[], to: typeof washed | typeof dirty) {
     if (!(await persist(wash({ items, ctx }, list, to)))) return;
@@ -713,11 +786,27 @@ export default function Home() {
           go(0);
         }}
         remove={(r) => persist({ history: history.filter((x) => x !== r) })}
+        weather={weatherOf}
       />
     ) : (
       <Text style={s.body}>{empty}</Text>
     );
   const old = expired(ctx, db.updated, new Date());
+  // O look de hoje foi escolhido antes. Compara com o clima do Início.
+  const doubts =
+    onPlan && db.updated && !old
+      ? mismatch(
+          pieces,
+          { low: Math.min(ctx.low, ctx.temp), high: peak(ctx), rain: ctx.rain },
+          ctx.comfort,
+        )
+      : [];
+  const ahead = history.some((r) => {
+    const date = r.action === "plan" && toDate(r.date);
+    if (!date) return false;
+    const days = daysBetween(toDate(day)!, date);
+    return days >= 0 && days <= reach;
+  });
   const washing = items.filter((x) => x.status === dirty);
   const used = items.filter((x) => worn.includes(x.id) && !x.status);
   const active = [0, 1, 2, 3, 4, 1, 1, 0, 0, 3][page];
@@ -906,6 +995,11 @@ export default function Home() {
                       <Text style={s.body}>
                         {(!onPlan && reason) || pieces.map(called).join(" · ")}
                       </Text>
+                      {doubts.map((text) => (
+                        <Text key={text} style={s.label}>
+                          {text}
+                        </Text>
+                      ))}
                       <View style={s.wrap}>
                         <Btn
                           text="Ajustar peças"
@@ -1535,6 +1629,13 @@ export default function Home() {
                         />
                       </>
                     ))}
+                  {ahead && (
+                    <Btn
+                      text="Conferir a previsão dos looks"
+                      icon="cloud"
+                      on={() => checkPlans()}
+                    />
+                  )}
                   <Text style={s.sub}>
                     {date === day ? "Hoje" : "Em " + date}
                   </Text>
