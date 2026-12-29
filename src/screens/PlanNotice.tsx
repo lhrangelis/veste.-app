@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text } from "react-native";
-import { s, Btn, Flat } from "../ui";
+import { useTheme, Btn, Flat } from "../ui";
 import type { Plan } from "../domain/plan";
 import { dirty } from "../domain/laundry";
 
@@ -14,6 +14,7 @@ export function PlanNotice({
   release: (ids: string[]) => void;
   remove: () => void;
 }) {
+  const { s } = useTheme();
   const washing = plan.problems.filter((x) => x.piece.status === dirty);
   return (
     <View style={s.box}>

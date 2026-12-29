@@ -9,6 +9,7 @@ import {
   type RecordLook,
 } from "../domain/looks.ts";
 import { maxDays, without, type Trip } from "../domain/trip.ts";
+import { modes } from "../domain/palette.ts";
 import { tidy } from "../domain/adjust.ts";
 import { isoText, toDate } from "../domain/dates.ts";
 import { clean, type Data } from "./store.ts";
@@ -102,6 +103,7 @@ export function unpack(text: string): { data: Data; created: number } {
     !isText(raw.name) ||
     !raw.name.trim() ||
     !Number.isFinite(raw.updated) ||
+    !isIndex(raw.theme, modes.length) ||
     !isContext(ctx) ||
     !Array.isArray(items) ||
     !items.every(isItem) ||

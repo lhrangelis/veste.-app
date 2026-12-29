@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View, Text, Pressable } from "react-native";
-import { s, Btn, Photo } from "../ui";
+import { useTheme, Btn, Photo } from "../ui";
 import type { Item } from "../domain/looks";
 import { usuallyWashed } from "../domain/laundry";
 
@@ -15,6 +15,7 @@ export function WashPrompt({
   send: (ids: string[]) => void;
   skip: () => void;
 }) {
+  const { s } = useTheme();
   const [ids, choose] = useState(() => usuallyWashed(pieces));
   return (
     <View style={s.box}>
@@ -56,6 +57,7 @@ export function LaundryBox({
   pieces: Item[];
   release: (ids: string[]) => void;
 }) {
+  const { s } = useTheme();
   if (!pieces.length) return null;
   return (
     <View style={s.box}>

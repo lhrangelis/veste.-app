@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View, Text } from "react-native";
-import { s, Btn } from "../ui";
+import { useTheme, Btn } from "../ui";
 import type { Data } from "../state/data";
 import { BackupError, backupName, pack, unpack } from "../state/backup";
 import { canShare, pickFile, saveFile, shareFile } from "../backend/file";
@@ -19,6 +19,7 @@ export function Backup({
   exported: () => Promise<void>;
   restore: (data: Data) => Promise<boolean>;
 }) {
+  const { s } = useTheme();
   const [found, setFound] = useState<ReturnType<typeof unpack> | null>(null);
   async function send(action: typeof saveFile) {
     wait("Preparando o backup…");

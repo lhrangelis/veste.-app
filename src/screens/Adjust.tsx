@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text } from "react-native";
-import { s, Btn, Flat } from "../ui";
+import { useTheme, Btn, Flat } from "../ui";
 import { categories, type Item } from "../domain/looks";
 import { exclude, include, optional, slots } from "../domain/adjust";
 
@@ -18,6 +18,7 @@ export function Adjust({
   change: (pieces: Item[]) => void;
   lock: (id: string, on: boolean) => void;
 }) {
+  const { s } = useTheme();
   return (
     <>
       <Flat pieces={pieces} />

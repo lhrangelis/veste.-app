@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View, Text } from "react-native";
-import { s, Btn, Field, Flat } from "../ui";
+import { useTheme, Btn, Field, Flat } from "../ui";
 import {
   categories,
   events,
@@ -39,6 +39,7 @@ export function TripPlan({
   save: (trip: Trip | null) => Promise<boolean>;
   schedule: () => void;
 }) {
+  const { s } = useTheme();
   const [editing, edit] = useState(!trip),
     [confirm, ask] = useState(false);
   const [city, setCity] = useState(trip?.city ?? ""),

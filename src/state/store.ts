@@ -15,6 +15,8 @@ export type Data = {
   // Instante do último backup feito neste aparelho.
   backup: number;
   trip: Trip | null;
+  // Aparência: 0 segue o aparelho, 1 claro, 2 escuro.
+  theme: number;
 };
 export type Storage = {
   getItem(key: string): Promise<string | null>;
@@ -29,6 +31,7 @@ export const clean: Data = {
   updated: 0,
   backup: 0,
   trip: null,
+  theme: 0,
 };
 const key = "veste-v1";
 const photoKey = (id: string) => "photo:" + id;

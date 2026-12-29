@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, Pressable } from "react-native";
-import { s, Btn, Photo } from "../ui";
+import { useTheme, Btn, Photo } from "../ui";
 import { limit, type Forgotten } from "../domain/forgotten";
 import { count } from "./Laundry";
 
@@ -13,6 +13,7 @@ export function ForgottenBox({
   // Sem peça, escolhe a que mais combina com o dia.
   suggest: (piece?: Forgotten) => void;
 }) {
+  const { s } = useTheme();
   if (!list.length) return null;
   return (
     <View style={s.box}>
