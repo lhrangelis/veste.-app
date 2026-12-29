@@ -53,13 +53,7 @@ import { clean, read, restore, save, type Data } from "../state/data";
 import { Backup } from "../screens/Backup";
 import { LaundryBox, WashPrompt, count } from "../screens/Laundry";
 import { clean as washed, dirty, wash } from "../domain/laundry";
-import {
-  dateText,
-  daysBetween,
-  rollDay,
-  timeText,
-  toDate,
-} from "../domain/dates";
+import { dateText, daysBetween, rollDay, toDate } from "../domain/dates";
 import { planFor } from "../domain/plan";
 import { pin, tidy } from "../domain/adjust";
 import { Adjust } from "../screens/Adjust";
@@ -71,6 +65,7 @@ import { Records } from "../screens/Records";
 import { TripPlan } from "../screens/TripPlan";
 import { without } from "../domain/trip";
 import { PlanNotice } from "../screens/PlanNotice";
+import { expired, savedAt } from "../domain/validity";
 import { degrees } from "../domain/number";
 import { isDark, modes } from "../domain/palette";
 import { version } from "../../package.json";
@@ -545,6 +540,25 @@ export default function Home() {
     setNums(nums.map((s, j) => (j === i || (tied && j === 5) ? v : s)));
     update({ source: "Manual" });
   }
+  // Um toque no Início: mesma cidade, horário e ocasião, com a previsão nova.
+  async function refresh() {
+    setBusy("Consultando a previsão…");
+    let result;
+    try {
+      result = await forecast(ctx);
+    } catch {
+      note(
+        "Previsão indisponível. Confira a cidade ou informe os valores manualmente.",
+      );
+      return;
+    } finally {
+      setBusy("");
+    }
+    if (!(await persist({ ctx: { ...ctx, ...result }, updated: Date.now() })))
+      return;
+    reset();
+    note("Previsão atualizada.");
+  }
   async function applyWeather(online: boolean) {
     const [start, end] = nums.map(Number),
       [temp, low, rain, high] = nums.slice(2).map(degrees);
@@ -669,6 +683,7 @@ export default function Home() {
     ) : (
       <Text style={s.body}>{empty}</Text>
     );
+  const old = expired(ctx, db.updated, new Date());
   const washing = items.filter((x) => x.status === dirty);
   const used = items.filter((x) => worn.includes(x.id) && !x.status);
   const active = [0, 1, 2, 3, 4, 1, 1, 0, 0, 3][page];
@@ -751,9 +766,28 @@ export default function Home() {
                     <Text style={s.note}>
                       {ctx.source} · chuva {ctx.rain}%
                       {db.updated > 0
-                        ? " · salvo às " + timeText(new Date(db.updated))
+                        ? " · " + savedAt(db.updated, new Date())
                         : ""}
                     </Text>
+                  )}
+                  {!!old && (
+                    <View style={s.box}>
+                      <Text style={s.label}>
+                        Este clima era para {old.slice(0, 5)}
+                      </Text>
+                      <Text style={s.note}>
+                        As sugestões abaixo ainda seguem essa temperatura.
+                      </Text>
+                      <Btn
+                        text={
+                          ctx.city
+                            ? "Atualizar previsão"
+                            : "Informar o clima de agora"
+                        }
+                        icon={ctx.city ? "refresh-cw" : "edit-2"}
+                        on={() => (ctx.city ? refresh() : go(2))}
+                      />
+                    </View>
                   )}
                   {items.length > 0 && (
                     <View style={s.wrap}>
