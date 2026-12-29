@@ -73,7 +73,8 @@ import { degrees } from "../domain/number";
 import { isDark, modes } from "../domain/palette";
 import { version } from "../../package.json";
 import { analyze } from "../backend/photo";
-import { explain, forecast } from "../backend/weather";
+import { cities, explain, forecast } from "../backend/weather";
+import { CityChoice } from "../screens/CityChoice";
 
 const tabs = [
   "Início",
@@ -123,6 +124,8 @@ export default function Home() {
     return () => clearTimeout(timer);
   }, [notice]);
   const [photoPair, pair] = useState<string[]>([]);
+  // Cidades com o mesmo nome, à espera da escolha.
+  const [towns, setTowns] = useState<string[]>([]);
   // Peças do último uso, à espera da resposta sobre a lavagem.
   const [worn, wear] = useState<string[]>([]);
   // Look agendado que a pessoa dispensou para ver as sugestões.
@@ -154,6 +157,7 @@ export default function Home() {
     setExit(null);
     setPage(n);
     ask(false);
+    setTowns([]);
     note("");
     scroll.current?.scrollTo({ y: 0, animated: false });
     if (n === 2 || n === 4) {
@@ -574,6 +578,8 @@ export default function Home() {
     try {
       result = await forecast(ctx);
     } catch (error) {
+      if (cities(error).length) go(2);
+      setTowns(cities(error));
       note(explain(error, "digite os valores em Montar look"));
       return;
     } finally {
@@ -584,7 +590,7 @@ export default function Home() {
     reset();
     done("Previsão atualizada.");
   }
-  async function applyWeather(online: boolean) {
+  async function applyWeather(online: boolean, city = c.city) {
     const [start, end] = nums.map(Number),
       [temp, low, rain, high] = nums.slice(2).map(degrees);
     if (
@@ -594,15 +600,17 @@ export default function Home() {
       note("Use horas inteiras de 0 a 23.");
       return;
     }
-    const next = { ...c, start, end, temp, low, rain, high };
+    const next = { ...c, city, start, end, temp, low, rain, high };
     if (online) {
       setBusy("Consultando a previsão…");
       try {
         const result = { ...next, ...(await forecast(next)) };
         setC(result);
         setNums(fresh(result));
+        setTowns([]);
         note("Previsão carregada. Confira a cidade e a data antes de gerar.");
       } catch (error) {
+        setTowns(cities(error));
         note(explain(error, "digite os valores"));
       } finally {
         setBusy("");
@@ -1297,8 +1305,15 @@ export default function Home() {
                   <Field
                     label="Cidade no Brasil"
                     value={c.city}
-                    set={(city) => update({ city, source: "Manual" })}
+                    set={(city) => {
+                      setTowns([]);
+                      update({ city, source: "Manual" });
+                    }}
                     placeholder="Ex. Curitiba"
+                  />
+                  <CityChoice
+                    list={towns}
+                    pick={(city) => applyWeather(true, city)}
                   />
                   <View style={s.row}>
                     {["Saída (0–23h)", "Volta (0–23h)"].map((l, i) => (

@@ -17,7 +17,8 @@ import {
   toDate,
 } from "../domain/dates";
 import { bagOf, maxDays, packTrip, type Trip } from "../domain/trip";
-import { explain, tripForecast } from "../backend/weather";
+import { cities, explain, tripForecast } from "../backend/weather";
+import { CityChoice } from "./CityChoice";
 import { count } from "../domain/text";
 
 const days = (n: number) => n + (n === 1 ? " dia" : " dias");
@@ -53,8 +54,9 @@ export function TripPlan({
     );
   // Mínima, máxima e chuva. Iguais em todos os dias quando digitadas.
   const [nums, setNums] = useState(["", "", "10"]);
+  const [towns, setTowns] = useState<string[]>([]);
 
-  async function build(online: boolean) {
+  async function build(online: boolean, target = city) {
     const first = toDate(start),
       total = Number(length);
     if (!first || daysBetween(new Date(), first) < 0)
@@ -63,7 +65,7 @@ export function TripPlan({
       return note("Informe de 1 a " + maxDays + " dias.");
     if (!picked.length) return note("Escolha ao menos uma ocasião.");
     const dates = Array.from({ length: total }, (_, i) => addDays(first, i));
-    let place = city.trim(),
+    let place = target.trim(),
       source = "Manual",
       weather;
     if (online) {
@@ -78,6 +80,7 @@ export function TripPlan({
         weather = found.days;
         source = "Open-Meteo em " + dateText(new Date()).slice(0, 5);
       } catch (error) {
+        setTowns(cities(error));
         return note(explain(error, "digite as temperaturas"));
       } finally {
         wait("");
@@ -109,6 +112,7 @@ export function TripPlan({
     if ("message" in result) return note(result.message);
     if (await save({ ...result, city: place, source, packed: [] })) {
       setCity(place);
+      setTowns([]);
       edit(false);
     }
   }
@@ -122,9 +126,13 @@ export function TripPlan({
         <Field
           label="Destino"
           value={city}
-          set={setCity}
+          set={(v) => {
+            setTowns([]);
+            setCity(v);
+          }}
           placeholder="Ex. Florianópolis"
         />
+        <CityChoice list={towns} pick={(place) => build(true, place)} />
         <View style={s.row}>
           <Field label="Ida (DD/MM/AAAA)" value={start} set={setStart} />
           <Field label="Dias" number value={length} set={setLength} />

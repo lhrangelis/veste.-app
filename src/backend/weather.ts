@@ -1,16 +1,22 @@
 import type { Context } from "../domain/looks";
 import type { TripWeather } from "../domain/trip";
+import { choose, parse, type Place } from "../domain/places.ts";
 // O motivo decide o que dizer à pessoa.
-export type Trouble = "offline" | "city" | "empty" | "service";
+export type Trouble = "offline" | "city" | "empty" | "service" | "many";
 export class WeatherError extends Error {
   kind: Trouble;
   city: string;
-  constructor(kind: Trouble, city = "") {
+  // Cidades possíveis, quando há mais de uma com o nome.
+  options: string[];
+  constructor(kind: Trouble, city = "", options: string[] = []) {
     super(kind);
     this.kind = kind;
     this.city = city;
+    this.options = options;
   }
 }
+export const cities = (error: unknown) =>
+  error instanceof WeatherError ? error.options : [];
 // `otherwise` diz como seguir sem a previsão.
 export function explain(error: unknown, otherwise: string) {
   const { kind, city } =
@@ -19,6 +25,7 @@ export function explain(error: unknown, otherwise: string) {
     {
       offline: "Sem conexão com a previsão. Confira a internet e tente de novo",
       city: "Não encontrei “" + city + "” no Brasil. Confira o nome",
+      many: "Há mais de uma cidade “" + city + "”. Escolha o estado",
       empty: "Informe a cidade",
       service: "O serviço de previsão não respondeu bem. Tente mais tarde",
     }[kind] +
@@ -69,19 +76,22 @@ export function interval(data: any, start: number, end: number) {
   };
 }
 async function locate(name: string) {
-  const city = name.split(" • ")[0].trim();
+  const { city } = parse(name);
   if (city.length < 2) throw new WeatherError("empty");
   const g = await query(
     "https://geocoding-api.open-meteo.com/v1/search?name=" +
       encodeURIComponent(city) +
-      "&count=1&language=pt&countryCode=BR",
+      "&count=100&language=pt&countryCode=BR",
   );
-  const place = g.results?.[0];
-  if (!place) throw new WeatherError("city", city);
-  return {
-    place,
-    label: [place.name, place.admin1].filter(Boolean).join(" • "),
-  };
+  const found = choose(name, (g.results ?? []) as Place[]);
+  if (!found.length) throw new WeatherError("city", name.trim());
+  if (found.length > 1)
+    throw new WeatherError(
+      "many",
+      city,
+      found.slice(0, 12).map((x) => x.label),
+    );
+  return found[0];
 }
 export async function forecast(c: Context) {
   const { place, label } = await locate(c.city);
