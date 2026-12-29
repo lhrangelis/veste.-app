@@ -77,7 +77,7 @@ Desenvolvidas uma por versão e testadas no BlueStacks.
 | S05 · feita na 0.9.8 | Fechar sozinhos os avisos de sucesso | “Look agendado” continuava na tela no dia seguinte |
 | S06 · feita na 0.9.9 | Reduzir as fotos recortadas | A jaqueta ocupa 575 KB, e sete peças geram backup de 1,2 MB |
 | S07 · feita na 0.9.10 | Contraste para peça branca no tema claro | A bermuda branca quase some no fundo branco |
-| S08 | Corrigir “1 de 1 sugestões” | Concordância |
+| S08 · feita na 0.9.11 | Corrigir “1 de 1 sugestões” | Concordância |
 
 ## Só em Android físico
 

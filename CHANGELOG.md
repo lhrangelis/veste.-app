@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.9.11 · 29/12/2026 · Concordância nas contagens
+
+[Detalhes e decisões](docs/historico/v0.9.11.md) e [capturas](docs/telas/v0.9.11). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- Com uma só opção, o Início diz **“Única sugestão”** no lugar de “1 de 1 sugestões”.
+- “1 peça cadastrada”, “1 usada” e “1 registro” concordam no Guarda-roupa, no Perfil e no backup.
+- 109 testes.
+
 ## 0.9.10 · 29/12/2026 · Peça branca visível
 
 [Detalhes e decisões](docs/historico/v0.9.10.md) e [capturas](docs/telas/v0.9.10). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

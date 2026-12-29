@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.10
+# QA • Veste. 0.9.11
 
 ## Executado no computador
 
@@ -148,8 +148,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 1 teste de contraste em `npm test`.
 - BlueStacks, Android 9: bermuda branca importada, vista na revisão, no Guarda-roupa e no Início, nos dois temas.
 
+### 0.9.11 · Concordância nas contagens, 29/12/2026
+
+- 2 testes em `npm test`. Percurso completo no Chrome com `scripts/capturas.py`.
+- BlueStacks, Android 9: única sugestão, perfil com uma peça e com sete.
+
 ## Pendente em Android físico
 
+- [ ] Instalar o APK da 0.9.11 em um celular e seguir este roteiro a partir do cadastro.
 - [ ] Conferir peças brancas e pretas em tela OLED e com brilho baixo.
 - [ ] Comparar o recorte de uma roupa com estampa ou renda antes e depois de salvar.
 - [ ] Com TalkBack, conferir se a confirmação é lida inteira antes de sumir.

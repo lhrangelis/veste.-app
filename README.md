@@ -1,18 +1,20 @@
-# Veste. · Android 0.9.10
+# Veste. · Android 0.9.11
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
 [**Retomar o projeto · contexto e pendências**](CONTEXTO.md) · [Documentação](docs/README.md) · [Versões](CHANGELOG.md) · [Teste Android](docs/qa/android.md) · [Todas as telas](docs/telas)
 
-<img src="docs/telas/v0.9.0/04-inicio.png" alt="Look do Dia" width="30%"> <img src="docs/telas/v0.9.0/05-armario.png" alt="Guarda-roupa" width="30%"> <img src="docs/telas/v0.9.0/06-contexto.png" alt="Ocasião" width="30%">
+<img src="docs/telas/v0.9.11/03-inicio.png" alt="Look do Dia" width="30%"> <img src="docs/telas/v0.9.11/04-armario.png" alt="Guarda-roupa" width="30%"> <img src="docs/telas/v0.9.0/06-contexto.png" alt="Ocasião" width="30%">
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.10
+## Novidades da 0.9.11
 
-- **Roupa branca aparece.** O fundo das fotos ganhou um tom que destaca peças claras e escuras.
+- **Textos que concordam.** Uma peça, duas peças, única sugestão.
 
-<img src="docs/telas/v0.9.10/01-claro.png" alt="Peça branca no tema claro" width="30%"> <img src="docs/telas/v0.9.10/02-escuro.png" alt="Peça branca no tema escuro" width="30%">
+Esta versão fecha a lista do teste no Android: previsão com data, mensagens claras, mala para o calor, avisos que somem, fotos mais leves e roupa branca visível.
+
+<img src="docs/telas/v0.9.11/01-unica.png" alt="Única sugestão" width="30%"> <img src="docs/telas/v0.9.11/02-uma-peca.png" alt="Uma peça cadastrada" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

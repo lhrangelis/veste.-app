@@ -1,4 +1,4 @@
-# Arquitetura • 0.9.10
+# Arquitetura • 0.9.11
 
 - **src/app** reúne a rota do Expo Router, o estado da sessão e as cinco seções. **src/screens** contém as telas novas desde a 0.2.0. **src/ui.tsx** define componentes, estilos e o contexto de tema, com as cores de **src/domain/palette.ts** e DM Serif Display.
 - **src/backend/photo.ts** recebe a imagem do [seletor Expo](https://docs.expo.dev/versions/v58.0.0/sdk/imagepicker/), limita a maior dimensão a 544 px e analisa uma miniatura. O algoritmo estima o fundo pelas bordas e retira regiões conectadas de cor próxima. O recorte pode ser desfeito antes de salvar. Sem IA, ainda é possível preencher manualmente se o JPEG for legível.
