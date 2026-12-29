@@ -134,7 +134,7 @@ with sync_playwright() as pw:
  click('Usei hoje')
  click('Mandar para lavar')
  assert situacoes().count(1)==2
- p.get_by_text('Vamos montar seu primeiro look?').wait_for()
+ p.get_by_text('Falta roupa limpa para um look').wait_for()
  click('Guarda-roupa')
  shot('18-lavanderia')
  click('Liberar tudo')
@@ -276,6 +276,20 @@ with sync_playwright() as pw:
  p.wait_for_function("()=>getComputedStyle(document.body).backgroundColor==='rgb(30, 37, 31)'")
  p.emulate_media(color_scheme='light')
  p.wait_for_function("()=>getComputedStyle(document.body).backgroundColor==='rgb(252, 251, 246)'")
+ # Sair de uma peça só pergunta quando há mudança.
+ click('Guarda-roupa')
+ p.get_by_role('button',name='Camiseta branca Branco').click()
+ click('Cancelar')
+ p.get_by_role('button',name='Camiseta branca Branco').click()
+ p.get_by_label('Cor predominante').fill('Bege')
+ click('Início')
+ p.get_by_text('Descartar as mudanças?').wait_for()
+ shot('33-descartar')
+ click('Continuar editando')
+ assert p.get_by_label('Cor predominante').input_value()=='Bege'
+ click('Cancelar')
+ click('Descartar')
+ assert 'Bege' not in p.evaluate("localStorage['veste-v1']"),'a mudança descartada foi salva'
  b.close()
  print('OK')
 

@@ -24,14 +24,40 @@ const shortPaths = (text) =>
         externalNativeBuild { cmake { buildStagingDirectory = file(findProperty("veste.staging")) } }
     }`,
       );
+// Assina com a chave definitiva quando scripts/apk.py a informa. Sem ela, o APK
+// sai com a chave de desenvolvimento, só para teste. Na nuvem, o EAS assina.
+const debugSigning =
+  /(release \{\n(?:\s*\/\/.*\n)+\s*)signingConfig signingConfigs\.debug/;
+function releaseKey(text) {
+  if (text.includes("vesteChave")) return text;
+  const signed = replace(
+    text,
+    /^    signingConfigs \{$/m,
+    `    signingConfigs {
+        if (findProperty("vesteChave")) {
+            release {
+                storeFile file(findProperty("vesteChave"))
+                storePassword findProperty("vesteChaveSenha")
+                keyAlias "veste"
+                keyPassword findProperty("vesteChaveSenha")
+            }
+        }`,
+  );
+  return replace(
+    signed,
+    debugSigning,
+    signed.match(debugSigning)?.[1] +
+      'signingConfig findProperty("vesteChave") ? signingConfigs.release : signingConfigs.debug',
+  );
+}
 module.exports = (config) => {
   config = withSettingsGradle(config, (c) => {
     c.modResults.contents = projectName(c.modResults.contents);
     return c;
   });
   return withAppBuildGradle(config, (c) => {
-    c.modResults.contents = shortPaths(c.modResults.contents);
+    c.modResults.contents = releaseKey(shortPaths(c.modResults.contents));
     return c;
   });
 };
-Object.assign(module.exports, { projectName, shortPaths });
+Object.assign(module.exports, { projectName, shortPaths, releaseKey });

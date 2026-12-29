@@ -53,7 +53,13 @@ import { clean, read, restore, save, type Data } from "../state/data";
 import { Backup } from "../screens/Backup";
 import { LaundryBox, WashPrompt, count } from "../screens/Laundry";
 import { clean as washed, dirty, wash } from "../domain/laundry";
-import { dateText, daysBetween, toDate } from "../domain/dates";
+import {
+  dateText,
+  daysBetween,
+  rollDay,
+  timeText,
+  toDate,
+} from "../domain/dates";
 import { planFor } from "../domain/plan";
 import { pin, tidy } from "../domain/adjust";
 import { Adjust } from "../screens/Adjust";
@@ -112,6 +118,8 @@ export default function Home() {
   const [skipped, skip] = useState("");
   const [day, setDay] = useState(today);
   const [turn, setTurn] = useState(0);
+  // Página de destino à espera da decisão sobre a peça não salva.
+  const [exit, setExit] = useState<number | null>(null);
   const saving = useRef(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const { ctx, items, history } = db;
@@ -123,7 +131,16 @@ export default function Home() {
     void setBackgroundColorAsync(colors.cream).catch(() => {});
   }, [colors.cream]);
   const blocked = blocker(ctx.avoid);
+  // Mudança não salva em uma peça. Uma foto nova conta desde o começo.
+  const saved = draft && items.find((x) => x.id === draft.id);
+  const unsaved =
+    page === 6 && !!draft && JSON.stringify(draft) !== JSON.stringify(saved);
+  function leave(n: number) {
+    if (unsaved) setExit(n);
+    else go(n);
+  }
   function go(n: number) {
+    setExit(null);
     setPage(n);
     ask(false);
     note("");
@@ -213,20 +230,35 @@ export default function Home() {
   }, []);
   useEffect(() => {
     // O app pode passar a noite aberto em segundo plano.
-    const sub = AppState.addEventListener("change", () => setDay(today()));
+    let last = today();
+    const sub = AppState.addEventListener("change", () => {
+      const now = today(),
+        before = last;
+      last = now;
+      setDay(now);
+      setDate((chosen) => rollDay(chosen, before, now));
+    });
     return () => sub.remove();
   }, []);
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (busy) return true;
+      if (exit !== null) {
+        setExit(null);
+        return true;
+      }
       if (!page || !db.name) return false;
+      if (unsaved) {
+        setExit(1);
+        return true;
+      }
       setPage(page === 5 || page === 6 ? 1 : page === 9 ? 3 : 0);
       ask(false);
       note("");
       return true;
     });
     return () => sub.remove();
-  }, [page, busy, db.name]);
+  }, [page, busy, db.name, unsaved, exit]);
   // Com o teclado aberto, a barra de abas sai para sobrar espaço ao campo.
   const [typing, setTyping] = useState(false);
   useEffect(() => {
@@ -667,7 +699,7 @@ export default function Home() {
                     text={page === 7 ? "Início" : "Favoritos"}
                     icon={page === 7 ? "home" : "heart"}
                     kind="link"
-                    on={() => go(page === 7 ? 0 : 7)}
+                    on={() => leave(page === 7 ? 0 : 7)}
                   />
                 ) : null}
               </View>
@@ -691,11 +723,23 @@ export default function Home() {
                       size={19}
                       color={colors.green}
                     />
-                    <Text style={s.label}>
-                      {ctx.temp}° · mín. {ctx.low}°
-                      {peak(ctx) > ctx.temp ? " · máx. " + peak(ctx) + "°" : ""}
-                    </Text>
-                    <Text style={s.body}>{events[ctx.event]}</Text>
+                    <View
+                      style={{
+                        flex: 1,
+                        flexDirection: "row",
+                        flexWrap: "wrap",
+                        justifyContent: "space-between",
+                        columnGap: 12,
+                      }}
+                    >
+                      <Text style={s.label}>
+                        {ctx.temp}° · mín. {ctx.low}°
+                        {peak(ctx) > ctx.temp
+                          ? " · máx. " + peak(ctx) + "°"
+                          : ""}
+                      </Text>
+                      <Text style={s.body}>{events[ctx.event]}</Text>
+                    </View>
                     <Feather name="edit-2" size={16} color={colors.green} />
                   </Pressable>
                   {!db.updated ? (
@@ -707,11 +751,7 @@ export default function Home() {
                     <Text style={s.note}>
                       {ctx.source} · chuva {ctx.rain}%
                       {db.updated > 0
-                        ? " · salvo às " +
-                          new Date(db.updated).toLocaleTimeString("pt-BR", {
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })
+                        ? " · salvo às " + timeText(new Date(db.updated))
                         : ""}
                     </Text>
                   )}
@@ -731,7 +771,7 @@ export default function Home() {
                       />
                     </View>
                   )}
-                  {ctx.locks.length > 0 && (
+                  {ctx.locks.length > 0 && !onPlan && (
                     <View style={s.wrap}>
                       {items
                         .filter((x) => ctx.locks.includes(x.id))
@@ -865,24 +905,30 @@ export default function Home() {
                   ) : (
                     <>
                       <View style={s.box}>
-                        <Feather name="camera" size={30} color={colors.green} />
+                        <Feather
+                          name={washing.length ? "droplet" : "camera"}
+                          size={30}
+                          color={colors.green}
+                        />
                         <Text style={s.sub}>
-                          Vamos montar seu primeiro look?
+                          {washing.length
+                            ? "Falta roupa limpa para um look"
+                            : items.length
+                              ? "Ainda não dá para montar um look"
+                              : "Vamos montar seu primeiro look?"}
                         </Text>
                         <Text style={s.body}>
-                          {items.length
-                            ? message
-                            : "Comece com uma parte de cima, uma de baixo e um calçado. Ou combine uma peça única com um calçado."}
+                          {washing.length
+                            ? count(washing.length) +
+                              " na lavanderia. Libere o que já está limpo e as sugestões voltam."
+                            : items.length
+                              ? message
+                              : "Comece com uma parte de cima, uma de baixo e um calçado. Ou combine uma peça única com um calçado."}
                         </Text>
                       </View>
-                      <Btn
-                        kind="primary"
-                        text="Adicionar peça"
-                        icon="plus"
-                        on={() => go(5)}
-                      />
                       {!!washing.length && (
                         <Btn
+                          kind="primary"
                           text={"Liberar lavanderia (" + washing.length + ")"}
                           icon="check"
                           on={() =>
@@ -893,6 +939,12 @@ export default function Home() {
                           }
                         />
                       )}
+                      <Btn
+                        kind={washing.length ? "normal" : "primary"}
+                        text="Adicionar peça"
+                        icon="plus"
+                        on={() => go(5)}
+                      />
                       <Btn text="Revisar guarda-roupa" on={() => go(1)} />
                     </>
                   )}
@@ -1156,7 +1208,7 @@ export default function Home() {
                       />
                     </>
                   )}
-                  <Btn text="Cancelar" on={() => go(1)} />
+                  <Btn text="Cancelar" on={() => leave(1)} />
                 </>
               )}
               {page === 2 && (
@@ -1392,6 +1444,7 @@ export default function Home() {
                     />
                   )}
                   <Calendar
+                    key={day}
                     history={history}
                     today={day}
                     value={date}
@@ -1455,7 +1508,7 @@ export default function Home() {
                     accessibilityRole="tab"
                     accessibilityState={{ selected: active === i }}
                     key={tab}
-                    onPress={() => go(i)}
+                    onPress={() => leave(i)}
                     style={{
                       flex: 1,
                       alignItems: "center",
@@ -1480,6 +1533,9 @@ export default function Home() {
                       />
                     </View>
                     <Text
+                      // Cinco abas em 360 dp: a fonte ampliada quebraria os nomes.
+                      maxFontSizeMultiplier={1.1}
+                      numberOfLines={1}
                       style={{
                         fontSize: 10,
                         color: colors.green,
@@ -1494,6 +1550,37 @@ export default function Home() {
               </View>
             ) : null}
           </KeyboardAvoidingView>
+          {exit !== null && (
+            <View
+              accessibilityViewIsModal
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundColor: colors.veil,
+                justifyContent: "center",
+                padding: 20,
+              }}
+            >
+              <View style={[s.box, { padding: 20, gap: 12 }]}>
+                <Text accessibilityRole="header" style={s.sub}>
+                  {saved ? "Descartar as mudanças?" : "Descartar esta peça?"}
+                </Text>
+                <Text style={s.body}>
+                  {saved
+                    ? "O que você mudou em " +
+                      saved.name +
+                      " ainda não foi salvo."
+                    : "A foto e os dados ainda não foram salvos."}
+                </Text>
+                <Btn
+                  kind="primary"
+                  text="Continuar editando"
+                  on={() => setExit(null)}
+                />
+                <Btn text="Descartar" icon="trash-2" on={() => go(exit)} />
+              </View>
+            </View>
+          )}
           {!!busy && (
             <View
               style={{

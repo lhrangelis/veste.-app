@@ -161,6 +161,21 @@ test("reconhece bermuda e calça como parte de baixo", () => {
   assert.equal(drawing(shorts).category, 1);
   assert.equal(drawing(pants).category, 1);
 });
+test("bermuda larga e reta, vista no teste em Android, não vira calça", () => {
+  // Mesmas proporções da imagem usada no BlueStacks.
+  const wide = [
+    [300, 220],
+    [700, 220],
+    [790, 760],
+    [540, 780],
+    [500, 440],
+    [460, 780],
+    [210, 760],
+  ].map((point) => point.map((v) => v * 0.112));
+  const result = drawing(wide);
+  assert.equal(result.name, "Bermuda");
+  assert.equal(result.category, 1);
+});
 // Parede clara com luz inclinada: de 244 a 252 da direita para a esquerda.
 const wall = (x) => [252 - x / 14, 251 - x / 14, 247 - x / 14];
 test("separa peça branca de fundo claro e não oferece recorte", () => {

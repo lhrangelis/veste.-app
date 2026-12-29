@@ -3,9 +3,10 @@ import { View, Text } from "react-native";
 import { useTheme, Btn } from "../ui";
 import type { Data } from "../state/data";
 import { BackupError, backupName, pack, unpack } from "../state/backup";
+import { dateText } from "../domain/dates";
 import { canShare, pickFile, saveFile, shareFile } from "../backend/file";
 
-const day = (n: number) => new Date(n).toLocaleDateString("pt-BR");
+const day = (n: number) => dateText(new Date(n));
 export function Backup({
   db,
   wait,
@@ -21,14 +22,14 @@ export function Backup({
 }) {
   const { s } = useTheme();
   const [found, setFound] = useState<ReturnType<typeof unpack> | null>(null);
-  async function send(action: typeof saveFile) {
+  async function send(action: typeof saveFile, elsewhere = false) {
     wait("Preparando o backup…");
     try {
       const now = new Date();
       if (!(await action(backupName(now), pack(db, now)))) return;
       // O Android não conta se o envio terminou. Só o arquivo salvo e conferido
       // vale como último backup.
-      if (action === shareFile)
+      if (elsewhere)
         note(
           "Confira no outro app se o arquivo chegou. Se você desistiu, nenhum backup foi feito.",
         );
@@ -114,7 +115,7 @@ export function Backup({
         <Btn
           text="Enviar para outro app"
           icon="share-2"
-          on={() => send(shareFile)}
+          on={() => send(shareFile, true)}
         />
       )}
       <Btn text="Restaurar de um arquivo" icon="upload" on={open} />

@@ -11,6 +11,7 @@ from pathlib import Path
 RAIZ=Path(__file__).resolve().parent.parent
 FERRAMENTAS=Path(os.environ.get('VESTE_ANDROID','C:/veste-android'))
 COPIA=Path(os.environ.get('VESTE_COPIA','C:/v'))
+CHAVE=Path(os.environ.get('VESTE_CHAVE',Path.home()/'Documents'/'Veste-chave'))
 ARQ=sys.argv[1] if len(sys.argv)>1 else 'arm64-v8a,armeabi-v7a,x86_64'
 AMBIENTE={**os.environ,'JAVA_HOME':str(FERRAMENTAS/'jdk17'),'ANDROID_HOME':str(FERRAMENTAS/'sdk'),
  'GRADLE_USER_HOME':str(FERRAMENTAS/'gradle'),'TEMP':str(FERRAMENTAS/'tmp'),'TMP':str(FERRAMENTAS/'tmp'),
@@ -41,9 +42,16 @@ def main():
  marca=android/'.veste-nativo'
  if not marca.exists() or marca.read_text()!=nativo.hexdigest():
   rodar('npx expo prebuild --platform android --no-install --clean',COPIA);marca.write_text(nativo.hexdigest())
- rodar([str(android/'gradlew.bat'),'assembleRelease','-PreactNativeArchitectures='+ARQ,'-Pveste.staging='+(COPIA/'x').as_posix(),'--max-workers=4','--console=plain'],android)
+ assinatura={};temporaria=FERRAMENTAS/'tmp'/'veste.p12'
+ if (CHAVE/'veste.p12').exists():
+  # Cópia em caminho sem acento, apagada no fim. A senha vai por variável de ambiente.
+  shutil.copyfile(CHAVE/'veste.p12',temporaria)
+  assinatura={'ORG_GRADLE_PROJECT_vesteChave':temporaria.as_posix(),'ORG_GRADLE_PROJECT_vesteChaveSenha':(CHAVE/'senha.txt').read_text().strip()}
+ try:rodar([str(android/'gradlew.bat'),'assembleRelease','-PreactNativeArchitectures='+ARQ,'-Pveste.staging='+(COPIA/'x').as_posix(),'--max-workers=4','--console=plain'],android,**assinatura)
+ finally:temporaria.unlink(missing_ok=True)
  versao=json.loads((RAIZ/'package.json').read_text(encoding='utf-8'))['version']
- destino=RAIZ/'builds'/f'veste-{versao}-teste.apk';destino.parent.mkdir(exist_ok=True)
+ destino=RAIZ/'builds'/f"veste-{versao}{'' if assinatura else '-teste'}.apk";destino.parent.mkdir(exist_ok=True)
  shutil.copyfile(android/'app/build/outputs/apk/release/app-release.apk',destino)
+ print('Assinatura:','chave definitiva' if assinatura else 'desenvolvimento, só para teste')
  print(f'{destino} · {destino.stat().st_size/1e6:.0f} MB · {time.time()-inicio:.0f} s')
 if __name__=='__main__':main()

@@ -13,3 +13,8 @@ ios/
 local.properties
 
 Expo-Go.png
+
+# Chave de assinatura
+*.p12
+senha.txt
+__pycache__/

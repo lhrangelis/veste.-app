@@ -28,3 +28,28 @@ test("bibliotecas nativas indiretas seguem a versão que o Expo espera", () => {
       expected[name],
     );
 });
+test("assina com a chave definitiva só quando ela é informada", () => {
+  const model = `android {
+    signingConfigs {
+        debug {
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            // Caution!
+            // see
+            signingConfig signingConfigs.debug
+        }
+    }
+}`;
+  const once = plugin.releaseKey(model);
+  assert.match(
+    once,
+    /release \{\n\s*\/\/ Caution!\n\s*\/\/ see\n\s*signingConfig findProperty\("vesteChave"\) \?/,
+  );
+  assert.match(once, /debug \{\n\s*signingConfig signingConfigs\.debug\n/);
+  assert.equal(plugin.releaseKey(once), once);
+});

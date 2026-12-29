@@ -120,9 +120,15 @@ export function recognize(
   const label = labels.indexOf(
     Math.max(...labels.filter((_, i) => kinds[i] === category)),
   );
+  // A rede confunde bermuda com calça. Peça de pernas quase tão larga quanto
+  // alta é curta: medido com as silhuetas
+  // de scripts/treinar.py, inclusive inclinadas.
+  const short =
+    label === names.indexOf("Calça") &&
+    (bottom - top + 1) / (right - left + 1) < 1.3;
   return {
     category: sure ? category : -1,
-    name: sure ? names[label] : "",
+    name: sure ? (short ? "Bermuda" : names[label]) : "",
     color: [...hist].sort((a, b) => b[1] - a[1])[0][0],
     bg,
     threshold,
