@@ -1,4 +1,4 @@
-# Veste. · Android 0.9.6
+# Veste. · Android 0.9.7
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.6
+## Novidades da 0.9.7
 
-- **Calor levado a sério.** Acima de 30°, as sugestões e a mala priorizam peças leves, sem ignorar o traje da ocasião.
+- **Explicação que fica.** Favoritar um look não apaga mais o motivo da sugestão.
 
-<img src="docs/telas/v0.9.6/01-mala.png" alt="Mala para dias quentes" width="30%"> <img src="docs/telas/v0.9.6/02-dias.png" alt="Looks por dia" width="30%">
+<img src="docs/telas/v0.9.7/01-favorito.png" alt="Look favoritado continua numerado" width="30%"> <img src="docs/telas/v0.9.7/02-ajustar.png" alt="Nomes sem cor repetida" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

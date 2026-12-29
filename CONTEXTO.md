@@ -1,6 +1,6 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 28/12/2026 · MVP v0.9.6 · Android primeiro · Português brasileiro**
+**Atualização em 28/12/2026 · MVP v0.9.7 · Android primeiro · Português brasileiro**
 
 > **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As versões 0.2.0 em diante são feitas na branch `feature`, uma feature por versão. A sequência terminou na 0.9.0 e aguarda a decisão de juntar à `main`. Em 29/12, um APK de teste rodou no BlueStacks. A correção dos [achados](docs/qa/achados-0.9.0.md) segue por etapas: críticos na 0.9.1, importantes na 0.9.2 e pontos de atenção na 0.9.3. Todos foram retestados no BlueStacks. Próximo passo: sugestões S01 a S08. A chave que assina o app fica em Documentos/Veste-chave, fora do Git, e precisa de uma cópia de segurança.
 
@@ -16,7 +16,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.9.6 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.9.7 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
 **Como interpretar este arquivo** — Ele registra o estado conhecido em 27/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
@@ -71,7 +71,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 | Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.9.6, versionCode 17 |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.9.7, versionCode 18 |
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Fluxos, estado de tela, câmera, navegação, ações e mensagens. Hoje várias telas compartilham uma rota |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
 | [src/domain/looks.ts](src/domain/looks.ts) | Tipos, categorias, estilos, ocasiões, filtros, composição e ordenação |

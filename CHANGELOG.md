@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.9.7 · 29/12/2026 · O motivo continua depois de favoritar
+
+[Detalhes e decisões](docs/historico/v0.9.7.md) e [capturas](docs/telas/v0.9.7). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- Favoritar ou registrar o uso **mantém a explicação** e a posição do look entre as sugestões.
+- Um look montado em Ajustar peças também ganha explicação, quando a combinação é possível para o clima.
+- A cor não aparece duas vezes: “Camiseta preta”, e não “Camiseta preta Preto”.
+
 ## 0.9.6 · 29/12/2026 · Peça leve no dia quente
 
 [Detalhes e decisões](docs/historico/v0.9.6.md) e [capturas](docs/telas/v0.9.6). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

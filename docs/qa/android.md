@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.6
+# QA • Veste. 0.9.7
 
 ## Executado no computador
 
@@ -129,8 +129,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 2 testes novos da mala em `npm test`. O do dia mais quente falha sem a correção.
 - BlueStacks, Android 9: mala de três dias a 41° e Início em Viagem, Trabalho e temperatura amena.
 
+### 0.9.7 · O motivo continua depois de favoritar, 29/12/2026
+
+- 2 testes em `npm test`: cor no nome e motivo mantido em cada sugestão favoritada.
+- BlueStacks, Android 9: favoritar a segunda sugestão, seguir para outra e conferir Ajustar peças.
+
 ## Pendente em Android físico
 
+- [ ] Favoritar looks do próprio armário e conferir se a explicação faz sentido.
 - [ ] Em um dia acima de 32°, conferir se as sugestões do Início estão leves o bastante.
 - [ ] Consultar a previsão em modo avião e com sinal fraco, e conferir a mensagem.
 - [ ] Usar por alguns dias e conferir se o aviso de clima antigo aparece na hora certa.
