@@ -6,6 +6,7 @@ import {
   Pressable,
   Platform,
   ActivityIndicator,
+  AppState,
   BackHandler,
   KeyboardAvoidingView,
   Linking,
@@ -50,6 +51,9 @@ import { clean, read, restore, save, type Data } from "../state/data";
 import { Backup } from "../screens/Backup";
 import { LaundryBox, WashPrompt, count } from "../screens/Laundry";
 import { clean as washed, dirty, wash } from "../domain/laundry";
+import { dateText, daysBetween, toDate } from "../domain/dates";
+import { planFor } from "../domain/plan";
+import { PlanNotice } from "../screens/PlanNotice";
 import { analyze } from "../backend/photo";
 import { forecast } from "../backend/weather";
 
@@ -62,12 +66,7 @@ const tabs = [
 ];
 const icons: Icon[] = ["home", "grid", "plus", "calendar", "user"];
 const formal = ["Casual", "Arrumado", "Formal"];
-function today() {
-  const d = new Date();
-  return [d.getDate(), d.getMonth() + 1, d.getFullYear()]
-    .map((n) => String(n).padStart(2, "0"))
-    .join("/");
-}
+const today = () => dateText(new Date());
 const hour = (h: number) => String(h).padStart(2, "0") + "h";
 const fresh = (c: Context) =>
   [c.start, c.end, c.temp, c.low, c.rain, peak(c)].map(String);
@@ -95,6 +94,9 @@ export default function Home() {
   const [photoPair, pair] = useState<string[]>([]);
   // Peças do último uso, à espera da resposta sobre a lavagem.
   const [worn, wear] = useState<string[]>([]);
+  // Look agendado que a pessoa dispensou para ver as sugestões.
+  const [skipped, skip] = useState("");
+  const [day, setDay] = useState(today);
   const saving = useRef(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const { ctx, items, history } = db;
@@ -188,6 +190,11 @@ export default function Home() {
       .catch(() => fail("Não consegui abrir os dados locais. Reinicie o app."));
   }, []);
   useEffect(() => {
+    // O app pode passar a noite aberto em segundo plano.
+    const sub = AppState.addEventListener("change", () => setDay(today()));
+    return () => sub.remove();
+  }, []);
+  useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (busy) return true;
       if (!page || !db.name) return false;
@@ -203,27 +210,34 @@ export default function Home() {
     [items, ctx, history],
   );
   const look = looks[index % Math.max(1, looks.length)];
+  const plan = useMemo(
+    () => planFor(day, items, history, ctx.avoid),
+    [day, items, history, ctx.avoid],
+  );
+  const planned =
+    plan && !plan.problems.length && skipped !== day + key(plan.record.ids)
+      ? plan.pieces
+      : null;
   const pieces = custom?.every((p) =>
     items.some((x) => x.id === p.id && !x.status),
   )
     ? custom
-    : look?.pieces || [];
+    : (planned ?? look?.pieces ?? []);
   const ids = pieces.map((x) => x.id);
+  const onPlan = !!planned && key(ids) === key(planned.map((x) => x.id));
   const favorite = history.some(
     (r) => r.action === "fav" && key(r.ids) === key(ids),
   );
   async function mark(action: RecordLook["action"]) {
     if (!ids.length) return;
     if (action === "plan") {
-      const [d, m, y] = date.split("/").map(Number),
-        a = new Date(y, m - 1, d);
-      if (
-        !/^\d\d\/\d\d\/\d{4}$/.test(date) ||
-        a.getDate() !== d ||
-        a.getMonth() !== m - 1 ||
-        a.getFullYear() !== y
-      ) {
+      const day = toDate(date);
+      if (!day) {
         note("Informe uma data válida em DD/MM/AAAA.");
+        return;
+      }
+      if (daysBetween(new Date(), day) < 0) {
+        note("Escolha hoje ou uma data futura.");
         return;
       }
     }
@@ -247,6 +261,7 @@ export default function Home() {
     else {
       swap(null);
       select(0);
+      if (onPlan) skip(day + key(ids));
     }
     note(
       remove
@@ -590,19 +605,32 @@ export default function Home() {
                   skip={() => wear([])}
                 />
               )}
+              {!!plan?.problems.length && (
+                <PlanNotice
+                  plan={plan}
+                  release={(list) => launder(list, washed)}
+                  remove={() =>
+                    persist({
+                      history: history.filter((r) => r !== plan.record),
+                    })
+                  }
+                />
+              )}
               {pieces.length ? (
                 <>
                   <Flat pieces={pieces} />
                   <View style={s.row}>
                     <View style={{ flex: 1 }}>
                       <Text style={s.meta}>
-                        {custom
-                          ? "Sua seleção"
-                          : (index % looks.length) +
-                            1 +
-                            " de " +
-                            looks.length +
-                            " sugestões"}
+                        {onPlan
+                          ? "Planejado para hoje"
+                          : custom
+                            ? "Sua seleção"
+                            : (index % looks.length) +
+                              1 +
+                              " de " +
+                              looks.length +
+                              " sugestões"}
                       </Text>
                       <Text style={s.sub}>
                         {pieces[0].name} + {pieces[1].name}
@@ -616,7 +644,7 @@ export default function Home() {
                     />
                   </View>
                   <Text style={s.body}>
-                    {custom
+                    {custom || onPlan
                       ? pieces.map((x) => x.name + " " + x.color).join(" · ")
                       : look?.reason}
                   </Text>
@@ -624,7 +652,30 @@ export default function Home() {
                     <Btn text="Ajustar peças" icon="sliders" on={() => go(8)} />
                     <Btn text="Usei hoje" icon="check" on={() => mark("use")} />
                   </View>
-                  {looks.length > 1 && (
+                  {onPlan && looks.length > 0 && (
+                    <Btn
+                      text="Ver outras sugestões"
+                      kind="primary"
+                      icon="arrow-right"
+                      on={() => {
+                        skip(day + key(ids));
+                        reset();
+                        go(0);
+                      }}
+                    />
+                  )}
+                  {!onPlan && plan && !plan.problems.length && (
+                    <Btn
+                      text="Voltar ao look planejado"
+                      icon="calendar"
+                      on={() => {
+                        skip("");
+                        reset();
+                        go(0);
+                      }}
+                    />
+                  )}
+                  {!onPlan && looks.length > 1 && (
                     <Btn
                       text="Montar outro look"
                       kind="primary"

@@ -131,6 +131,40 @@ with sync_playwright() as pw:
  click('Liberar tudo')
  p.get_by_text('2 peças liberadas.').wait_for()
  assert situacoes().count(1)==0
+ # Look planejado: agenda para outro dia, adianta a data e abre o Início.
+ click('Início')
+ click('Favoritos')
+ click('Abrir look')
+ click('Planejamento')
+ p.get_by_label('Data (DD/MM/AAAA)').fill('01/01/2020')
+ click('Agendar este look')
+ p.get_by_text('Escolha hoje ou uma data futura.').wait_for()
+ amanha=p.evaluate("()=>{const d=new Date();d.setDate(d.getDate()+1);return [d.getDate(),d.getMonth()+1,d.getFullYear()].map(n=>String(n).padStart(2,'0')).join('/')}")
+ p.get_by_label('Data (DD/MM/AAAA)').fill(amanha)
+ click('Agendar este look')
+ p.get_by_text('Look agendado para '+amanha).wait_for()
+ def adiantar(status):
+  # A agenda de amanhã vira a de hoje, como se o dia tivesse passado.
+  p.evaluate("""([dia,status])=>{const d=JSON.parse(localStorage['veste-v1']);const h=new Date();const hoje=[h.getDate(),h.getMonth()+1,h.getFullYear()].map(n=>String(n).padStart(2,'0')).join('/');
+  d.history=d.history.filter(r=>r.action==='fav'||r.date===dia||r.amanha).map(r=>r.action==='plan'?{...r,date:hoje}:r);const r=d.history.find(r=>r.action==='plan');d.items.forEach(x=>{if(x.name==='Calça preta')x.status=status});localStorage['veste-v1']=JSON.stringify(d)}""",[amanha,status])
+  p.reload()
+  p.get_by_text('Look do Dia').wait_for(timeout=20000)
+ adiantar(0)
+ p.get_by_text('Planejado para hoje').wait_for()
+ shot('19-planejado-hoje')
+ click('Ver outras sugestões')
+ p.get_by_text('Voltar ao look planejado').wait_for()
+ click('Voltar ao look planejado')
+ p.get_by_text('Ver outras sugestões').wait_for()
+ p.evaluate("()=>{const d=JSON.parse(localStorage['veste-v1']);d.items.forEach(x=>{if(x.name==='Calça preta')x.status=1});localStorage['veste-v1']=JSON.stringify(d)}")
+ p.reload()
+ p.get_by_text('Falta peça para este look').wait_for(timeout=20000)
+ shot('20-planejado-indisponivel')
+ click('Já lavei, liberar')
+ p.get_by_text('Ver outras sugestões').wait_for()
+ click('Usei hoje')
+ click('Nada por agora')
+ assert p.get_by_text('Voltar ao look planejado').count()==0
  b.close()
  print('OK')
 
