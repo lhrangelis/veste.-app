@@ -25,7 +25,14 @@ export function Backup({
     wait("Preparando o backup…");
     try {
       const now = new Date();
-      if (await action(backupName(now), pack(db, now))) await exported();
+      if (!(await action(backupName(now), pack(db, now)))) return;
+      // O Android não conta se o envio terminou. Só o arquivo salvo e conferido
+      // vale como último backup.
+      if (action === shareFile)
+        note(
+          "Confira no outro app se o arquivo chegou. Se você desistiu, nenhum backup foi feito.",
+        );
+      else await exported();
     } catch {
       note(
         "O backup não foi concluído. Confira o espaço livre ou escolha outro lugar.",

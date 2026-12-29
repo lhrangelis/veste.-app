@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+
+const load = createRequire(import.meta.url);
+const plugin = load("../plugins/android.js");
+const json = (path) =>
+  JSON.parse(readFileSync(new URL("../" + path, import.meta.url), "utf8"));
+
+test("nome do projeto Gradle não termina em ponto", () => {
+  assert.equal(
+    plugin.projectName("a\nrootProject.name = 'Veste.'\nb"),
+    "a\nrootProject.name = 'Veste'\nb",
+  );
+  assert.throws(() => plugin.projectName("outro modelo"), /modelo do Expo/);
+});
+test("pasta curta entra uma vez só no build do app", () => {
+  const once = plugin.shortPaths("x\nandroid {\n    ndk\n}");
+  assert.match(once, /veste\.staging/);
+  assert.equal(plugin.shortPaths(once), once);
+});
+test("bibliotecas nativas indiretas seguem a versão que o Expo espera", () => {
+  const expected = json("node_modules/expo/bundledNativeModules.json");
+  for (const name of ["react-native-reanimated", "react-native-worklets"])
+    assert.equal(
+      json(`node_modules/${name}/package.json`).version,
+      expected[name],
+    );
+});

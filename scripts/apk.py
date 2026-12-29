@@ -1,0 +1,44 @@
+"""Gera um APK de teste neste computador, sem conta e sem enviar o código.
+
+    python scripts/apk.py [arquiteturas]
+
+Requer o JDK 17 (jdk17) e o Android SDK (sdk) em C:/veste-android. Mude a pasta
+com VESTE_ANDROID. O build roda em uma cópia em C:/v (VESTE_COPIA), porque o
+Windows limita caminhos a 260 caracteres e o NDK falha com acentos.
+Arquiteturas: x86_64 para emulador, arm64-v8a e armeabi-v7a para celular."""
+import json,os,shutil,subprocess as sp,sys,time
+from pathlib import Path
+RAIZ=Path(__file__).resolve().parent.parent
+FERRAMENTAS=Path(os.environ.get('VESTE_ANDROID','C:/veste-android'))
+COPIA=Path(os.environ.get('VESTE_COPIA','C:/v'))
+ARQ=sys.argv[1] if len(sys.argv)>1 else 'arm64-v8a,armeabi-v7a,x86_64'
+AMBIENTE={**os.environ,'JAVA_HOME':str(FERRAMENTAS/'jdk17'),'ANDROID_HOME':str(FERRAMENTAS/'sdk'),
+ 'GRADLE_USER_HOME':str(FERRAMENTAS/'gradle'),'TEMP':str(FERRAMENTAS/'tmp'),'TMP':str(FERRAMENTAS/'tmp'),
+ 'NODE_ENV':'production','CI':'1','EXPO_NO_GIT_STATUS':'1'}
+def rodar(comando,pasta,**extra):
+ if sp.run(comando,cwd=pasta,env={**AMBIENTE,**extra},shell=isinstance(comando,str)).returncode:sys.exit('Falhou: '+str(comando))
+def copiar():
+ # Só o que o Git conhece ou não ignora. Fotos, backups e chaves ficam de fora.
+ lista=sp.run(['git','ls-files','-co','--exclude-standard','-z'],cwd=RAIZ,capture_output=True,check=True).stdout.decode().split('\0')
+ COPIA.mkdir(exist_ok=True)
+ for pasta in ('src','plugins','assets'):shutil.rmtree(COPIA/pasta,ignore_errors=True)
+ for nome in lista:
+  if nome and (RAIZ/nome).is_file() and not nome.startswith('docs/'):
+   (COPIA/nome).parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(RAIZ/nome,COPIA/nome)
+def dependencias():
+ marca=COPIA/'node_modules'/'.veste-lock';atual=(COPIA/'package-lock.json').read_bytes()
+ if marca.exists() and marca.read_bytes()==atual:return
+ rodar('npm ci --no-audit --no-fund',COPIA,NODE_ENV='development');marca.write_bytes(atual)
+def main():
+ for item in ('jdk17','sdk'):
+  if not (FERRAMENTAS/item).is_dir():sys.exit(f'Não encontrei {FERRAMENTAS/item}. Veja docs/execucao/android.md.')
+ inicio=time.time();(FERRAMENTAS/'tmp').mkdir(exist_ok=True)
+ copiar();dependencias()
+ rodar('npx expo prebuild --platform android --no-install --clean',COPIA)
+ android=COPIA/'android'
+ rodar([str(android/'gradlew.bat'),'assembleRelease','-PreactNativeArchitectures='+ARQ,'-Pveste.staging='+(COPIA/'x').as_posix(),'--max-workers=4','--console=plain'],android)
+ versao=json.loads((RAIZ/'package.json').read_text(encoding='utf-8'))['version']
+ destino=RAIZ/'builds'/f'veste-{versao}-teste.apk';destino.parent.mkdir(exist_ok=True)
+ shutil.copyfile(android/'app/build/outputs/apk/release/app-release.apk',destino)
+ print(f'{destino} · {destino.stat().st_size/1e6:.0f} MB · {time.time()-inicio:.0f} s')
+if __name__=='__main__':main()
