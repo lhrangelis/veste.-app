@@ -17,8 +17,31 @@ const words = (s: string) =>
         .replace(/is$/, "l")
         .replace(/ns$/, "m")
         .replace(/s$/, "")
-        .replace(/^(amarel|vermelh|pret|branc|rox)a$/, "$1o"),
+        .replace(
+          /^(amarel|vermelh|pret|branc|rox|dourad|pratead|clar|escur)a$/,
+          "$1o",
+        ),
     );
+// Cores que combinam com qualquer outra e palavras que só descrevem o tom.
+const neutral = new Set(
+  words(
+    "preto branco cinza bege marinho marrom jeans off white creme cru nude " +
+      "cáqui caramelo grafite chumbo gelo areia marfim prata prateado dourado",
+  ),
+);
+const shade = new Set(words("claro escuro médio bebê pastel de com tom"));
+// Cores vivas de uma peça, uma por parte: "Azul claro" e "azul" são a mesma,
+// "Azul-marinho" é neutra e "Preto e vermelho" tem uma.
+export const hues = (color: string) =>
+  normalized(color)
+    .split(/\s+e\s+|[,/+]/)
+    .flatMap((part) => {
+      const list = words(part),
+        navy = list.some((w) => words("marinho jeans").includes(w));
+      return navy
+        ? []
+        : list.filter((w) => !neutral.has(w) && !shade.has(w)).slice(0, 1);
+    });
 // Expressões inteiras: "lã" encontra "suéter de lã", mas não "blazer".
 export function matcher(terms: string[]) {
   const list = terms

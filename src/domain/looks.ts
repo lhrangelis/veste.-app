@@ -1,4 +1,4 @@
-import { blocker, guide, matcher, normalized } from "./rules.ts";
+import { blocker, guide, hues, matcher } from "./rules.ts";
 export { blocker, normalized, traits } from "./rules.ts";
 export const categories = [
   "Parte de cima",
@@ -138,6 +138,7 @@ export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
         "Uma peça fixada está indisponível ou bloqueada. Retire a fixação.",
       options: [],
     };
+  const wanted = matcher([ctx.color]);
   const notes = new Map<string, number>();
   // Lida milhares de vezes por conta. Calcular uma vez por peça.
   const quality = (x: Item) => {
@@ -158,7 +159,7 @@ export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
       (occasion.good(x.name) ? 3 : 0) -
       (occasion.bad(x.name) ? 5 : 0) +
       (x.liked ? 2 : 0) +
-      (ctx.color && normalized(x.color) === normalized(ctx.color) ? 3 : 0) +
+      (wanted(x.color) ? 3 : 0) +
       (ctx.rain >= 50 && x.rain ? 5 : 0) -
       uses.filter((r) => r.ids.includes(x.id)).length
     );
@@ -203,13 +204,7 @@ export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
           ...(extra ? [extra] : []),
         ];
         const ids = pieces.map((x) => x.id);
-        const colors = new Set(
-          pieces
-            .map((x) => normalized(x.color))
-            .filter(
-              (c) => !["preto", "branco", "bege", "cinza", ""].includes(c),
-            ),
-        );
+        const colors = new Set(pieces.flatMap((x) => hues(x.color)));
         const score =
           pieces.reduce((a, x) => a + quality(x), 0) / pieces.length -
           Math.max(0, colors.size - 2) * 2 +
