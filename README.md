@@ -1,4 +1,4 @@
-# Veste. · Android 0.9.4
+# Veste. · Android 0.9.5
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.4
+## Novidades da 0.9.5
 
-- **Previsão com data.** O Início avisa quando o clima salvo já passou e atualiza com um toque.
+- **Erros que ajudam.** Sem internet, cidade não encontrada e serviço fora do ar têm mensagens próprias.
 
-<img src="docs/telas/v0.9.4/01-clima-antigo.png" alt="Aviso de clima antigo" width="30%"> <img src="docs/telas/v0.9.4/02-atualizado.png" alt="Previsão atualizada" width="30%">
+<img src="docs/telas/v0.9.5/01-sem-conexao.png" alt="Sem conexão" width="30%"> <img src="docs/telas/v0.9.5/02-cidade.png" alt="Cidade não encontrada" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.4
+# QA • Veste. 0.9.5
 
 ## Executado no computador
 
@@ -119,8 +119,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 5 testes de validade em `npm test`, com noite que vira o dia, véspera e saída de 24 horas.
 - BlueStacks, Android 9, em 360 × 780 dp: aviso dois dias depois, atualização real pelo Open-Meteo e reabertura.
 
+### 0.9.5 · Motivo da falha na previsão, 29/12/2026
+
+- 3 testes de mensagens em `npm test`, com rede, serviço e respostas simulados.
+- BlueStacks, Android 9: cidade inexistente, campo vazio, rede cortada em Montar look e na mala, e volta da rede.
+
 ## Pendente em Android físico
 
+- [ ] Consultar a previsão em modo avião e com sinal fraco, e conferir a mensagem.
 - [ ] Usar por alguns dias e conferir se o aviso de clima antigo aparece na hora certa.
 - [ ] Cadastrar bermudas e calças reais, abertas e dobradas, e anotar quando o nome sair trocado.
 - [ ] Em Android 13 ou mais novo, conferir a abertura e o teclado, com navegação por gestos e por botões.

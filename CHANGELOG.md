@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.9.5 · 29/12/2026 · Motivo da falha na previsão
+
+[Detalhes e decisões](docs/historico/v0.9.5.md) e [capturas](docs/telas/v0.9.5). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- A previsão explica o que houve: **sem conexão**, **cidade não encontrada**, com o nome digitado, ou **serviço fora do ar**.
+- Vale em Montar look, na atualização pelo Início e na mala de viagem.
+- `npm run build:apk` não refaz o projeto nativo quando só o número da versão muda.
+
 ## 0.9.4 · 29/12/2026 · Idade da previsão
 
 [Detalhes e decisões](docs/historico/v0.9.4.md) e [capturas](docs/telas/v0.9.4). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
