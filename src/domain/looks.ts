@@ -1,3 +1,4 @@
+import { repeated, resting, tired } from "./rest.ts";
 import { blocker, guide, hues, matcher } from "./rules.ts";
 export { blocker, normalized, traits } from "./rules.ts";
 export const categories = [
@@ -117,8 +118,14 @@ export const key = (ids: string[]) => [...ids].sort().join("|");
 export const feelToday = (c: Context, day: string) =>
   c.feelDay === day ? c.feel : 0;
 export const peak = (c: Context) => Math.max(c.temp, c.high ?? c.temp);
-// Todas as combinações possíveis, com nota e motivo.
-export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
+// Todas as combinações possíveis, com nota e motivo. Com `now`, peças usadas há
+// poucos dias ou reservadas na agenda dão a vez às outras.
+export function combine(
+  items: Item[],
+  ctx: Context,
+  history: RecordLook[],
+  now?: Date,
+) {
   const blocked = blocker(ctx.avoid),
     occasion = guide(ctx.event);
   const available = items.filter((x) => x.status === 0 && !blocked(x));
@@ -147,6 +154,7 @@ export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
       variants: () => [],
     };
   const wanted = matcher([ctx.color]);
+  const rests = resting(history, now);
   const notes = new Map<string, number>();
   // Lida milhares de vezes por conta. Calcular uma vez por peça.
   const quality = (x: Item) => {
@@ -169,7 +177,8 @@ export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
       (x.liked ? 2 : 0) +
       (wanted(x.color) ? 3 : 0) +
       (ctx.rain >= 50 && x.rain ? 5 : 0) -
-      uses.filter((r) => r.ids.includes(x.id)).length
+      uses.filter((r) => r.ids.includes(x.id)).length -
+      tired(x, rests.get(x.id))
     );
   }
   function group(i: number) {
@@ -271,6 +280,7 @@ export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
       pieces.some((x) => x.style === ctx.style)
         ? "Inclui seu estilo " + styles[ctx.style].toLowerCase() + "."
         : "",
+      repeated(pieces, rests),
     ]
       .filter(Boolean)
       .join(" ");
@@ -312,8 +322,13 @@ export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
   return { options, message, variants };
 }
 // Até cinco sugestões, com desconto para as que repetem peças.
-export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
-  const { options, message, variants } = combine(items, ctx, history);
+export function rank(
+  items: Item[],
+  ctx: Context,
+  history: RecordLook[],
+  now?: Date,
+) {
+  const { options, message, variants } = combine(items, ctx, history, now);
   const looks: Look[] = [];
   // Camada e acessório que já apareceram dão a vez aos outros.
   const repeats = (x: Look) =>

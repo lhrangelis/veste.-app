@@ -41,6 +41,7 @@ export const rescue = (
   items: Item[],
   ctx: Context,
   history: RecordLook[],
+  now?: Date,
 ) =>
   list
     .slice(0, 12)
@@ -49,6 +50,7 @@ export const rescue = (
         items,
         { ...ctx, locks: [x.piece.id] },
         history,
+        now,
       ).looks;
       return look ? { ...x, look } : [];
     })

@@ -287,8 +287,8 @@ export default function Home() {
   }, []);
   const feel = feelToday(ctx, day);
   const { looks, message } = useMemo(
-    () => rank(items, { ...ctx, feel }, history),
-    [items, ctx, feel, history],
+    () => rank(items, { ...ctx, feel }, history, toDate(day)!),
+    [items, ctx, feel, history, day],
   );
   const look = looks[index % Math.max(1, looks.length)];
   const plan = useMemo(
@@ -315,10 +315,10 @@ export default function Home() {
   const reason = useMemo(
     () =>
       looks[place]?.reason ??
-      combine(items, { ...ctx, feel, locks: [] }, history)
+      combine(items, { ...ctx, feel, locks: [] }, history, toDate(day)!)
         .variants(ids)
         .find((x) => key(x.ids) === key(ids))?.reason,
-    [looks, place, items, ctx, feel, history, key(ids)], // eslint-disable-line react-hooks/exhaustive-deps
+    [looks, place, items, ctx, feel, history, day, key(ids)], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const onPlan = !!planned && key(ids) === key(planned.map((x) => x.id));
   const favorite = history.some(
@@ -385,7 +385,7 @@ export default function Home() {
   // Um toque refaz a sugestão. Outro toque no mesmo botão volta ao normal.
   async function feelNow(value: number) {
     const next = { ...ctx, feel: feel === value ? 0 : value, feelDay: day };
-    const [best] = rank(items, next, history).looks;
+    const [best] = rank(items, next, history, toDate(day)!).looks;
     if (!(await persist({ ctx: next }))) return;
     if (plan) skip(day + key(plan.record.ids));
     reset();
@@ -403,6 +403,7 @@ export default function Home() {
       items,
       { ...ctx, feel },
       history,
+      toDate(day)!,
     );
     if (!found.length) {
       note(
