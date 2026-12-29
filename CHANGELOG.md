@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.9.0 · 28/12/2026 · Modo escuro, ícone próprio e calendário
+
+[Detalhes e decisões](docs/historico/v0.9.0.md) e [capturas](docs/telas/v0.9.0). Sem teste em aparelho Android.
+
+- **Aparência** no Perfil: automática, clara ou escura. A automática segue o aparelho. As fotos ficam sobre fundo claro nos dois temas, para roupa escura não sumir.
+- **Ícone próprio**, com versão adaptável e de uma cor só para Android e favicon na web. O decote e o botão da camiseta formam o “V.” da marca.
+- **Calendário mensal** no Planejamento, com dias planejados e usados. Toque em um dia para ver os looks ou agendar o atual. Os próximos looks aparecem em seguida.
+- O campo de data digitada deu lugar ao calendário.
+- 85 testes, sendo 6 do acabamento. O contraste de todos os textos é conferido nos dois temas.
+
 ## 0.8.0 · 28/12/2026 · Mala de viagem
 
 [Detalhes e decisões](docs/historico/v0.8.0.md) e [capturas](docs/telas/v0.8.0). Sem teste em aparelho Android.

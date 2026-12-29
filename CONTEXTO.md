@@ -1,8 +1,8 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 28/12/2026 · MVP v0.8.0 · Android primeiro · Português brasileiro**
+**Atualização em 28/12/2026 · MVP v0.9.0 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As versões 0.2.0 em diante são feitas na branch `feature/novas-funcionalidades`, uma feature por versão.
+> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As versões 0.2.0 em diante são feitas na branch `feature/novas-funcionalidades`, uma feature por versão. A sequência terminou na 0.9.0 e aguarda a decisão de juntar à `main`.
 
 ## 1. Retomada em cinco minutos
 
@@ -16,7 +16,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.8.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.9.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
 **Como interpretar este arquivo** — Ele registra o estado conhecido em 27/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
@@ -28,7 +28,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 - **Escopo escolhido por Luís** — Android primeiro, prioridade no fluxo básico por foto, reconhecimento, clima e personalização. Usar Expo Go agora e deixar a configuração do APK para depois. Não instalar SDK local nem iniciar build paga ou em nuvem por conta desta decisão.
 - **Organização** — Usar o MeuBolso como referência de estrutura, documentação, versionamento, scripts e prints. Os repositórios e credenciais são independentes. Não reutilizar segredos, configurações Firebase ou identificadores do MeuBolso.
 - **Decisões técnicas do MVP** — Um perfil por instalação, IA de classificação local, clima sob demanda por cidade e recomendação por regras. A proposta considerava FastAPI e Supabase. Nenhum dos dois é necessário para esta versão.
-- **Design** — Fundo marfim `#FCFBF6`, texto `#252D25`, verde `#38543B`, seleção `#E4ECD9`, superfícies `#F1EFE7`. Títulos DM Serif Display, corpo do sistema, ícones Feather. Fotografias e colagens em destaque, botões arredondados, cinco seções inferiores. O modo escuro existe no protótipo histórico e segue pendente no app.
+- **Design** — Fundo marfim `#FCFBF6`, texto `#252D25`, verde `#38543B`, seleção `#E4ECD9`, superfícies `#F1EFE7`. Títulos DM Serif Display, corpo do sistema, ícones Feather. Fotografias e colagens em destaque, botões arredondados, cinco seções inferiores. O modo escuro, desde a 0.9.0, usa fundo `#1E251F` e verde `#C4E0B1`, com fotos sobre fundo claro.
 
 ### Materiais de referência
 
@@ -51,11 +51,12 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | Visão | Sugestão de categoria, nome e cor. Recorte automático quando possível, com restauração na revisão | Modelo por silhueta. Tecido, caimento e conforto não são inferidos automaticamente |
 | Montar look | 14 ocasiões com regras próprias, ajuste de formalidade, cidade, horários, sensação na saída, mínima, máxima e chance de chuva | Horas inteiras. A cidade precisa ser confirmada e a previsão consultada manualmente |
 | Início | Look do Dia, fotos, motivo, outra opção, frio ou calor em um toque, ajuste com inclusão e retirada de camada e acessório, várias fixações, favorito, recusa e uso | O nome “Look do Dia” não implica atualização automática ou push |
-| Planejamento | Agendar combinação de hoje em diante, ver histórico, reabrir ou remover registro. No dia, o look abre o Início e avisa se faltar peça | Lista por registro. Sem calendário mensal, previsão da data futura ou reserva automática da peça |
+| Planejamento | Agendar combinação de hoje em diante, ver histórico, reabrir ou remover registro. No dia, o look abre o Início e avisa se faltar peça | Calendário mensal com planejados e usados. Sem previsão da data futura ou reserva automática da peça |
 | Mala de viagem | Destino, dias e ocasiões. Lista enxuta para marcar, look por dia, aviso de lavagem e envio à agenda | Uma viagem por vez, até 14 dias. Previsão só no Brasil e em 16 dias |
 | Peças esquecidas | Lista do que está sem uso há 30 dias ou mais e look com uma delas | Depende de registrar o uso. Prazo único |
 | Lavanderia | Pergunta após o uso, lista de peças para lavar, liberação individual ou de todas | Não lembra a escolha por peça |
 | Backup | Arquivo com peças, fotos, preferências e histórico. Restauração com confirmação | Manual, sem senha. Substitui o armário, não mistura |
+| Aparência | Automática, clara ou escura. Ícone próprio | Ícone ainda não visto em aparelho |
 | Privacidade | Perfil e imagens no dispositivo, exclusão local, localização por cidade digitada | Sem recuperação remota ou criptografia extra do banco. Fotos originais da galeria são independentes |
 
 ### Regras que uma alteração precisa preservar
@@ -70,7 +71,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 | Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.8.0, versionCode 10 |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.9.0, versionCode 11 |
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Fluxos, estado de tela, câmera, navegação, ações e mensagens. Hoje várias telas compartilham uma rota |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
 | [src/domain/looks.ts](src/domain/looks.ts) | Tipos, categorias, estilos, ocasiões, filtros, composição e ordenação |
@@ -79,13 +80,14 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | [src/backend/photo.ts](src/backend/photo.ts) | Redimensionamento, miniatura, análise e recorte. Executado no cliente |
 | [src/backend/weather.ts](src/backend/weather.ts) | Geocodificação e previsão horária Open-Meteo, inclusive virada do dia |
 | [src/state/store.ts](src/state/store.ts), [data.ts](src/state/data.ts), [Android](src/state/storage.native.ts) e [web](src/state/storage.ts) | Leitura tolerante a foto ausente, gravação em fila com reversão, SQLite KV nativo e AsyncStorage na web |
+| [src/domain/palette.ts](src/domain/palette.ts), [calendar.ts](src/domain/calendar.ts) e [icone.py](scripts/icone.py) | Cores dos temas, calendário e geração do ícone |
 | [src/domain/trip.ts](src/domain/trip.ts) e [tela](src/screens/TripPlan.tsx) | Escolha das peças da mala e looks por dia |
 | [src/domain/forgotten.ts](src/domain/forgotten.ts) e [tela](src/screens/ForgottenBox.tsx) | Tempo sem uso e resgate de peças |
 | [src/domain/adjust.ts](src/domain/adjust.ts) e [tela](src/screens/Adjust.tsx) | Inclusão, troca, retirada e fixação de peças |
 | [src/domain/dates.ts](src/domain/dates.ts) e [plan.ts](src/domain/plan.ts) | Datas de calendário e look agendado para o dia |
 | [src/domain/laundry.ts](src/domain/laundry.ts) e [tela](src/screens/Laundry.tsx) | Troca entre disponível e para lavar |
 | [src/state/backup.ts](src/state/backup.ts), [tela](src/screens/Backup.tsx) e [arquivos](src/backend/file.native.ts) | Formato, validação, exportação e restauração do backup |
-| [tests/mvp.test.mjs](tests/mvp.test.mjs), [rules.test.mjs](tests/rules.test.mjs) e [state.test.mjs](tests/state.test.mjs) | Testes de domínio, das regras de sugestão e de armazenamento com falhas simuladas, com o executor do Node |
+| [tests/mvp.test.mjs](tests/mvp.test.mjs), [rules.test.mjs](tests/rules.test.mjs), [state.test.mjs](tests/state.test.mjs) e um arquivo por feature | Testes de domínio, das regras de sugestão, das features e de armazenamento com falhas simuladas, com o executor do Node |
 | [scripts/treinar.py](scripts/treinar.py) e [scripts/capturas.py](scripts/capturas.py) | Ferramentas de treinamento e geração de capturas para QA |
 
 **Dados persistidos.** A chave `veste-v1` guarda nome, itens sem fotos, contexto, histórico e instante de atualização. Fotos ficam em `photo:<id>` como data URI. Histórico usa IDs, data e ação `use`, `fav`, `no` ou `plan`. A exclusão de uma peça também remove os registros de looks que contêm seu ID. Muitos atributos são índices numéricos. **Não reordenar listas de categoria, situação, estilo ou ocasião sem migração**, pois isso pode mudar o significado dos dados existentes.
@@ -131,7 +133,7 @@ python scripts/capturas.py
 
 | Verificação | Resultado registrado |
 | --- | --- |
-| Testes, TypeScript e ESLint | Em 28/12, 37/37 (13 de domínio e visão, 11 de regras, 13 de armazenamento), tipagem e lint passaram |
+| Testes, TypeScript e ESLint | Em 28/12, na 0.9.0, 85/85, tipagem e lint passaram |
 | Expo | Na rodada de implementação, dependências compatíveis, Expo Doctor 20/20 e exportações Android Hermes e web concluídas. Metro respondeu ao manifesto e ao pedido do bundle Android |
 | Testes de domínio | Base incompleta e peça única, indisponibilidade e fixação, diversidade, camada térmica, chuva/cor/formalidade, rejeição e repetição, madrugada e foto sem contraste |
 | Integração externa | O adaptador consultou Curitiba das 20h à 1h com resposta real. O teste automatizado de intervalo usa dados fixos |
@@ -187,8 +189,10 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 | P1 · Corrigido em 28/12 | “Lã” bloqueava “blazer” e “laranja” | Bloqueio por palavra inteira, coberto por testes. Um bloqueio por atributo continua como ideia |
 | P1 · Corrigido em 28/12 | Pico de calor ignorado, 14 ocasiões com só 3 resultados, look casual descrito como formal e bermuda empatada com calça no frio | Cobertos por testes e conferidos no Chrome com previsão simulada. Com 11 nomes do reconhecimento, as ocasiões geraram 13 listas distintas. Faculdade e Viagem coincidem. Avaliar as escolhas com um armário real |
 | P2 · Limite atual | Peças salvas antes desta correção mantêm “Médio” e “Casual” | Revisar aquecimento e formalidade ao editar a peça. Avaliar uma revisão em lote |
+| P1 · Teste pendente | Salvar em pasta, enviar e abrir o backup no Android usam módulos que só rodam no aparelho | Seguir o roteiro de QA antes de confiar no backup para dados reais |
+| P2 · Calibrar | Seis graus para frio ou calor, 30 dias para esquecidas e três usos por calça na mala são valores de projeto | Ajustar com uso real |
 | P1 · Teste pendente | Mudança de disponibilidade, troca, fixação e reabertura de favoritos têm validações em pontos diferentes | Centralizar validação dos IDs e adicionar testes de integração para edição, exclusão, troca e reabertura |
-| P2 · Manutenção | Grande parte da interface está em `src/app/index.tsx` | Extrair telas e lógica gradualmente, manter comparações visuais e criar ícone próprio e favicon |
+| P2 · Manutenção | Grande parte da interface está em `src/app/index.tsx` | As telas novas já nascem em src/screens. Extrair as antigas aos poucos, com comparação visual |
 
 **Se o celular ainda não estiver disponível**, seguir pelas linhas P1 que não dependem de aparelho. Preservar o formato existente e documentar migração antes de alterá-lo. O campo opcional `trash`, acrescentado em 28/12, não exige migração. Nunca limpar dados reais como estratégia de recuperação.
 
@@ -197,9 +201,10 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 | Etapa sugerida | Entregas candidatas | Como decidir se valeu a pena |
 | --- | --- | --- |
 | 0.1.x · Estabilidade | QA físico, persistência recuperável, orientação para fotos, previsão atualizada e mensagens de falha mais claras | Nenhuma perda de cadastro ou uso de peça indisponível nos cenários de aceite |
-| 0.2 · Escolha mais rápida | Fixar mais de uma peça, “Estou com frio/calor”, “Surpreenda-me”, motivos de recusa, busca por filtros combinados e organização de lavanderia | Menos trocas até aceitar, sem aumentar a repetição involuntária |
-| 0.3 · Rotina | Calendário mensal, aviso opcional com horário, previsão para a data do plano, mala de viagem sem duplicatas, estatísticas e peças esquecidas | Mais usos confirmados e maior variedade de peças ao longo de 30 dias |
-| 0.4 · Controle dos dados | Exportação e restauração local, modo escuro, autenticação opcional, backup e sincronização se houver demanda | Restaurar em outra instalação sem perder IDs, fotos, histórico ou preferências |
+| Entregue da 0.2.0 à 0.9.0 | Backup, lavanderia, look planejado, ajuste completo, frio ou calor, peças esquecidas, mala, modo escuro, ícone e calendário | Ver os limites em cada [histórico](docs/README.md) |
+| Escolha mais rápida | “Surpreenda-me”, motivos de recusa e busca por filtros combinados | Menos trocas até aceitar, sem aumentar a repetição involuntária |
+| Rotina | Aviso opcional com horário, previsão para a data do plano e estatísticas | Mais usos confirmados e maior variedade de peças ao longo de 30 dias |
+| Controle dos dados | Lembrete de backup, autenticação opcional e sincronização se houver demanda | Restaurar em outra instalação sem perder IDs, fotos, histórico ou preferências |
 | Pesquisa posterior | Descrição livre do rolê em critérios editáveis, assistente de estilo, combinações por textura e estampa, provador virtual opcional e iOS | Validar custo, relevância, acessibilidade e privacidade em pilotos separados |
 
 **Ideias adicionais.** Criar modo “saio em cinco minutos” com um look principal e uma troca, destacar peças que voltaram da lavagem, permitir perfis de conforto por ambiente com ar-condicionado e sugerir combinações inéditas com uma peça esquecida. Um modo viagem poderia avisar quando uma única peça indisponível compromete vários dias.
@@ -220,6 +225,7 @@ Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), 
 | `c479f5e` | 0.1.1: novo treino do reconhecimento |
 | `921501a` | 0.1.1: contorno de peças claras e pedido de categoria na dúvida |
 | `c9a2881` | 0.1.2: máxima do dia, ocasiões, formalidade e bloqueio por palavra |
+| Tags `v0.2.0` a `v0.9.0` | Uma feature por versão, na branch `feature/novas-funcionalidades`, com um commit da feature e um da versão |
 
 **Ao encerrar cada sessão**
 

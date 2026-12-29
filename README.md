@@ -1,21 +1,22 @@
-# Veste. · Android 0.8.0
+# Veste. · Android 0.9.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
 [**Retomar o projeto · contexto e pendências**](CONTEXTO.md) · [Documentação](docs/README.md) · [Versões](CHANGELOG.md) · [Teste Android](docs/qa/android.md) · [Todas as telas](docs/telas)
 
-<img src="docs/telas/v0.1.2/04-inicio.png" alt="Look do Dia" width="30%"> <img src="docs/telas/v0.1.2/05-armario.png" alt="Guarda-roupa" width="30%"> <img src="docs/telas/v0.1.2/06-contexto.png" alt="Ocasião" width="30%">
+<img src="docs/telas/v0.9.0/04-inicio.png" alt="Look do Dia" width="30%"> <img src="docs/telas/v0.9.0/05-armario.png" alt="Guarda-roupa" width="30%"> <img src="docs/telas/v0.9.0/06-contexto.png" alt="Ocasião" width="30%">
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.8.0
+## Novidades da 0.9.0
 
-- **Mala enxuta.** Informe destino, dias e o que vai fazer. O app escolhe poucas peças que combinam entre si.
-- **Um look por dia**, conforme a previsão de cada data.
-- **Lista para marcar** e aviso de quando será preciso lavar.
-- **Direto para a agenda.** Cada look aparece no Início no dia da viagem.
+- **Modo escuro.** Automático, claro ou escuro, no Perfil.
+- **Calendário mensal.** Veja o que planejou e usou e agende com um toque.
+- **Ícone próprio.** A camiseta que forma o “V.” da marca.
 
-<img src="docs/telas/v0.8.0/27-mala-dados.png" alt="Dados da viagem" width="30%"> <img src="docs/telas/v0.8.0/28-mala-pronta.png" alt="Mala com lista para marcar" width="30%">
+Esta versão fecha a sequência iniciada na 0.2.0: backup, lavanderia, look planejado, ajuste completo, frio ou calor, peças esquecidas e mala de viagem.
+
+<img src="docs/telas/v0.9.0/29-calendario.png" alt="Calendário mensal" width="30%"> <img src="docs/telas/v0.9.0/30-inicio-escuro.png" alt="Início no modo escuro" width="30%"> <img src="docs/telas/v0.9.0/31-armario-escuro.png" alt="Guarda-roupa no modo escuro" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 
@@ -35,7 +36,8 @@ Conecte computador e celular à mesma rede de confiança. No Expo Go, leia o QR 
 1. Crie um perfil local e escolha preferências. Não há login remoto.
 2. Fotografe uma camiseta, uma calça aberta e um calçado, ou um vestido e um calçado. Use fundo contrastante e deixe as bordas livres. Revise tipo, cor, aquecimento e recorte.
 3. Abra **Montar look**, defina ocasião, cidade e horários, toque em **Consultar previsão** e confira a cidade retornada. Sem internet, preencha saída, mínima, máxima e chuva. Toque em **Ver combinações**.
-4. Adicione mais peças para variar. Fixe, troque, avalie e registre o uso. Em Planejamento, informe uma data. A agenda salva a combinação atual, sem refazer a previsão para o futuro.
+4. Adicione mais peças para variar. Fixe, troque, avalie e registre o uso. Em Planejamento, toque em um dia do calendário para agendar a combinação atual. A agenda não refaz a previsão para o futuro. Ali também fica a mala de viagem.
+5. Em **Perfil**, faça um backup antes de trocar de aparelho ou limpar dados.
 
 ## Limites
 

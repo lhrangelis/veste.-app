@@ -1,4 +1,4 @@
-# QA • Veste. 0.8.0
+# QA • Veste. 0.9.0
 
 ## Executado no computador
 
@@ -93,9 +93,23 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - Consulta real ao Open-Meteo para uma cidade brasileira.
 - Chrome em 390 × 844: três dias com clima digitado, aviso de lavagem, lista marcada, agenda sem repetição e reabertura.
 
+### 0.9.0 · Modo escuro, ícone próprio e calendário, 28/12/2026
+
+- 85 testes em `npm test`, sendo 6 do acabamento. Expo Doctor 20/20 e dependências compatíveis.
+- Chrome em 390 × 844: calendário com uso, agenda e viagem, tema escuro salvo e modo automático seguindo o sistema.
+- Chrome em 320 × 640: dados no formato da 0.1.2, com peça fixada, abertos nas cinco abas sem erro nem rolagem lateral.
+
 ## Pendente em Android físico
 
-- [ ] Montar uma mala com a previsão real e outra com clima digitado. Marcar peças, fechar, reabrir e colocar os looks na agenda. Medir o tempo com o armário cheio.- [ ] Depois de 30 dias de uso real, conferir se a lista de esquecidas faz sentido e se o toque responde rápido.- [ ] Tocar em “Estou com frio” e “Estou com calor” em dias diferentes. Conferir se o look muda como esperado e se volta ao normal no dia seguinte.- [ ] Em Ajustar peças, retirar e incluir a camada, fixar duas peças, gerar outras sugestões e reabrir o app. As fixadas devem continuar.- [ ] Agendar um look para o dia seguinte, deixar o app em segundo plano durante a noite e conferir o Início pela manhã.- [ ] Registrar um uso, mandar duas peças para lavar, fechar e reabrir o app. Conferir a Lavanderia e liberar uma peça e depois todas.- [ ] No Perfil, salvar o backup em uma pasta e enviar para outro app. Desistir da escolha e repetir. Apagar o perfil de teste, restaurar e conferir fotos, favoritos e histórico.- [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
+- [ ] Alternar o tema do aparelho com o app em Automático. Conferir barra de status, teclado e leitura no sol. Quando houver APK, conferir o ícone em formatos diferentes.
+- [ ] Montar uma mala com a previsão real e outra com clima digitado. Marcar peças, fechar, reabrir e colocar os looks na agenda. Medir o tempo com o armário cheio.
+- [ ] Depois de 30 dias de uso real, conferir se a lista de esquecidas faz sentido e se o toque responde rápido.
+- [ ] Tocar em “Estou com frio” e “Estou com calor” em dias diferentes. Conferir se o look muda como esperado e se volta ao normal no dia seguinte.
+- [ ] Em Ajustar peças, retirar e incluir a camada, fixar duas peças, gerar outras sugestões e reabrir o app. As fixadas devem continuar.
+- [ ] Agendar um look para o dia seguinte, deixar o app em segundo plano durante a noite e conferir o Início pela manhã.
+- [ ] Registrar um uso, mandar duas peças para lavar, fechar e reabrir o app. Conferir a Lavanderia e liberar uma peça e depois todas.
+- [ ] No Perfil, salvar o backup em uma pasta e enviar para outro app. Desistir da escolha e repetir. Apagar o perfil de teste, restaurar e conferir fotos, favoritos e histórico.
+- [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
 - [ ] Revisar máscara, desfazer recorte e corrigir cor. Salvar, fechar o aplicativo e confirmar persistência de fotos no SQLite.
 - [ ] Cadastrar camiseta, calça e dois tênis. Marcar um para lavar, verificar a única opção e indisponibilizar o outro. Esperado pedido de calçado.
 - [ ] Reativar, fixar um item, trocar outro e confirmar que o fixado permanece. Confirmar bloqueio de cor e rejeição.
