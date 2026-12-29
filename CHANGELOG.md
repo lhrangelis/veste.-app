@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.9.12 · 29/12/2026 · Cores reconhecidas
+
+[Detalhes e decisões](docs/historico/v0.9.12.md) e [capturas](docs/telas/v0.9.12). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Cor neutra vale em qualquer grafia.** “Calça preta” e “Calça preto” recebem a mesma nota.
+- Marinho, marrom, jeans, creme, off-white, cáqui, caramelo, grafite, prata e dourado passam a contar como neutras.
+- Tons da mesma cor, como azul e azul claro, contam uma vez só.
+- A cor preferida do perfil encontra a peça no feminino, no plural e em tons, como “azul claro”.
+- 113 testes.
+
 ## 0.9.11 · 29/12/2026 · Concordância nas contagens
 
 [Detalhes e decisões](docs/historico/v0.9.11.md) e [capturas](docs/telas/v0.9.11). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

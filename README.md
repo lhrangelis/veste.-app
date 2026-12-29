@@ -1,4 +1,4 @@
-# Veste. · Android 0.9.11
+# Veste. · Android 0.9.12
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,13 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.11
+## Novidades da 0.9.12
 
-- **Textos que concordam.** Uma peça, duas peças, única sugestão.
+- **Cores em qualquer grafia.** Preta, branca, marinho, marrom e jeans combinam com tudo, como deveriam.
 
-Esta versão fecha a lista do teste no Android: previsão com data, mensagens claras, mala para o calor, avisos que somem, fotos mais leves e roupa branca visível.
-
-<img src="docs/telas/v0.9.11/01-unica.png" alt="Única sugestão" width="30%"> <img src="docs/telas/v0.9.11/02-uma-peca.png" alt="Uma peça cadastrada" width="30%">
+<img src="docs/telas/v0.9.12/01-cores.png" alt="Look com calça preta" width="30%"> <img src="docs/telas/v0.9.12/02-preferida.png" alt="Cor preferida" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.11
+# QA • Veste. 0.9.12
 
 ## Executado no computador
 
@@ -153,8 +153,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 2 testes em `npm test`. Percurso completo no Chrome com `scripts/capturas.py`.
 - BlueStacks, Android 9: única sugestão, perfil com uma peça e com sete.
 
+### 0.9.12 · Cores reconhecidas, 29/12/2026
+
+- 4 testes em `npm test`, com grafias no feminino, no plural, compostas e tons.
+- BlueStacks, Android 9: calça “Preta” favorita volta a ser a primeira sugestão, e a cor preferida “cinzas” encontra a peça “Cinza”.
+
 ## Pendente em Android físico
 
+- [ ] Conferir as sugestões com cores escritas à mão em um armário real.
 - [ ] Instalar o APK da 0.9.11 em um celular e seguir este roteiro a partir do cadastro.
 - [ ] Conferir peças brancas e pretas em tela OLED e com brilho baixo.
 - [ ] Comparar o recorte de uma roupa com estampa ou renda antes e depois de salvar.
