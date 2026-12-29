@@ -2,7 +2,7 @@
 
 **Atualização em 28/12/2026 · MVP v0.9.0 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As versões 0.2.0 em diante são feitas na branch `feature`, uma feature por versão. A sequência terminou na 0.9.0 e aguarda a decisão de juntar à `main`.
+> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As versões 0.2.0 em diante são feitas na branch `feature`, uma feature por versão. A sequência terminou na 0.9.0 e aguarda a decisão de juntar à `main`. Em 29/12, um APK de teste rodou no BlueStacks. Há três erros críticos abertos, dois deles no build: ver [achados](docs/qa/achados-0.9.0.md).
 
 ## 1. Retomada em cinco minutos
 
