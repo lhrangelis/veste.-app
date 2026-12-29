@@ -17,7 +17,7 @@ import {
   toDate,
 } from "../domain/dates";
 import { bagOf, maxDays, packTrip, type Trip } from "../domain/trip";
-import { tripForecast } from "../backend/weather";
+import { explain, tripForecast } from "../backend/weather";
 import { count } from "./Laundry";
 
 const days = (n: number) => n + (n === 1 ? " dia" : " dias");
@@ -77,10 +77,8 @@ export function TripPlan({
         place = found.city;
         weather = found.days;
         source = "Open-Meteo em " + dateText(new Date()).slice(0, 5);
-      } catch {
-        return note(
-          "Previsão indisponível. Confira o destino ou informe as temperaturas.",
-        );
+      } catch (error) {
+        return note(explain(error, "digite as temperaturas"));
       } finally {
         wait("");
       }

@@ -1,11 +1,41 @@
 import type { Context } from "../domain/looks";
 import type { TripWeather } from "../domain/trip";
+// O motivo decide o que dizer à pessoa.
+export type Trouble = "offline" | "city" | "empty" | "service";
+export class WeatherError extends Error {
+  kind: Trouble;
+  city: string;
+  constructor(kind: Trouble, city = "") {
+    super(kind);
+    this.kind = kind;
+    this.city = city;
+  }
+}
+// `otherwise` diz como seguir sem a previsão.
+export function explain(error: unknown, otherwise: string) {
+  const { kind, city } =
+    error instanceof WeatherError ? error : new WeatherError("service");
+  return (
+    {
+      offline: "Sem conexão com a previsão. Confira a internet e tente de novo",
+      city: "Não encontrei “" + city + "” no Brasil. Confira o nome",
+      empty: "Informe a cidade",
+      service: "O serviço de previsão não respondeu bem. Tente mais tarde",
+    }[kind] +
+    " ou " +
+    otherwise +
+    "."
+  );
+}
 async function query(url: string) {
   const ctl = new AbortController(),
     timeout = setTimeout(() => ctl.abort(), 12000);
   try {
-    const res = await fetch(url, { signal: ctl.signal });
-    if (!res.ok) throw Error("Serviço indisponível");
+    // fetch só falha sem resposta: sem rede, endereço inacessível ou demora.
+    const res = await fetch(url, { signal: ctl.signal }).catch(() => {
+      throw new WeatherError("offline");
+    });
+    if (!res.ok) throw new WeatherError("service");
     return await res.json();
   } finally {
     clearTimeout(timeout);
@@ -40,14 +70,14 @@ export function interval(data: any, start: number, end: number) {
 }
 async function locate(name: string) {
   const city = name.split(" • ")[0].trim();
-  if (city.length < 2) throw Error("Informe a cidade");
+  if (city.length < 2) throw new WeatherError("empty");
   const g = await query(
     "https://geocoding-api.open-meteo.com/v1/search?name=" +
       encodeURIComponent(city) +
       "&count=1&language=pt&countryCode=BR",
   );
   const place = g.results?.[0];
-  if (!place) throw Error("Cidade não encontrada");
+  if (!place) throw new WeatherError("city", city);
   return {
     place,
     label: [place.name, place.admin1].filter(Boolean).join(" • "),

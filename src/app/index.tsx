@@ -70,7 +70,7 @@ import { degrees } from "../domain/number";
 import { isDark, modes } from "../domain/palette";
 import { version } from "../../package.json";
 import { analyze } from "../backend/photo";
-import { forecast } from "../backend/weather";
+import { explain, forecast } from "../backend/weather";
 
 const tabs = [
   "Início",
@@ -546,10 +546,8 @@ export default function Home() {
     let result;
     try {
       result = await forecast(ctx);
-    } catch {
-      note(
-        "Previsão indisponível. Confira a cidade ou informe os valores manualmente.",
-      );
+    } catch (error) {
+      note(explain(error, "digite os valores em Montar look"));
       return;
     } finally {
       setBusy("");
@@ -577,10 +575,8 @@ export default function Home() {
         setC(result);
         setNums(fresh(result));
         note("Previsão carregada. Confira a cidade e a data antes de gerar.");
-      } catch {
-        note(
-          "Previsão indisponível. Confira a cidade ou informe os valores manualmente.",
-        );
+      } catch (error) {
+        note(explain(error, "digite os valores"));
       } finally {
         setBusy("");
       }
