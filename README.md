@@ -1,4 +1,4 @@
-# Veste. · Android 0.6.0
+# Veste. · Android 0.7.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,13 +8,13 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.6.0
+## Novidades da 0.7.0
 
-- **Estou com frio.** Um toque inclui uma camada e peças mais quentes.
-- **Estou com calor.** Um toque deixa o look mais leve.
-- **Só por hoje.** Sua preferência no Perfil continua a mesma.
+- **Esquecidas no Guarda-roupa.** Veja o que está parado há 30 dias ou mais.
+- **Um look com elas.** Toque em uma peça ou deixe o app escolher a que combina com o dia.
+- **Lembrete no Início.** Um botão aparece quando há peça esquecida.
 
-<img src="docs/telas/v0.6.0/23-estou-com-frio.png" alt="Sugestão para quem está com frio" width="30%"> <img src="docs/telas/v0.6.0/24-estou-com-calor.png" alt="Sugestão para quem está com calor" width="30%">
+<img src="docs/telas/v0.7.0/25-esquecidas.png" alt="Peças esquecidas no guarda-roupa" width="30%"> <img src="docs/telas/v0.7.0/26-look-com-esquecida.png" alt="Look com peça esquecida" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

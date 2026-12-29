@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.7.0 · 28/12/2026 · Peças esquecidas
+
+[Detalhes e decisões](docs/historico/v0.7.0.md) e [capturas](docs/telas/v0.7.0). Sem teste em aparelho Android.
+
+- O Guarda-roupa mostra as **Esquecidas**: peças disponíveis sem uso há 30 dias ou mais, das mais antigas para as mais recentes.
+- Toque em uma para montar um look com ela, ou peça uma sugestão e o app escolhe a que mais combina com o clima e a ocasião. Cada toque passa para a próxima.
+- O Início também oferece usar uma peça esquecida quando houver alguma.
+- Peças nunca usadas contam desde o cadastro.
+- 71 testes, sendo 5 de peças esquecidas.
+
 ## 0.6.0 · 28/12/2026 · Estou com frio, estou com calor
 
 [Detalhes e decisões](docs/historico/v0.6.0.md) e [capturas](docs/telas/v0.6.0). Sem teste em aparelho Android.
