@@ -1,0 +1,51 @@
+import React from "react";
+import { FlatList, Pressable, Text, View } from "react-native";
+import { useTheme, Photo } from "../ui";
+import { statuses, type Item } from "../domain/looks";
+
+// Só os cartões perto da tela existem. Com todas as fotos montadas, rolar um
+// armário de 100 peças já travava.
+export function Grid({
+  pieces,
+  header,
+  open,
+}: {
+  pieces: Item[];
+  header: React.ReactElement;
+  open: (piece: Item) => void;
+}) {
+  const { s } = useTheme();
+  return (
+    <FlatList
+      data={pieces}
+      keyExtractor={(x) => x.id}
+      numColumns={2}
+      initialNumToRender={6}
+      maxToRenderPerBatch={6}
+      windowSize={5}
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={{ padding: 20, paddingTop: 12, paddingBottom: 42 }}
+      columnWrapperStyle={{ gap: 8, marginBottom: 8 }}
+      ListHeaderComponent={
+        <View style={{ gap: 15, marginBottom: 15 }}>{header}</View>
+      }
+      ListEmptyComponent={<Text style={s.body}>Nenhuma peça aqui ainda.</Text>}
+      renderItem={({ item: x }) => (
+        <Pressable
+          accessibilityRole="button"
+          style={s.card}
+          onPress={() => open(x)}
+        >
+          <Photo piece={x} style={s.photo} />
+          <Text style={s.label}>
+            {x.name}
+            {x.liked ? " ♥" : ""}
+          </Text>
+          <Text style={s.note}>
+            {x.color} · {statuses[x.status]}
+          </Text>
+        </Pressable>
+      )}
+    />
+  );
+}
