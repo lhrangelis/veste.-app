@@ -114,6 +114,9 @@ export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
   const shift = ctx.comfort * 4 + ctx.feel * 6;
   const cold = Math.min(ctx.temp, ctx.low) + shift;
   const hot = ctx.feel >= 0 && peak(ctx) + shift >= 24;
+  // Acima de 30°, cada grau pesa contra roupa quente, até um limite. Assim o
+  // calor vence o gosto da ocasião, mas não as regras de trabalho ou festa.
+  const heat = ctx.feel < 0 ? 0 : Math.min(4, (peak(ctx) + shift - 30) * 0.35);
   const goal = Math.max(0, Math.min(2, occasion.formal + ctx.formal));
   const uses = history.filter((r) => r.action === "use").slice(0, 7);
   const rejected = new Set(
@@ -143,7 +146,8 @@ export function combine(items: Item[], ctx: Context, history: RecordLook[]) {
     return (
       10 -
       3 * Math.abs(goal - x.formal) -
-      (ctx.feel ? 4 : 2) * Math.abs(x.warm - target) +
+      (ctx.feel ? 4 : 2) * Math.abs(x.warm - target) -
+      ([0, 1, 3].includes(x.category) ? Math.max(0, heat) * x.warm : 0) +
       (x.style === ctx.style ? 4 : 0) +
       (occasion.styles.includes(x.style) ? 2 : 0) +
       (occasion.good(x.name) ? 3 : 0) -

@@ -144,3 +144,33 @@ test("a mala acompanha exclusão, backup e restauração", async () => {
   delete broken.data.trip;
   assert.equal(unpack(JSON.stringify(broken)).data.trip, null);
 });
+test("a bermuda vai para o dia mais quente, não só para a praia", () => {
+  const few = [
+    ...many(2, "Camiseta", 0),
+    item("Calça", 1),
+    item("Bermuda", 1),
+    item("Tênis", 4),
+  ];
+  const hot = [
+    [30, 41, "Viagem"],
+    [26, 34, "Praia"],
+    [22, 27, "Viagem"],
+  ].map(([low, high, name], i) => ({
+    low,
+    high,
+    rain: 0,
+    date: `0${i + 1}/01/2027`,
+    event: events.indexOf(name),
+  }));
+  const { days } = packTrip(few, { ...initial, style: 0 }, [], hot);
+  assert.ok(days[0].ids.includes("Bermuda"));
+  assert.ok(days[1].ids.includes("Bermuda"));
+});
+test("calor forte não leva bermuda ao trabalho nem ao casamento", () => {
+  const { days } = trip(["Trabalho", "Casamento"], {
+    low: 30,
+    high: 42,
+    rain: 0,
+  });
+  assert.ok(days.every((d) => !d.ids.includes("Bermuda")));
+});
