@@ -18,6 +18,7 @@ import {
 } from "@expo-google-fonts/dm-serif-display";
 import Feather from "@expo/vector-icons/Feather";
 import * as picker from "expo-image-picker";
+import Constants from "expo-constants";
 import {
   s,
   Btn,
@@ -45,7 +46,8 @@ import {
   type Context,
   type RecordLook,
 } from "../domain/looks";
-import { clean, read, save, type Data } from "../state/data";
+import { clean, read, restore, save, type Data } from "../state/data";
+import { Backup } from "../screens/Backup";
 import { analyze } from "../backend/photo";
 import { forecast } from "../backend/weather";
 
@@ -131,6 +133,43 @@ export default function Home() {
       saving.current = false;
     }
   }
+  async function restoreAll(data: Data) {
+    if (saving.current) return false;
+    saving.current = true;
+    setBusy("Restaurando…");
+    try {
+      const next = await restore(data);
+      setDb(next);
+      setName(next.name);
+      setC(next.ctx);
+      setNums(fresh(next.ctx));
+      edit(null);
+      reset();
+      setPage(0);
+      scroll.current?.scrollTo({ y: 0, animated: false });
+      note("Backup restaurado.");
+      return true;
+    } catch {
+      note(
+        "Não foi possível restaurar e o armário atual foi mantido. Confira o espaço livre no aparelho.",
+      );
+      return false;
+    } finally {
+      setBusy("");
+      saving.current = false;
+    }
+  }
+  const backup = (
+    <Backup
+      db={db}
+      wait={setBusy}
+      note={note}
+      restore={restoreAll}
+      exported={async () => {
+        if (await persist({ backup: Date.now() })) note("Backup concluído.");
+      }}
+    />
+  );
   useEffect(() => {
     read()
       .then((data) => {
@@ -920,7 +959,9 @@ export default function Home() {
             <>
               {top(
                 db.name ? "Meu perfil" : "Seu armário, novas combinações.",
-                db.name ? "Veste. • 0.1.2" : "Boas-vindas",
+                db.name
+                  ? "Veste. • " + Constants.expoConfig?.version
+                  : "Boas-vindas",
               )}
               <Text style={s.body}>
                 {db.name
@@ -954,11 +995,12 @@ export default function Home() {
                   go(db.name ? 0 : 5);
                 }}
               />
+              {backup}
               {db.name && (
                 <>
                   <Text style={s.note}>
                     Perfil local sem sincronização. Ao remover os dados do app,
-                    você perde seu armário.
+                    só um backup traz seu armário de volta.
                   </Text>
                   <Btn
                     text={

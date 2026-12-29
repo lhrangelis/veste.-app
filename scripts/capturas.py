@@ -1,5 +1,7 @@
-"""Capturas da prévia web. Gera docs/telas/vX.Y.Z com a versão de package.json."""
+"""Capturas da prévia web. Gera docs/telas/vX.Y.Z com a versão de package.json.
+Sem argumentos grava todas. Com números, só essas: python scripts/capturas.py 15 16"""
 import json
+import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -7,7 +9,9 @@ from functools import partial
 from threading import Thread
 out=Path('docs/telas/v'+json.loads(Path('package.json').read_text(encoding='utf-8'))['version'])
 out.mkdir(parents=True,exist_ok=True)
-server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=".cache/web"))
+class Silencioso(SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(Silencioso,directory=".cache/web"))
 Thread(target=server.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{server.server_port}/"
 with sync_playwright() as pw:
@@ -27,6 +31,7 @@ with sync_playwright() as pw:
  p.set_default_timeout(5000)
  def click(label):p.get_by_text(label,exact=True).last.click()
  def shot(name):
+  if sys.argv[1:] and name.split('-')[0] not in sys.argv[1:]:return
   p.wait_for_timeout(350)
   p.screenshot(path=str(out/(name+'.png')))
  shot('01-perfil')
@@ -88,6 +93,28 @@ with sync_playwright() as pw:
  click('Salvar peça')
  p.get_by_text('Não foi possível salvar').wait_for()
  shot('12-falha-ao-salvar')
+ p.reload()
+ p.get_by_text('Look do Dia').wait_for(timeout=20000)
+ # Backup: baixar, apagar o perfil e restaurar em uma instalação vazia.
+ click('Perfil')
+ with p.expect_download() as baixado:click('Baixar backup')
+ baixado.value.save_as('.cache/backup-teste.json')
+ p.get_by_text('Backup concluído.').wait_for()
+ p.get_by_text('Último backup em').scroll_into_view_if_needed()
+ shot('15-backup')
+ dados=lambda:p.evaluate("()=>{const {backup,...d}=JSON.parse(localStorage['veste-v1']);return {d,fotos:Object.keys(localStorage).filter(k=>k.startsWith('photo:')).sort()}}")
+ antes=dados()
+ click('Apagar perfil e fotos')
+ click('Confirmar e apagar todos os dados')
+ p.get_by_text('Já tenho um backup').wait_for()
+ assert dados()['fotos']==[]
+ with p.expect_file_chooser() as chooser:click('Já tenho um backup')
+ chooser.value.set_files('.cache/backup-teste.json')
+ p.get_by_text('Restaurar este backup?').scroll_into_view_if_needed()
+ shot('16-restaurar')
+ click('Restaurar')
+ p.get_by_text('Backup restaurado.').wait_for()
+ assert dados()==antes,'o backup não devolveu os mesmos dados'
  b.close()
  print('OK')
 

@@ -1,0 +1,100 @@
+import {
+  categories,
+  events,
+  initial,
+  statuses,
+  styles,
+  type Item,
+  type RecordLook,
+} from "../domain/looks.ts";
+import { clean, type Data } from "./store.ts";
+
+// Mudar só quando um arquivo novo não puder ser lido por versões anteriores.
+const format = 1;
+const stamp = (d: Date) =>
+  [d.getFullYear(), d.getMonth() + 1, d.getDate()]
+    .map((n) => String(n).padStart(2, "0"))
+    .join("-");
+export const backupName = (d: Date) => "veste-backup-" + stamp(d) + ".json";
+export const pack = (data: Data, now: Date) =>
+  JSON.stringify({ app: "veste", format, created: now.getTime(), data });
+
+// Mensagens próprias para mostrar à pessoa.
+export class BackupError extends Error {}
+type Loose = Record<string, unknown>;
+const isObject = (x: unknown): x is Loose =>
+  typeof x === "object" && x !== null && !Array.isArray(x);
+const isText = (x: unknown): x is string => typeof x === "string";
+const isIndex = (x: unknown, size: number) =>
+  Number.isInteger(x) && (x as number) >= 0 && (x as number) < size;
+const isItem = (x: unknown) =>
+  isObject(x) &&
+  isText(x.id) &&
+  x.id !== "" &&
+  isText(x.name) &&
+  isText(x.color) &&
+  isIndex(x.category, categories.length) &&
+  isIndex(x.status, statuses.length) &&
+  isIndex(x.style, styles.length) &&
+  isIndex(x.warm, 3) &&
+  isIndex(x.formal, 3) &&
+  typeof x.rain === "boolean" &&
+  typeof x.liked === "boolean" &&
+  isText(x.photo) &&
+  /^($|data:image\/(jpeg|png);base64,)/.test(x.photo);
+const isContext = (x: Loose) =>
+  Object.entries(initial).every(([k, v]) => typeof x[k] === typeof v) &&
+  isIndex(x.event, events.length) &&
+  isIndex(x.style, styles.length) &&
+  (x.high === undefined || Number.isFinite(x.high));
+const isRecord = (x: unknown) =>
+  isObject(x) &&
+  Array.isArray(x.ids) &&
+  x.ids.length > 0 &&
+  x.ids.every(isText) &&
+  isText(x.date) &&
+  /^\d\d\/\d\d\/\d{4}$/.test(x.date) &&
+  ["use", "fav", "no", "plan"].includes(x.action as string);
+
+export function unpack(text: string): { data: Data; created: number } {
+  let file: unknown;
+  try {
+    file = JSON.parse(text);
+  } catch {
+    throw new BackupError("Este arquivo está incompleto ou não é um backup.");
+  }
+  if (!isObject(file) || file.app !== "veste" || !isObject(file.data))
+    throw new BackupError("Este arquivo não é um backup do Veste.");
+  if (!Number.isInteger(file.format) || (file.format as number) > format)
+    throw new BackupError(
+      "Este backup foi feito em uma versão mais nova do Veste. Atualize o app.",
+    );
+  const raw: Loose = { ...clean, ...file.data };
+  const ctx = { ...initial, ...(isObject(raw.ctx) ? raw.ctx : {}) };
+  const items = raw.items as Item[],
+    history = raw.history as RecordLook[];
+  if (
+    !isText(raw.name) ||
+    !raw.name.trim() ||
+    !Number.isFinite(raw.updated) ||
+    !isContext(ctx) ||
+    !Array.isArray(items) ||
+    !items.every(isItem) ||
+    new Set(items.map((x) => x.id)).size !== items.length ||
+    !Array.isArray(history) ||
+    !history.every(isRecord)
+  )
+    throw new BackupError("Este backup está danificado e não foi usado.");
+  const ids = new Set(items.map((x) => x.id));
+  const created = Number.isFinite(file.created) ? (file.created as number) : 0;
+  return {
+    created,
+    data: {
+      ...(raw as Data),
+      backup: created,
+      ctx: ids.has(ctx.lock) ? ctx : { ...ctx, lock: "" },
+      // Um registro só faz sentido com todas as suas peças.
+      history: history.filter((r) => r.ids.every((id) => ids.has(id))),
+    },
+  };
+}

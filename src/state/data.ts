@@ -1,4 +1,4 @@
 import storage from "./storage";
 import { createStore } from "./store";
 export { clean, type Data } from "./store";
-export const { read, save } = createStore(storage);
+export const { read, save, restore } = createStore(storage);

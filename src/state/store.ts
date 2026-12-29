@@ -10,6 +10,8 @@ export type Data = {
   ctx: Context;
   history: RecordLook[];
   updated: number;
+  // Instante do último backup feito neste aparelho.
+  backup: number;
 };
 export type Storage = {
   getItem(key: string): Promise<string | null>;
@@ -22,9 +24,15 @@ export const clean: Data = {
   ctx: initial,
   history: [],
   updated: 0,
+  backup: 0,
 };
 const key = "veste-v1";
 const photoKey = (id: string) => "photo:" + id;
+// Metadados sem as fotos, com a lista do que ainda precisa sair do disco.
+const text = (data: Data, trash: string[]) =>
+  JSON.stringify(trash.length ? { ...data, trash } : data, (k, v) =>
+    k === "photo" ? undefined : v,
+  );
 export function createStore(storage: Storage) {
   // Fotos de peças já excluídas que ainda precisam sair do disco. A lista vai
   // junto dos dados para que uma exclusão interrompida termine depois.
@@ -41,8 +49,10 @@ export function createStore(storage: Storage) {
   async function read(): Promise<Data> {
     const raw = await storage.getItem(key);
     if (!raw) return clean;
-    const { trash: old = [], ...data }: Data & { trash?: string[] } =
-      JSON.parse(raw);
+    const { trash: old = [], ...data }: Data & { trash?: string[] } = {
+      ...clean,
+      ...JSON.parse(raw),
+    };
     // Sem a foto, a peça abre com photo "" e pode ser fotografada de novo.
     for (const x of data.items)
       x.photo = (await storage.getItem(photoKey(x.id)).catch(() => null)) ?? "";
@@ -59,13 +69,7 @@ export function createStore(storage: Storage) {
       added && (await storage.getItem(photoKey(added.id)).catch(() => null));
     try {
       if (added) await storage.setItem(photoKey(added.id), added.photo);
-      await storage.setItem(
-        key,
-        JSON.stringify(
-          waiting.length ? { ...next, trash: waiting } : next,
-          (k, v) => (k === "photo" ? undefined : v),
-        ),
-      );
+      await storage.setItem(key, text(next, waiting));
     } catch (error) {
       // Os dados antigos continuam valendo. Desfazer só a foto.
       if (added)
@@ -80,11 +84,56 @@ export function createStore(storage: Storage) {
     waiting.forEach((id) => trash.add(id));
     await sweep();
   }
-  let pending: Promise<void> = Promise.resolve();
+  // Troca tudo por um backup. As fotos novas entram com IDs livres e já
+  // marcadas para exclusão. Só a gravação final as confirma e passa a marcar
+  // as antigas. Interromper em qualquer ponto preserva um dos dois armários.
+  async function replace(next: Data) {
+    const raw = await storage.getItem(key);
+    const current: Data = { ...clean, ...(raw ? JSON.parse(raw) : {}) };
+    const old = new Set(current.items.map((x) => x.id)),
+      used = new Set([...old, ...trash, ...next.items.map((x) => x.id)]),
+      renamed = new Map<string, string>();
+    for (const { id } of next.items)
+      if (old.has(id) || trash.has(id)) {
+        let n = 2;
+        while (used.has(id + "-" + n)) n++;
+        used.add(id + "-" + n);
+        renamed.set(id, id + "-" + n);
+      }
+    const to = (id: string) => renamed.get(id) ?? id;
+    const data: Data = {
+      ...next,
+      items: next.items.map((x) => ({ ...x, id: to(x.id) })),
+      history: next.history.map((r) => ({ ...r, ids: r.ids.map(to) })),
+      ctx: { ...next.ctx, lock: to(next.ctx.lock) },
+    };
+    const before = [...trash],
+      added = data.items.filter((x) => x.photo);
+    try {
+      added.forEach((x) => trash.add(x.id));
+      await storage.setItem(key, text(current, [...trash]));
+      for (const x of added) await storage.setItem(photoKey(x.id), x.photo);
+      await storage.setItem(key, text(data, [...before, ...old]));
+    } catch (error) {
+      await sweep();
+      throw error;
+    }
+    trash.clear();
+    [...before, ...old].forEach((id) => trash.add(id));
+    await sweep();
+    return data;
+  }
+  let pending: Promise<unknown> = Promise.resolve();
   // Só conclui depois de gravar. Se rejeitar, o disco segue no estado anterior.
   function save(next: Data, added?: Item, removed?: string[]) {
-    pending = pending.catch(() => {}).then(() => write(next, added, removed));
-    return pending;
+    const job = pending.catch(() => {}).then(() => write(next, added, removed));
+    pending = job;
+    return job;
   }
-  return { read, save };
+  function restore(next: Data) {
+    const job = pending.catch(() => {}).then(() => replace(next));
+    pending = job;
+    return job;
+  }
+  return { read, save, restore };
 }
