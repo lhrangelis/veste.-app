@@ -37,6 +37,9 @@ import {
   events,
   rank,
   key,
+  peak,
+  blocker,
+  traits,
   normalized,
   type Item,
   type Context,
@@ -63,7 +66,7 @@ function today() {
 }
 const hour = (h: number) => String(h).padStart(2, "0") + "h";
 const fresh = (c: Context) =>
-  [c.start, c.end, c.temp, c.low, c.rain].map(String);
+  [c.start, c.end, c.temp, c.low, c.rain, peak(c)].map(String);
 export default function Home() {
   const [fonts, fontError] = useFonts({
     Display: DMSerifDisplay_400Regular,
@@ -89,6 +92,7 @@ export default function Home() {
   const saving = useRef(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const { ctx, items, history } = db;
+  const blocked = blocker(ctx.avoid);
   function go(n: number) {
     setPage(n);
     ask(false);
@@ -260,8 +264,7 @@ export default function Home() {
         category: guess?.category ?? -1,
         color: guess?.color || "",
         style: ctx.style,
-        warm: guess?.category === 2 ? 2 : 1,
-        formal: 0,
+        ...traits(guess?.name || "", guess?.category ?? -1),
         status: 0,
         rain: false,
         liked: false,
@@ -271,7 +274,7 @@ export default function Home() {
         guess
           ? guess.category < 0
             ? "Fiquei em dúvida sobre a peça. Escolha a categoria e o nome abaixo."
-            : "Sugestão da IA local. Revise a categoria e a cor."
+            : "Sugestão da IA local. Revise categoria, cor, aquecimento e formalidade."
           : "Não consegui separar a peça do fundo. Preencha os dados abaixo.",
       );
     } catch {
@@ -292,6 +295,19 @@ export default function Home() {
   // Uma foto nova, inclusive de peça já cadastrada, precisa ir para o disco.
   const newPhoto = (x: Item) =>
     items.find((i) => i.id === x.id)?.photo === x.photo ? undefined : x;
+  // Em peça nova, aquecimento e formalidade acompanham o nome e a categoria
+  // enquanto a pessoa não escolher outro valor. Peça já salva não muda sozinha.
+  function describe(change: { name?: string; category?: number }) {
+    if (!draft) return;
+    const next = { ...draft, ...change };
+    if (!items.some((x) => x.id === draft.id)) {
+      const before = traits(draft.name, draft.category),
+        after = traits(next.name, next.category);
+      if (draft.warm === before.warm) next.warm = after.warm;
+      if (draft.formal === before.formal) next.formal = after.formal;
+    }
+    edit(next);
+  }
   async function saveItem(again: boolean) {
     if (!draft) return;
     if (!draft.name.trim() || draft.category < 0) {
@@ -333,8 +349,14 @@ export default function Home() {
   function update(p: Partial<Context>) {
     setC({ ...c, ...p });
   }
+  function setNum(i: number, v: string) {
+    // Digitada à mão, a máxima acompanha a saída até receber valor próprio.
+    const tied = i === 2 && nums[5] === nums[2];
+    setNums(nums.map((s, j) => (j === i || (tied && j === 5) ? v : s)));
+    update({ source: "Manual" });
+  }
   async function applyWeather(online: boolean) {
-    const [start, end, temp, low, rain] = nums.map(Number);
+    const [start, end, temp, low, rain, high] = nums.map(Number);
     if (
       nums.slice(0, 2).some((v) => !v.trim()) ||
       ![start, end].every((n) => Number.isInteger(n) && n >= 0 && n <= 23)
@@ -342,7 +364,7 @@ export default function Home() {
       note("Use horas inteiras de 0 a 23.");
       return;
     }
-    const next = { ...c, start, end, temp, low, rain };
+    const next = { ...c, start, end, temp, low, rain, high };
     if (online) {
       setBusy("Consultando a previsão…");
       try {
@@ -360,14 +382,17 @@ export default function Home() {
     } else {
       if (
         nums.some((x) => !x.trim()) ||
-        ![temp, low, rain].every(Number.isFinite) ||
-        Math.min(temp, low) < -60 ||
-        Math.max(temp, low) > 60 ||
+        ![temp, low, high, rain].every(Number.isFinite) ||
+        low < -60 ||
+        high > 60 ||
         rain < 0 ||
         rain > 100 ||
-        low > temp
+        low > temp ||
+        temp > high
       ) {
-        note("Confira as temperaturas, a mínima e a chuva entre 0 e 100%.");
+        note(
+          "Confira os valores: mínima até a saída, saída até a máxima e chuva entre 0 e 100%.",
+        );
         return;
       }
       if (!(await persist({ ctx: next, updated: Date.now() }))) return;
@@ -477,6 +502,7 @@ export default function Home() {
                 />
                 <Text style={s.label}>
                   {ctx.temp}° · mín. {ctx.low}°
+                  {peak(ctx) > ctx.temp ? " · máx. " + peak(ctx) + "°" : ""}
                 </Text>
                 <Text style={s.body}>{events[ctx.event]}</Text>
                 <Feather name="edit-2" size={16} color={green} />
@@ -717,7 +743,7 @@ export default function Home() {
               <Field
                 label="Nome"
                 value={draft.name}
-                set={(name) => edit({ ...draft, name })}
+                set={(name) => describe({ name })}
               />
               <Field
                 label="Cor predominante"
@@ -728,7 +754,7 @@ export default function Home() {
                 label="Categoria"
                 values={categories}
                 value={draft.category}
-                set={(category) => edit({ ...draft, category })}
+                set={(category) => describe({ category })}
               />
               <Choices
                 label="Situação"
@@ -848,10 +874,7 @@ export default function Home() {
                     label={l}
                     number
                     value={nums[i]}
-                    set={(v) => {
-                      setNums(nums.map((s, j) => (i === j ? v : s)));
-                      update({ source: "Manual" });
-                    }}
+                    set={(v) => setNum(i, v)}
                   />
                 ))}
               </View>
@@ -865,19 +888,22 @@ export default function Home() {
                 preencher à mão.
               </Text>
               <View style={s.row}>
-                {["Saída °C", "Mínima °C", "Chuva %"].map((l, i) => (
+                {["Saída °C", "Mínima °C", "Máxima °C"].map((l, i) => (
                   <Field
                     key={l}
                     label={l}
                     number
-                    value={nums[i + 2]}
-                    set={(v) => {
-                      setNums(nums.map((s, j) => (i + 2 === j ? v : s)));
-                      update({ source: "Manual" });
-                    }}
+                    value={nums[[2, 3, 5][i]]}
+                    set={(v) => setNum([2, 3, 5][i], v)}
                   />
                 ))}
               </View>
+              <Field
+                label="Chuva %"
+                number
+                value={nums[4]}
+                set={(v) => setNum(4, v)}
+              />
               <Btn
                 text="Ver combinações"
                 kind="primary"
@@ -986,15 +1012,7 @@ export default function Home() {
                             !x.status &&
                             x.category === p.category &&
                             x.id !== p.id &&
-                            !ctx.avoid
-                              .split(",")
-                              .some(
-                                (b) =>
-                                  normalized(b) &&
-                                  normalized(x.name + " " + x.color).includes(
-                                    normalized(b),
-                                  ),
-                              ),
+                            !blocked(x),
                         )
                         .map((x) => (
                           <Btn
@@ -1044,19 +1062,7 @@ export default function Home() {
                 const outfit = r.ids.map((id) =>
                   items.find((x) => x.id === id)!,
                 );
-                const ok = outfit.every(
-                  (x) =>
-                    !x.status &&
-                    !ctx.avoid
-                      .split(",")
-                      .some(
-                        (b) =>
-                          normalized(b) &&
-                          normalized(x.name + " " + x.color).includes(
-                            normalized(b),
-                          ),
-                      ),
-                );
+                const ok = outfit.every((x) => !x.status && !blocked(x));
                 return (
                   <View key={i} style={s.box}>
                     <Text style={s.meta}>

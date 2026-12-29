@@ -1,3 +1,5 @@
+import { blocker, guide, normalized } from "./rules.ts";
+export { blocker, normalized, traits } from "./rules.ts";
 export const categories = [
   "Parte de cima",
   "Parte de baixo",
@@ -35,7 +37,7 @@ export const events = [
   "Jantar",
   "Evento formal",
 ];
-const formalities = [0, 1, 0, 1, 0, 1, 1, 2, 0, 0, 0, 0, 1, 2];
+const levels = ["descontraído", "arrumado", "formal"];
 export type Item = {
   id: string;
   name: string;
@@ -55,6 +57,8 @@ export type Context = {
   end: number;
   temp: number;
   low: number;
+  // Máxima entre a saída e a volta. Ausente em dados anteriores à 0.1.2.
+  high?: number;
   rain: number;
   source: string;
   event: number;
@@ -87,24 +91,14 @@ export const initial: Context = {
   formal: 0,
 };
 export const key = (ids: string[]) => [...ids].sort().join("|");
-export const normalized = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
+export const peak = (c: Context) => Math.max(c.temp, c.high ?? c.temp);
 export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
-  const blocked = normalized(ctx.avoid)
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-  const available = items.filter(
-    (x) =>
-      x.status === 0 &&
-      !blocked.some((s) => normalized(x.name + " " + x.color).includes(s)),
-  );
+  const blocked = blocker(ctx.avoid),
+    occasion = guide(ctx.event);
+  const available = items.filter((x) => x.status === 0 && !blocked(x));
   const cold = Math.min(ctx.temp, ctx.low) + ctx.comfort * 4;
-  const goal = Math.max(0, Math.min(2, formalities[ctx.event] + ctx.formal));
+  const hot = peak(ctx) + ctx.comfort * 4 >= 24;
+  const goal = Math.max(0, Math.min(2, occasion.formal + ctx.formal));
   const uses = history.filter((r) => r.action === "use").slice(0, 7);
   const rejected = new Set(
     history
@@ -122,20 +116,15 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
     };
   function quality(x: Item) {
     const target =
-      x.category === 2
-        ? cold < 12
-          ? 2
-          : 1
-        : ctx.temp + ctx.comfort * 4 >= 24
-          ? 0
-          : cold < 13
-            ? 2
-            : 1;
+      x.category === 2 ? (cold < 12 ? 2 : 1) : hot ? 0 : cold < 13 ? 2 : 1;
     return (
       10 -
       3 * Math.abs(goal - x.formal) -
       2 * Math.abs(x.warm - target) +
       (x.style === ctx.style ? 4 : 0) +
+      (occasion.styles.includes(x.style) ? 2 : 0) +
+      (occasion.good(x.name) ? 3 : 0) -
+      (occasion.bad(x.name) ? 5 : 0) +
       (x.liked ? 2 : 0) +
       (ctx.color && normalized(x.color) === normalized(ctx.color) ? 3 : 0) +
       (ctx.rain >= 50 && x.rain ? 5 : 0) -
@@ -166,7 +155,11 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
     (cold < 19 || (ctx.rain >= 50 && jackets[0]?.rain) ? jackets[0] : null);
   const extra =
     extras.find((x) => x.id === ctx.lock) ??
-    extras.find((x) => x.liked || x.style === ctx.style);
+    extras.find(
+      (x) =>
+        (x.liked || x.style === ctx.style || occasion.good(x.name)) &&
+        !occasion.bad(x.name),
+    );
   const options = bases
     .flatMap((base) =>
       shoes.map((shoe) => {
@@ -189,16 +182,27 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
           Math.max(0, colors.size - 2) * 2 +
           (favorites.some((r) => key(r.ids) === key(ids)) ? 2 : 0) -
           (uses.some((r) => key(r.ids) === key(ids)) ? 4 : 0);
+        const casual = pieces.filter(
+          (x) => x.category !== 5 && x.formal < goal,
+        );
         const reason = [
-          events[ctx.event] +
-            " · " +
-            ["descontraído", "arrumado", "formal"][goal] +
-            ".",
+          casual.length
+            ? events[ctx.event] +
+              " pede um visual " +
+              levels[goal] +
+              ". Peças mais casuais que o ideal: " +
+              casual.map((x) => x.name).join(", ") +
+              "."
+            : events[ctx.event] + " · " + levels[goal] + ".",
           cold < 19
             ? layer
               ? "Leve " + layer.name + " para o período mais frio."
               : "Pode esfriar. Falta uma camada disponível."
-            : "Priorizei o conforto térmico.",
+            : hot
+              ? ""
+              : "Priorizei o conforto térmico.",
+          hot && peak(ctx) >= 24 ? "Pode chegar a " + peak(ctx) + "°." : "",
+          hot && base.every((x) => !x.warm) ? "Escolhi peças leves." : "",
           ctx.rain >= 50
             ? shoe.rain
               ? "Calçado resistente à chuva."
@@ -207,7 +211,9 @@ export function rank(items: Item[], ctx: Context, history: RecordLook[]) {
           pieces.some((x) => x.style === ctx.style)
             ? "Inclui seu estilo " + styles[ctx.style].toLowerCase() + "."
             : "",
-        ].join(" ");
+        ]
+          .filter(Boolean)
+          .join(" ");
         return {
           ids,
           pieces,

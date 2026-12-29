@@ -25,6 +25,7 @@ export function interval(data: any, start: number, end: number) {
   return {
     temp: Math.round(temps[0]),
     low: Math.round(Math.min(...temps)),
+    high: Math.round(Math.max(...temps)),
     rain: Math.max(...rain),
     source:
       "Open-Meteo · " +
