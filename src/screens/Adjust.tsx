@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text } from "react-native";
 import { useTheme, Btn, Flat } from "../ui";
-import { categories, type Item } from "../domain/looks";
+import { called, categories, type Item } from "../domain/looks";
 import { exclude, include, optional, slots } from "../domain/adjust";
 
 export function Adjust({
@@ -59,7 +59,7 @@ export function Adjust({
                   <Btn
                     key={x.id}
                     icon={piece ? "repeat" : "plus"}
-                    text={x.name + " " + x.color}
+                    text={called(x)}
                     on={() => change(include(pieces, x))}
                   />
                 ))}

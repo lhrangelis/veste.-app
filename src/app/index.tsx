@@ -39,6 +39,8 @@ import {
   styles,
   events,
   rank,
+  combine,
+  called,
   key,
   feelToday,
   peak,
@@ -288,6 +290,17 @@ export default function Home() {
     ? custom
     : (planned ?? look?.pieces ?? []);
   const ids = pieces.map((x) => x.id);
+  // Favoritar ou registrar o uso não muda o look. Se ele continua entre as
+  // sugestões, mantém o lugar e o motivo.
+  const place = looks.findIndex((x) => key(x.ids) === key(ids));
+  const reason = useMemo(
+    () =>
+      looks[place]?.reason ??
+      combine(items, { ...ctx, feel, locks: [] }, history).options.find(
+        (x) => key(x.ids) === key(ids),
+      )?.reason,
+    [looks, place, items, ctx, feel, history, key(ids)], // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const onPlan = !!planned && key(ids) === key(planned.map((x) => x.id));
   const favorite = history.some(
     (r) => r.action === "fav" && key(r.ids) === key(ids),
@@ -850,9 +863,9 @@ export default function Home() {
                           <Text style={s.meta}>
                             {onPlan
                               ? "Planejado para hoje"
-                              : custom
+                              : place < 0
                                 ? "Sua seleção"
-                                : (index % looks.length) +
+                                : place +
                                   1 +
                                   " de " +
                                   looks.length +
@@ -870,11 +883,7 @@ export default function Home() {
                         />
                       </View>
                       <Text style={s.body}>
-                        {custom || onPlan
-                          ? pieces
-                              .map((x) => x.name + " " + x.color)
-                              .join(" · ")
-                          : look?.reason}
+                        {(!onPlan && reason) || pieces.map(called).join(" · ")}
                       </Text>
                       <View style={s.wrap}>
                         <Btn
@@ -917,7 +926,10 @@ export default function Home() {
                           kind="primary"
                           icon="arrow-right"
                           on={() => {
-                            select((index + 1) % looks.length);
+                            select(
+                              (Math.max(0, place < 0 ? index : place) + 1) %
+                                looks.length,
+                            );
                             swap(null);
                             go(0);
                           }}

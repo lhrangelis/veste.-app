@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as engine from "../src/domain/looks.ts";
 import { interval } from "../src/backend/weather.ts";
-const { rank, initial, events, categories } = engine;
+const { rank, initial, events, categories, called, key } = engine;
 const item = (name, category, other = {}) => ({
   id: name,
   name,
@@ -185,4 +185,24 @@ test("no frio, a calça vem antes da bermuda", () => {
   ];
   assert.ok(first(stock, { temp: 10, low: 8 }).includes("Calça"));
   assert.ok(first(stock, { temp: 30, low: 26 }).includes("Bermuda"));
+});
+test("a cor não se repete quando já está no nome", () => {
+  const say = (name, color) => called({ name, color });
+  assert.equal(say("Camiseta preta", "Preto"), "Camiseta preta");
+  assert.equal(say("Tênis brancos", "Branco"), "Tênis brancos");
+  assert.equal(say("Camiseta", "Preto"), "Camiseta Preto");
+  assert.equal(say("Blazer", ""), "Blazer");
+  assert.equal(say("Calça pretinha", "Preto"), "Calça pretinha Preto");
+});
+test("favoritar mantém o look entre as sugestões, com o mesmo motivo", () => {
+  const stock = ["Camiseta", "Camisa", "Regata"]
+    .map((n) => added(n, 0))
+    .concat(added("Calça", 1), added("Bermuda", 1), added("Tênis", 4));
+  const before = rank(stock, initial, []).looks;
+  for (const look of before) {
+    const fav = [{ action: "fav", ids: look.ids, date: "29/12/2026" }];
+    const after = rank(stock, initial, fav).looks;
+    const same = after.find((x) => key(x.ids) === key(look.ids));
+    assert.equal(same?.reason, look.reason);
+  }
 });

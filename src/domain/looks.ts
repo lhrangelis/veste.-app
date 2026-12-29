@@ -1,4 +1,4 @@
-import { blocker, guide, normalized } from "./rules.ts";
+import { blocker, guide, matcher, normalized } from "./rules.ts";
 export { blocker, normalized, traits } from "./rules.ts";
 export const categories = [
   "Parte de cima",
@@ -101,6 +101,11 @@ export function readContext(saved: Partial<Context> & { lock?: string }) {
   const { lock, ...ctx } = saved;
   return { ...initial, ...ctx, locks: ctx.locks ?? (lock ? [lock] : []) };
 }
+// Nome com a cor, sem repetir a cor que já está no nome.
+export const called = (x: Pick<Item, "name" | "color">) =>
+  !x.color.trim() || matcher([x.color])(x.name)
+    ? x.name
+    : x.name + " " + x.color;
 export const key = (ids: string[]) => [...ids].sort().join("|");
 export const feelToday = (c: Context, day: string) =>
   c.feelDay === day ? c.feel : 0;
