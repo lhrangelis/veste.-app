@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## 0.5.0 · 28/12/2026 · Ajuste completo do look
+
+[Detalhes e decisões](docs/historico/v0.5.0.md) e [capturas](docs/telas/v0.5.0). Sem teste em aparelho Android.
+
+- **Ajustar peças** inclui e retira camada e acessório, mesmo quando a sugestão veio sem eles.
+- Dá para **fixar várias peças**, uma por lugar no look. As sugestões seguintes respeitam todas.
+- As peças fixadas aparecem no Início e em Montar look, com um toque para soltar.
+- Peça única e parte de cima ou de baixo não ficam fixadas juntas. Vale a última escolha.
+- A fixação única das versões anteriores é convertida na abertura, também em backups antigos.
+- 61 testes, sendo 7 do ajuste.
+
 ## 0.4.0 · 28/12/2026 · Look planejado no Início
 
 [Detalhes e decisões](docs/historico/v0.4.0.md) e [capturas](docs/telas/v0.4.0). Sem teste em aparelho Android.
