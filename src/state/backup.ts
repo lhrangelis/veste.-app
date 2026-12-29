@@ -44,6 +44,8 @@ const isItem = (x: unknown) =>
   isIndex(x.formal, 3) &&
   typeof x.rain === "boolean" &&
   typeof x.liked === "boolean" &&
+  (x.price === undefined ||
+    (Number.isFinite(x.price) && (x.price as number) >= 0)) &&
   isText(x.photo) &&
   /^($|data:image\/(jpeg|png|webp);base64,)/.test(x.photo);
 const isContext = (x: Loose) =>

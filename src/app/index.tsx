@@ -72,7 +72,8 @@ import { without } from "../domain/trip";
 import { PlanNotice } from "../screens/PlanNotice";
 import { briefly, count, placed, some } from "../domain/text";
 import { expired, savedAt } from "../domain/validity";
-import { degrees } from "../domain/number";
+import { degrees, price, typed } from "../domain/number";
+import { Stats } from "../screens/Stats";
 import { isDark, modes } from "../domain/palette";
 import { version } from "../../package.json";
 import { analyze } from "../backend/photo";
@@ -127,6 +128,8 @@ export default function Home() {
     );
     return () => clearTimeout(timer);
   }, [notice]);
+  // Preço como foi digitado. A peça guarda só o número.
+  const [cost, setCost] = useState("");
   const [photoPair, pair] = useState<string[]>([]);
   // Cidades com o mesmo nome, à espera da escolha.
   const [towns, setTowns] = useState<string[]>([]);
@@ -279,7 +282,10 @@ export default function Home() {
         setExit(1);
         return true;
       }
-      setPage(page === 5 || page === 6 ? 1 : page === 9 ? 3 : 0);
+      setPage(
+        page === 5 || page === 6 ? 1 : page === 9 ? 3 : page === 10 ? 4 : 0,
+      );
+      scroll.current?.scrollTo({ y: 0, animated: false });
       ask(false);
       note("");
       return true;
@@ -296,6 +302,7 @@ export default function Home() {
     ];
     return () => subs.forEach((x) => x.remove());
   }, []);
+  const dayDate = useMemo(() => toDate(day)!, [day]);
   const feel = feelToday(ctx, day);
   const { looks, message } = useMemo(
     () => rank(items, { ...ctx, feel }, history, toDate(day)!),
@@ -558,6 +565,7 @@ export default function Home() {
       setBusy("Analisando no aparelho…");
       const { photo, guess, cut } = await analyze(result.assets[0]);
       pair(cut ? [photo, cut] : []);
+      setCost(typed(target?.price));
       if (target) {
         edit({ ...target, photo: cut || photo });
         go(6);
@@ -599,6 +607,12 @@ export default function Home() {
         })
         .catch(() => note("Selecione novamente a foto."));
   }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  function openPiece(x: Item) {
+    pair([]);
+    edit(x);
+    setCost(typed(x.price));
+    go(6);
+  }
   // Uma foto nova, inclusive de peça já cadastrada, precisa ir para o disco.
   const newPhoto = (x: Item) =>
     items.find((i) => i.id === x.id)?.photo === x.photo ? undefined : x;
@@ -620,6 +634,10 @@ export default function Home() {
     if (!draft.name.trim() || draft.category < 0) {
       note("Informe nome e categoria.");
       scroll.current?.scrollTo({ y: 0 });
+      return;
+    }
+    if (Number.isNaN(draft.price)) {
+      note("Confira o preço. Use, por exemplo, 129,90.");
       return;
     }
     const exists = items.some((x) => x.id === draft.id);
@@ -827,7 +845,7 @@ export default function Home() {
   });
   const washing = items.filter((x) => x.status === dirty);
   const used = items.filter((x) => worn.includes(x.id) && !x.status);
-  const active = [0, 1, 2, 3, 4, 1, 1, 0, 0, 3][page];
+  const active = [0, 1, 2, 3, 4, 1, 1, 0, 0, 3, 4][page];
   return (
     <Theme.Provider value={theme}>
       {/* Em telas largas, as laterais seguem o tema. */}
@@ -1196,9 +1214,7 @@ export default function Home() {
                         key={x.id}
                         style={s.card}
                         onPress={() => {
-                          pair([]);
-                          edit(x);
-                          go(6);
+                          openPiece(x);
                         }}
                       >
                         <Photo piece={x} style={s.photo} />
@@ -1335,6 +1351,16 @@ export default function Home() {
                     value={draft.warm}
                     set={(warm) => edit({ ...draft, warm })}
                   />
+                  <Field
+                    label="Preço em R$ (opcional)"
+                    number
+                    value={cost}
+                    set={(text) => {
+                      setCost(text);
+                      edit({ ...draft, price: price(text) });
+                    }}
+                    placeholder="Ex. 129,90"
+                  />
                   <View style={s.wrap}>
                     <Btn
                       text="Resiste à chuva"
@@ -1364,7 +1390,8 @@ export default function Home() {
                         <Btn
                           text="Quero usar esta peça"
                           on={async () => {
-                            if (!draft.name.trim()) return;
+                            if (!draft.name.trim() || Number.isNaN(draft.price))
+                              return;
                             const next = items.map((x) =>
                               x.id === draft.id ? draft : x,
                             );
@@ -1504,6 +1531,13 @@ export default function Home() {
                         some(usedIds(history, items).length, "usada", "usadas")
                       : "Crie seu perfil neste aparelho. As fotos ficam aqui. Para consultar o clima, só a cidade é enviada ao Open-Meteo."}
                   </Text>
+                  {!!db.name && items.length > 0 && (
+                    <Btn
+                      text="Ver estatísticas"
+                      icon="bar-chart-2"
+                      on={() => go(10)}
+                    />
+                  )}
                   <Field
                     label="Como quer ser chamado?"
                     value={name}
@@ -1610,6 +1644,18 @@ export default function Home() {
                     kind="link"
                     on={() => go(3)}
                   />
+                </>
+              )}
+              {page === 10 && (
+                <>
+                  {top("Estatísticas", "Meu perfil")}
+                  <Stats
+                    items={items}
+                    history={history}
+                    now={dayDate}
+                    open={openPiece}
+                  />
+                  <Btn text="Voltar ao perfil" kind="link" on={() => go(4)} />
                 </>
               )}
               {page === 7 && (

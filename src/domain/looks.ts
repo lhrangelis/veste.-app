@@ -52,6 +52,8 @@ export type Item = {
   rain: boolean;
   liked: boolean;
   photo: string;
+  // Em reais. Opcional, só para o custo por uso.
+  price?: number;
 };
 export type Context = {
   city: string;
