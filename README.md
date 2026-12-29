@@ -1,24 +1,22 @@
-# Veste. · Android 0.1.2
+# Veste. · Android 0.2.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
-[**Retomar o projeto · contexto e pendências**](CONTEXTO.md) · [Documentação](docs/README.md) · [Versões](CHANGELOG.md) · [Teste Android](docs/qa/android.md) · [Todas as telas](docs/telas/v0.1.2)
+[**Retomar o projeto · contexto e pendências**](CONTEXTO.md) · [Documentação](docs/README.md) · [Versões](CHANGELOG.md) · [Teste Android](docs/qa/android.md) · [Todas as telas](docs/telas)
 
 <img src="docs/telas/v0.1.2/04-inicio.png" alt="Look do Dia" width="30%"> <img src="docs/telas/v0.1.2/05-armario.png" alt="Guarda-roupa" width="30%"> <img src="docs/telas/v0.1.2/06-contexto.png" alt="Ocasião" width="30%">
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.1.2
+## Novidades da 0.2.0
 
-- **O dia inteiro conta.** A máxima entre a saída e a volta entra na escolha. Uma manhã fria com tarde quente pede peças leves e uma camada.
-- **Ocasiões com regras próprias.** Academia, Praia e Barzinho deixam de receber a mesma lista.
-- **Motivo honesto.** O app avisa quando as peças são mais casuais do que a ocasião pede.
-- **“Nunca sugerir” preciso.** “Lã” não bloqueia mais blazer nem laranja.
-- **Cadastro mais rápido.** Aquecimento e formalidade já vêm sugeridos pelo tipo de peça.
+- **Backup em arquivo.** Peças, fotos, preferências e histórico em um arquivo que você guarda onde quiser.
+- **Restauração segura.** Mostra o que será substituído e mantém o armário atual se algo falhar.
+- **Mudança de instalação.** Leve o armário do Expo Go para outro aparelho ou para um futuro APK.
 
-<img src="docs/telas/v0.1.2/13-maxima-do-dia.png" alt="Máxima do dia na tela de clima" width="30%"> <img src="docs/telas/v0.1.2/14-aviso-de-formalidade.png" alt="Aviso de peças casuais para um casamento" width="30%">
+<img src="docs/telas/v0.2.0/15-backup.png" alt="Backup no perfil" width="30%"> <img src="docs/telas/v0.2.0/16-restaurar.png" alt="Confirmação antes de restaurar" width="30%">
 
-A 0.1.1 trouxe armário mais seguro e reconhecimento melhor. [Veja o histórico](docs/historico/v0.1.1.md).
+As versões anteriores estão no [histórico](CHANGELOG.md).
 
 Medições e limites em [QA](docs/qa/android.md). Lista completa em [Versões](CHANGELOG.md).
 
@@ -40,7 +38,7 @@ Conecte computador e celular à mesma rede de confiança. No Expo Go, leia o QR 
 
 ## Limites
 
-O classificador por silhueta tem onze classes, uma delas (bermuda) treinada só com simulações. Quando fica em dúvida, pede a categoria. Ainda pode confundir peças dobradas, fotos com pessoas ou fundos irregulares. Cores e remoção de fundo usam processamento de pixels. O ranking é baseado em regras. Os dados ficam no dispositivo, sem cópia remota. A consulta meteorológica é manual e a última previsão salva pode ficar desatualizada.
+O classificador por silhueta tem onze classes, uma delas (bermuda) treinada só com simulações. Quando fica em dúvida, pede a categoria. Ainda pode confundir peças dobradas, fotos com pessoas ou fundos irregulares. Cores e remoção de fundo usam processamento de pixels. O ranking é baseado em regras. Os dados ficam no dispositivo, sem cópia remota. O backup é manual e o arquivo não tem senha. A consulta meteorológica é manual e a última previsão salva pode ficar desatualizada.
 
 ## Desenvolvimento
 

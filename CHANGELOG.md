@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## 0.2.0 · 28/12/2026 · Backup e restauração
+
+[Detalhes e decisões](docs/historico/v0.2.0.md) e [capturas](docs/telas/v0.2.0). Sem teste em aparelho Android.
+
+- **Perfil › Backup** gera um arquivo com peças, fotos, preferências e histórico. No Android, salva em uma pasta escolhida ou envia para outro app. No navegador, baixa.
+- **Restaurar de um arquivo** mostra o conteúdo antes de substituir o armário. Em uma instalação nova, a tela de boas-vindas oferece “Já tenho um backup”.
+- Uma restauração interrompida ou sem espaço mantém o armário atual inteiro e não deixa fotos soltas.
+- Arquivos cortados, de outro app ou de uma versão mais nova são recusados com uma explicação.
+- O perfil mostra a data do último backup.
+- 44 testes, sendo 7 de backup. Dados anteriores continuam válidos, sem migração.
+
 ## 0.1.2 · 28/12/2026 · Sugestões mais certas
 
 Cinco falhas do motor de looks e da previsão. Ainda sem teste em aparelho Android. [Detalhes e decisões](docs/historico/v0.1.2.md) e [capturas](docs/telas/v0.1.2).

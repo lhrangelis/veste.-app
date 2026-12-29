@@ -1,4 +1,4 @@
-# QA • Veste. 0.1.2
+# QA • Veste. 0.2.0
 
 ## Executado no computador
 
@@ -57,9 +57,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - Chrome em 390 × 844 com previsão simulada de 16° na saída e pico de 33°: valores iniciais de sete peças, máxima consultada e digitada, máxima inválida recusada, quatro ocasiões, aviso de formalidade, “Lã” sem bloquear blazer e contexto antigo sem máxima.
 - Ocasiões em armário simulado com os 11 nomes do reconhecimento: de 14 ocasiões, 13 listas distintas a 27 °C e a 20 °C. Mede variedade, não qualidade da escolha.
 
+### 0.2.0 · Backup e restauração, 28/12/2026
+
+- 44 testes em `npm test`, sendo 7 de backup. Restauração interrompida em cada operação de leitura, gravação e remoção, e só nas gravações.
+- Chrome em 390 × 844: download, exclusão do perfil, restauração pela tela de boas-vindas e comparação dos dados e das fotos. `scripts/capturas.py` repete a conferência.
+
 ## Pendente em Android físico
 
-- [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
+- [ ] No Perfil, salvar o backup em uma pasta e enviar para outro app. Desistir da escolha e repetir. Apagar o perfil de teste, restaurar e conferir fotos, favoritos e histórico.- [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
 - [ ] Revisar máscara, desfazer recorte e corrigir cor. Salvar, fechar o aplicativo e confirmar persistência de fotos no SQLite.
 - [ ] Cadastrar camiseta, calça e dois tênis. Marcar um para lavar, verificar a única opção e indisponibilizar o outro. Esperado pedido de calçado.
 - [ ] Reativar, fixar um item, trocar outro e confirmar que o fixado permanece. Confirmar bloqueio de cor e rejeição.
