@@ -2,7 +2,7 @@
 
 **Atualização em 28/12/2026 · MVP v0.9.0 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As versões 0.2.0 em diante são feitas na branch `feature/novas-funcionalidades`, uma feature por versão. A sequência terminou na 0.9.0 e aguarda a decisão de juntar à `main`.
+> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As versões 0.2.0 em diante são feitas na branch `feature`, uma feature por versão. A sequência terminou na 0.9.0 e aguarda a decisão de juntar à `main`.
 
 ## 1. Retomada em cinco minutos
 
@@ -225,7 +225,7 @@ Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), 
 | `c479f5e` | 0.1.1: novo treino do reconhecimento |
 | `921501a` | 0.1.1: contorno de peças claras e pedido de categoria na dúvida |
 | `c9a2881` | 0.1.2: máxima do dia, ocasiões, formalidade e bloqueio por palavra |
-| Tags `v0.2.0` a `v0.9.0` | Uma feature por versão, na branch `feature/novas-funcionalidades`, com um commit da feature e um da versão |
+| Tags `v0.2.0` a `v0.9.0` | Uma feature por versão, na branch `feature`, com um commit da feature e um da versão |
 
 **Ao encerrar cada sessão**
 
