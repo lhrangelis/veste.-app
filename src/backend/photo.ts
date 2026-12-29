@@ -6,6 +6,24 @@ import model from "../../assets/model.json";
 import { recognize } from "../domain/vision";
 import type { ImagePickerAsset } from "expo-image-picker";
 
+// O recorte em PNG ocupa várias vezes o que a foto ocupava. WebP mantém a
+// transparência. Se o aparelho não converter, ou não valer a pena, fica o PNG.
+async function shrink(png: string) {
+  try {
+    const image = await ImageManipulator.manipulate(png).renderAsync();
+    const { base64 } = await image.saveAsync({
+      format: SaveFormat.WEBP,
+      compress: 0.85,
+      base64: true,
+    });
+    // O navegador sem WebP devolve PNG com outro nome. O começo do arquivo diz.
+    if (base64?.startsWith("UklGR") && base64.length < png.length)
+      return "data:image/webp;base64," + base64;
+  } catch {
+    /* O PNG já serve. */
+  }
+  return png;
+}
 export async function analyze(asset: ImagePickerAsset) {
   const size = asset.width > asset.height ? { width: 544 } : { height: 544 };
   const ctx = ImageManipulator.manipulate(asset.uri);
@@ -75,7 +93,7 @@ export async function analyze(asset: ImagePickerAsset) {
         return {
           photo,
           guess,
-          cut: "data:image/png;base64," + fromByteArray(png),
+          cut: await shrink("data:image/png;base64," + fromByteArray(png)),
         };
       }
     } catch {

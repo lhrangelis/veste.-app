@@ -135,7 +135,7 @@ test("recusa arquivos que não são backup, cortados ou mais novos", () => {
   bad(good.slice(0, -20), "incompleto");
   for (const text of ["[]", "null", "{}", '{"app":"outro","data":{}}'])
     bad(text, "não é um backup");
-  bad(good.replace('"format":1', '"format":2'), "mais nova");
+  bad(good.replace('"format":2', '"format":3'), "mais nova");
   const broken = (change) => {
     const file = JSON.parse(good);
     change(file.data);
@@ -160,4 +160,26 @@ test("completa campos novos e descarta referências perdidas", () => {
   assert.equal(data.ctx.formal, 0);
   assert.deepEqual(data.ctx.locks, ["a"]);
   assert.equal(data.history.length, 1);
+});
+test("lê backup do formato 1 e fotos em WebP", () => {
+  const piece = {
+    id: "1",
+    name: "Camiseta",
+    category: 0,
+    status: 0,
+    color: "Preto",
+    style: 0,
+    warm: 0,
+    formal: 0,
+    rain: false,
+    liked: false,
+    photo: "data:image/webp;base64,UklGRg==",
+  };
+  const text = pack({ ...clean, name: "Ravi", items: [piece] }, new Date());
+  assert.equal(unpack(text).data.items[0].photo, piece.photo);
+  const old = text
+    .replace('"format":2', '"format":1')
+    .replace("image/webp", "image/png");
+  assert.equal(unpack(old).data.items.length, 1);
+  assert.throws(() => unpack(text.replace("image/webp", "image/gif")));
 });

@@ -15,7 +15,8 @@ import { isoText, toDate } from "../domain/dates.ts";
 import { clean, type Data } from "./store.ts";
 
 // Mudar só quando um arquivo novo não puder ser lido por versões anteriores.
-const format = 1;
+// 2: fotos recortadas em WebP, desde a 0.9.9.
+const format = 2;
 export const backupName = (d: Date) => "veste-backup-" + isoText(d) + ".json";
 export const pack = (data: Data, now: Date) =>
   JSON.stringify({ app: "veste", format, created: now.getTime(), data });
@@ -42,7 +43,7 @@ const isItem = (x: unknown) =>
   typeof x.rain === "boolean" &&
   typeof x.liked === "boolean" &&
   isText(x.photo) &&
-  /^($|data:image\/(jpeg|png);base64,)/.test(x.photo);
+  /^($|data:image\/(jpeg|png|webp);base64,)/.test(x.photo);
 const isContext = (x: Loose) =>
   Object.entries(initial).every(([k, v]) => typeof x[k] === typeof v) &&
   Array.isArray(x.locks) &&
