@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.9.6 · 29/12/2026 · Peça leve no dia quente
+
+[Detalhes e decisões](docs/historico/v0.9.6.md) e [capturas](docs/telas/v0.9.6). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- Acima de 30°, o calor pesa cada vez mais contra roupa quente. A bermuda vai para o dia mais quente da viagem.
+- Vale também para as sugestões do Início.
+- Trabalho, casamento e outras ocasiões continuam sem bermuda, mesmo no calor.
+
 ## 0.9.5 · 29/12/2026 · Motivo da falha na previsão
 
 [Detalhes e decisões](docs/historico/v0.9.5.md) e [capturas](docs/telas/v0.9.5). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.5
+# QA • Veste. 0.9.6
 
 ## Executado no computador
 
@@ -124,8 +124,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 3 testes de mensagens em `npm test`, com rede, serviço e respostas simulados.
 - BlueStacks, Android 9: cidade inexistente, campo vazio, rede cortada em Montar look e na mala, e volta da rede.
 
+### 0.9.6 · Peça leve no dia quente, 29/12/2026
+
+- 2 testes novos da mala em `npm test`. O do dia mais quente falha sem a correção.
+- BlueStacks, Android 9: mala de três dias a 41° e Início em Viagem, Trabalho e temperatura amena.
+
 ## Pendente em Android físico
 
+- [ ] Em um dia acima de 32°, conferir se as sugestões do Início estão leves o bastante.
 - [ ] Consultar a previsão em modo avião e com sinal fraco, e conferir a mensagem.
 - [ ] Usar por alguns dias e conferir se o aviso de clima antigo aparece na hora certa.
 - [ ] Cadastrar bermudas e calças reais, abertas e dobradas, e anotar quando o nome sair trocado.
