@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.9.14 · 29/12/2026 · A cidade certa
+
+[Detalhes e decisões](docs/historico/v0.9.14.md) e [capturas](docs/telas/v0.9.14). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **O app pergunta quando há mais de uma cidade com o nome.** Santa Maria, por exemplo, existe no Rio Grande do Sul, no Distrito Federal e no Rio Grande do Norte.
+- A escolha fica guardada com o estado e vale também ao atualizar a previsão pelo Início.
+- Dá para digitar “Cascavel, CE” ou “Santa Maria - RS”.
+- Vale também para o destino da mala de viagem.
+- 125 testes.
+
 ## 0.9.13 · 29/12/2026 · Camadas e acessórios variados
 
 [Detalhes e decisões](docs/historico/v0.9.13.md) e [capturas](docs/telas/v0.9.13). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

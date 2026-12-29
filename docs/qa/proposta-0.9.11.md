@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | C01 · feita na 0.9.12 | Cor no feminino, marinho, marrom e jeans contavam como cor viva e tiravam pontos do look | Reconhecer as variações e ampliar as cores neutras |
 | C02 · feita na 0.9.13 | Camada e acessório eram os mesmos nas cinco sugestões | Variar os dois, sem perder a proteção contra frio e chuva |
-| C03 | A previsão usava a primeira cidade encontrada, que pode ser de outro estado | Mostrar as opções com o estado e guardar a escolha |
+| C03 · feita na 0.9.14 | A previsão usava a primeira cidade encontrada, que pode ser de outro estado | Mostrar as opções com o estado e guardar a escolha |
 | C04 | Excluir uma peça apagava os usos dela do calendário | Manter o registro com a indicação de peça excluída |
 | R02 | Uso recente pesava pouco e a agenda não contava | Segurar peças usadas há poucos dias ou já agendadas |
 | R01 | O look agendado não olhava a previsão da data | Avisar quando o clima do dia não combina com a roupa |

@@ -1,4 +1,4 @@
-# Veste. · Android 0.9.13
+# Veste. · Android 0.9.14
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.9.13
+## Novidades da 0.9.14
 
-- **Mais variedade.** Jaquetas e acessórios se revezam entre as sugestões, sem perder a proteção contra frio e chuva.
+- **A cidade certa.** Se houver mais de uma com o mesmo nome, o app pergunta o estado e lembra a escolha.
 
-<img src="docs/telas/v0.9.13/01-camada.png" alt="Uma camada" width="30%"> <img src="docs/telas/v0.9.13/02-outra.png" alt="Outra camada" width="30%">
+<img src="docs/telas/v0.9.14/01-escolha.png" alt="Escolha da cidade" width="30%"> <img src="docs/telas/v0.9.14/02-inicio.png" alt="Início com a cidade" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

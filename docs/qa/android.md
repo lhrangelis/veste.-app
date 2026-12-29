@@ -1,4 +1,4 @@
-# QA • Veste. 0.9.13
+# QA • Veste. 0.9.14
 
 ## Executado no computador
 
@@ -163,8 +163,15 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 6 testes em `npm test`: variedade, frio, chuva, ocasião formal, fixação, recusa e favorito.
 - BlueStacks, Android 9: quatro sugestões com duas jaquetas e dois acessórios. A capa mais fina não aparece a 9°. Favoritar mantém o lugar e o motivo.
 
+### 0.9.14 · A cidade certa, 29/12/2026
+
+- 6 testes em `npm test`: grafias, homônimas, povoados, municípios do mesmo estado e consulta simulada.
+- Serviço real com 15 cidades: as homônimas pedem a escolha, e capitais como Curitiba, São Paulo e Manaus não.
+- BlueStacks, Android 9, com o serviço real: escolha em Montar look e na mala, nome com sigla e cidade única.
+
 ## Pendente em Android físico
 
+- [ ] Consultar a própria cidade e conferir o estado mostrado.
 - [ ] Conferir se as jaquetas alternadas fazem sentido em um armário real.
 - [ ] Conferir as sugestões com cores escritas à mão em um armário real.
 - [ ] Instalar o APK da 0.9.11 em um celular e seguir este roteiro a partir do cadastro.
