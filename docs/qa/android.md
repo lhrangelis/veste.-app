@@ -1,4 +1,4 @@
-# QA • Veste. 0.1.1
+# QA • Veste. 0.1.2
 
 ## Executado no computador
 
@@ -51,6 +51,12 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - A análise no computador passou de 1,8 para 14,7 ms por foto, em média. O tempo no aparelho não foi medido.
 - `npm test` com 26 testes, tipagem, lint e exportações web e Android concluídos.
 
+### 0.1.2 · Sugestões, 28/12/2026
+
+- 37 testes em `npm test`, sendo 11 das novas regras. Tipagem, lint, versões Expo, Expo Doctor 20/20 e exportações web e Android concluídos.
+- Chrome em 390 × 844 com previsão simulada de 16° na saída e pico de 33°: valores iniciais de sete peças, máxima consultada e digitada, máxima inválida recusada, quatro ocasiões, aviso de formalidade, “Lã” sem bloquear blazer e contexto antigo sem máxima.
+- Ocasiões em armário simulado com os 11 nomes do reconhecimento: de 14 ocasiões, 13 listas distintas a 27 °C e a 20 °C. Mede variedade, não qualidade da escolha.
+
 ## Pendente em Android físico
 
 - [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
@@ -58,6 +64,7 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - [ ] Cadastrar camiseta, calça e dois tênis. Marcar um para lavar, verificar a única opção e indisponibilizar o outro. Esperado pedido de calçado.
 - [ ] Reativar, fixar um item, trocar outro e confirmar que o fixado permanece. Confirmar bloqueio de cor e rejeição.
 - [ ] Consultar cidade e revisar data, previsão e chuva. Com rede ausente, testar os campos manuais após o app estar aberto.
+- [ ] Consultar um dia de manhã fria e tarde quente e conferir a máxima e as peças leves. Comparar Academia, Praia, Barzinho e Casamento com o próprio armário e anotar escolhas estranhas.
 - [ ] Validar navegação com botão voltar, TalkBack, fonte ampliada, pouca memória, rotação da câmera e interrupção durante captura.
 - [ ] Fotografar roupa branca em lençol ou piso claro, com e sem margem. Anotar categoria sugerida, dúvidas e tempo de análise.
 - [ ] Com pouco espaço livre, tentar salvar uma peça. Esperado: aviso, formulário mantido e nova tentativa após liberar espaço.

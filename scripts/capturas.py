@@ -65,6 +65,16 @@ with sync_playwright() as pw:
  p.get_by_text('Look do Dia').wait_for(timeout=20000)
  click('Favoritos')
  shot('09-favoritos')
+ # Saída fria, pico de calor e ocasião formal com peças casuais.
+ click('Montar look')
+ click('Casamento')
+ for campo,valor in [('Saída (0–23h)','8'),('Volta (0–23h)','18'),('Saída °C','16'),('Mínima °C','16'),('Máxima °C','33')]:
+  p.get_by_label(campo,exact=True).fill(valor)
+ p.get_by_text('Ver combinações',exact=True).scroll_into_view_if_needed()
+ shot('13-maxima-do-dia')
+ click('Ver combinações')
+ p.get_by_text('Casamento pede um visual formal').wait_for()
+ shot('14-aviso-de-formalidade')
  # Foto apagada do armazenamento: o armário precisa abrir e oferecer o reparo.
  p.evaluate("""()=>{const x=JSON.parse(localStorage['veste-v1']).items.find(i=>i.name==='Calça preta');localStorage.removeItem('photo:'+x.id)}""")
  p.reload()

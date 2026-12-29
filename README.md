@@ -1,21 +1,24 @@
-# Veste. · Android 0.1.1
+# Veste. · Android 0.1.2
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
-[**Retomar o projeto · contexto e pendências**](CONTEXTO.md) · [Documentação](docs/README.md) · [Versões](CHANGELOG.md) · [Teste Android](docs/qa/android.md) · [Todas as telas](docs/telas/v0.1.1)
+[**Retomar o projeto · contexto e pendências**](CONTEXTO.md) · [Documentação](docs/README.md) · [Versões](CHANGELOG.md) · [Teste Android](docs/qa/android.md) · [Todas as telas](docs/telas/v0.1.2)
 
-<img src="docs/telas/v0.1.1/04-inicio.png" alt="Look do Dia" width="30%"> <img src="docs/telas/v0.1.1/05-armario.png" alt="Guarda-roupa" width="30%"> <img src="docs/telas/v0.1.1/06-contexto.png" alt="Ocasião" width="30%">
+<img src="docs/telas/v0.1.2/04-inicio.png" alt="Look do Dia" width="30%"> <img src="docs/telas/v0.1.2/05-armario.png" alt="Guarda-roupa" width="30%"> <img src="docs/telas/v0.1.2/06-contexto.png" alt="Ocasião" width="30%">
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.1.1
+## Novidades da 0.1.2
 
-- **Armário mais seguro.** Uma foto perdida não impede mais a abertura do app. A peça aparece como “Sem foto” e pode ser fotografada de novo.
-- **Falhas ao salvar visíveis.** A tela só confirma depois de gravar. Se algo falhar, o formulário continua preenchido para repetir.
-- **Reconhecimento melhor.** Calçado com o bico para qualquer lado, peças inclinadas, bermudas e roupas claras em fundo claro.
-- **Menos palpites errados.** Em caso de dúvida, o app pede a categoria.
+- **O dia inteiro conta.** A máxima entre a saída e a volta entra na escolha. Uma manhã fria com tarde quente pede peças leves e uma camada.
+- **Ocasiões com regras próprias.** Academia, Praia e Barzinho deixam de receber a mesma lista.
+- **Motivo honesto.** O app avisa quando as peças são mais casuais do que a ocasião pede.
+- **“Nunca sugerir” preciso.** “Lã” não bloqueia mais blazer nem laranja.
+- **Cadastro mais rápido.** Aquecimento e formalidade já vêm sugeridos pelo tipo de peça.
 
-<img src="docs/telas/v0.1.1/10-duvida.png" alt="Dúvida sobre a categoria" width="30%"> <img src="docs/telas/v0.1.1/11-sem-foto.png" alt="Peça sem foto" width="30%"> <img src="docs/telas/v0.1.1/12-falha-ao-salvar.png" alt="Aviso de falha ao salvar" width="30%">
+<img src="docs/telas/v0.1.2/13-maxima-do-dia.png" alt="Máxima do dia na tela de clima" width="30%"> <img src="docs/telas/v0.1.2/14-aviso-de-formalidade.png" alt="Aviso de peças casuais para um casamento" width="30%">
+
+A 0.1.1 trouxe armário mais seguro e reconhecimento melhor. [Veja o histórico](docs/historico/v0.1.1.md).
 
 Medições e limites em [QA](docs/qa/android.md). Lista completa em [Versões](CHANGELOG.md).
 
@@ -32,7 +35,7 @@ Conecte computador e celular à mesma rede de confiança. No Expo Go, leia o QR 
 
 1. Crie um perfil local e escolha preferências. Não há login remoto.
 2. Fotografe uma camiseta, uma calça aberta e um calçado, ou um vestido e um calçado. Use fundo contrastante e deixe as bordas livres. Revise tipo, cor, aquecimento e recorte.
-3. Abra **Montar look**, defina ocasião, cidade e horários, toque em **Consultar previsão** e confira a cidade retornada. Sem internet, preencha saída, mínima e chuva. Toque em **Ver combinações**.
+3. Abra **Montar look**, defina ocasião, cidade e horários, toque em **Consultar previsão** e confira a cidade retornada. Sem internet, preencha saída, mínima, máxima e chuva. Toque em **Ver combinações**.
 4. Adicione mais peças para variar. Fixe, troque, avalie e registre o uso. Em Planejamento, informe uma data. A agenda salva a combinação atual, sem refazer a previsão para o futuro.
 
 ## Limites

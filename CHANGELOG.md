@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## 0.1.2 · 28/12/2026 · Sugestões mais certas
+
+Cinco falhas do motor de looks e da previsão. Ainda sem teste em aparelho Android. [Detalhes e decisões](docs/historico/v0.1.2.md) e [capturas](docs/telas/v0.1.2).
+
+- A previsão passa a guardar a máxima entre a saída e a volta. Um pico de calor no meio do dia prioriza peças leves, sem dispensar a camada quando a saída é fria. A máxima também pode ser digitada.
+- “Nunca sugerir” compara palavras inteiras. “Lã” não bloqueia mais “blazer” nem “laranja”. Aceita acento, plural, cor no feminino e expressões como “gola alta”.
+- Cada ocasião tem regras próprias de estilo e de peças. Elas orientam a ordem e não escondem a única opção do armário.
+- O motivo avisa quais peças são mais casuais que o ideal, em vez de chamar de formal um look casual.
+- O cadastro sugere aquecimento e formalidade pelo tipo de peça. Peças já salvas não são alteradas.
+- 37 testes, sendo 11 das novas regras. Dados anteriores continuam válidos, sem migração.
+
 ## 0.1.1 · 28/12/2026 · Dados mais seguros e reconhecimento melhor
 
 Correções a partir do primeiro teste no Chrome. Ainda sem teste em aparelho Android. [Detalhes e decisões](docs/historico/v0.1.1.md) e [capturas](docs/telas/v0.1.1).

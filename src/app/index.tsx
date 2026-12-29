@@ -920,7 +920,7 @@ export default function Home() {
             <>
               {top(
                 db.name ? "Meu perfil" : "Seu armário, novas combinações.",
-                db.name ? "Veste. • 0.1.1" : "Boas-vindas",
+                db.name ? "Veste. • 0.1.2" : "Boas-vindas",
               )}
               <Text style={s.body}>
                 {db.name

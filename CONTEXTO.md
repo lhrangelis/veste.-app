@@ -1,8 +1,8 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 28/12/2026 · MVP v0.1.1 · Android primeiro · Português brasileiro**
+**Atualização em 28/12/2026 · MVP v0.1.2 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota.
+> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As próximas candidatas são backup em arquivo, lavanderia e look planejado no Início.
 
 ## 1. Retomada em cinco minutos
 
@@ -16,7 +16,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.1.1 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.1.2 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
 **Como interpretar este arquivo** — Ele registra o estado conhecido em 27/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
@@ -38,9 +38,9 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | [Especificação original em 19 seções](docs/historico/prototipo/Veste.md) | Personas, wireframes, lógica proposta, arquitetura futura, LGPD, métricas e negócio |
 | [Protótipo HTML original](docs/historico/prototipo/Veste.html) | Referência visual com 11 peças simuladas. Abrir o arquivo localmente no navegador |
 | [Arquitetura implementada](docs/arquitetura.md) | Fluxo de fotos, clima, inferência e armazenamento |
-| Capturas [v0.1.1](docs/telas/v0.1.1) e [v0.1.0](docs/telas/v0.1.0) | Telas da prévia web móvel com imagens sintéticas. A 0.1.1 inclui dúvida, peça sem foto e falha ao salvar |
+| Capturas [v0.1.2](docs/telas/v0.1.2), [v0.1.1](docs/telas/v0.1.1) e [v0.1.0](docs/telas/v0.1.0) | Telas da prévia web móvel com imagens sintéticas. A 0.1.1 inclui dúvida, peça sem foto e falha ao salvar. A 0.1.2 acrescenta máxima do dia e aviso de formalidade |
 | [Execução e APK](docs/execucao/android.md) e [QA Android](docs/qa/android.md) | Configuração e testes pendentes |
-| Histórico [v0.1.1](docs/historico/v0.1.1.md), [v0.1.0](docs/historico/v0.1.0.md) e [CHANGELOG](CHANGELOG.md) | Decisões e evolução entregue |
+| Histórico [v0.1.2](docs/historico/v0.1.2.md), [v0.1.1](docs/historico/v0.1.1.md), [v0.1.0](docs/historico/v0.1.0.md) e [CHANGELOG](CHANGELOG.md) | Decisões e evolução entregue |
 
 ## 4. O que funciona hoje
 
@@ -49,7 +49,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | Perfil | Nome, estilo, sensibilidade térmica, cor preferida e termos a evitar | Sem autenticação, múltiplos perfis ou sincronização |
 | Guarda-roupa | Câmera ou galeria, revisão, salvar e adicionar outra, grade, busca, filtros, edição, exclusão, favorita e quatro situações | Uma peça por foto. Captura física ainda pendente |
 | Visão | Sugestão de categoria, nome e cor. Recorte automático quando possível, com restauração na revisão | Modelo por silhueta. Tecido, caimento e conforto não são inferidos automaticamente |
-| Montar look | 14 ocasiões, ajuste de formalidade, cidade, horários, sensação na saída, mínima e chance de chuva | Horas inteiras. A cidade precisa ser confirmada e a previsão consultada manualmente |
+| Montar look | 14 ocasiões com regras próprias, ajuste de formalidade, cidade, horários, sensação na saída, mínima, máxima e chance de chuva | Horas inteiras. A cidade precisa ser confirmada e a previsão consultada manualmente |
 | Início | Look do Dia, fotos, motivo, outra opção, ajuste individual, fixação, favorito, recusa e uso | O nome “Look do Dia” não implica atualização automática ou push |
 | Planejamento | Agendar combinação em DD/MM/AAAA, ver histórico, reabrir ou remover registro | Lista por registro. Sem calendário mensal, previsão da data futura ou reserva automática da peça |
 | Privacidade | Perfil e imagens no dispositivo, exclusão local, localização por cidade digitada | Sem recuperação remota ou criptografia extra do banco. Fotos originais da galeria são independentes |
@@ -59,22 +59,23 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 1. O catálogo começa vazio. Nunca misturar as peças de demonstração às do usuário. Uma sugestão sempre aponta para IDs reais da instalação.
 2. Exigir parte de cima + parte de baixo + calçado, ou peça única + calçado. Camada e acessório são opcionais. Respeitar fixação e bloqueios. Excluir peças para lavar, emprestadas ou indisponíveis.
 3. Com poucas peças, mostrar o que existe ou explicar o que falta. O motor seleciona até cinco opções e considera até dez candidatos por categoria. A meta de três a cinco não autoriza duplicar ou inventar opções.
-4. O ranking considera formalidade, calor, estilo, preferência de cor, resistência à chuva, favoritos, variedade e uso. Abaixo de 19 °C ajustados, prioriza camada. Chuva a partir de 50% favorece proteção. Considera sete registros de uso e dez recusas recentes. São eventos, não dias. Os pesos percentuais da proposta não estão implementados literalmente.
+4. O ranking considera formalidade, calor, estilo, preferência de cor, resistência à chuva, favoritos, variedade e uso. Abaixo de 19 °C ajustados, prioriza camada. A máxima do período define se as outras peças devem ser leves. A ocasião favorece ou desfavorece peças pelo nome, sem proibir. Chuva a partir de 50% favorece proteção. Considera sete registros de uso e dez recusas recentes. São eventos, não dias. Os pesos percentuais da proposta não estão implementados literalmente.
 5. Preferência por IA local e controle humano. O modelo sugere, a pessoa corrige. Se o recorte falhar, preservar a possibilidade de usar o original. Não prometer precisão com base no conjunto de treino.
 
 ## 5. Mapa técnico
 
 | Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.1.1, versionCode 2 |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.1.2, versionCode 3 |
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Fluxos, estado de tela, câmera, navegação, ações e mensagens. Hoje várias telas compartilham uma rota |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
 | [src/domain/looks.ts](src/domain/looks.ts) | Tipos, categorias, estilos, ocasiões, filtros, composição e ordenação |
+| [src/domain/rules.ts](src/domain/rules.ts) | Bloqueio por palavra inteira, guia das ocasiões e valores iniciais do cadastro |
 | [src/domain/contour.ts](src/domain/contour.ts), [vision.ts](src/domain/vision.ts) e [assets/model.json](assets/model.json) | Contorno da peça, regra de dúvida, inferência local e pesos quantizados. Sem chave de IA |
 | [src/backend/photo.ts](src/backend/photo.ts) | Redimensionamento, miniatura, análise e recorte. Executado no cliente |
 | [src/backend/weather.ts](src/backend/weather.ts) | Geocodificação e previsão horária Open-Meteo, inclusive virada do dia |
 | [src/state/store.ts](src/state/store.ts), [data.ts](src/state/data.ts), [Android](src/state/storage.native.ts) e [web](src/state/storage.ts) | Leitura tolerante a foto ausente, gravação em fila com reversão, SQLite KV nativo e AsyncStorage na web |
-| [tests/mvp.test.mjs](tests/mvp.test.mjs) e [tests/state.test.mjs](tests/state.test.mjs) | Testes de domínio e de armazenamento com falhas simuladas, com o executor do Node |
+| [tests/mvp.test.mjs](tests/mvp.test.mjs), [rules.test.mjs](tests/rules.test.mjs) e [state.test.mjs](tests/state.test.mjs) | Testes de domínio, das regras de sugestão e de armazenamento com falhas simuladas, com o executor do Node |
 | [scripts/treinar.py](scripts/treinar.py) e [scripts/capturas.py](scripts/capturas.py) | Ferramentas de treinamento e geração de capturas para QA |
 
 **Dados persistidos.** A chave `veste-v1` guarda nome, itens sem fotos, contexto, histórico e instante de atualização. Fotos ficam em `photo:<id>` como data URI. Histórico usa IDs, data e ação `use`, `fav`, `no` ou `plan`. A exclusão de uma peça também remove os registros de looks que contêm seu ID. Muitos atributos são índices numéricos. **Não reordenar listas de categoria, situação, estilo ou ocasião sem migração**, pois isso pode mudar o significado dos dados existentes.
@@ -120,7 +121,7 @@ python scripts/capturas.py
 
 | Verificação | Resultado registrado |
 | --- | --- |
-| Testes, TypeScript e ESLint | Em 28/12, 26/26 (13 de domínio e visão, 13 de armazenamento), tipagem e lint passaram |
+| Testes, TypeScript e ESLint | Em 28/12, 37/37 (13 de domínio e visão, 11 de regras, 13 de armazenamento), tipagem e lint passaram |
 | Expo | Na rodada de implementação, dependências compatíveis, Expo Doctor 20/20 e exportações Android Hermes e web concluídas. Metro respondeu ao manifesto e ao pedido do bundle Android |
 | Testes de domínio | Base incompleta e peça única, indisponibilidade e fixação, diversidade, camada térmica, chuva/cor/formalidade, rejeição e repetição, madrugada e foto sem contraste |
 | Integração externa | O adaptador consultou Curitiba das 20h à 1h com resposta real. O teste automatizado de intervalo usa dados fixos |
@@ -173,7 +174,9 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 | P1 · Melhorado em 28/12, falta aparelho | Bermuda branca em fundo claro e calçado com bico à direita eram confundidos com bolsa. A calça dobrada agora pede a categoria em vez de errar | Medir em fotos reais independentes, sobretudo roupas brancas, e o tempo de análise no aparelho. Orientar a abrir a peça com margem. Manter edição manual |
 | P1 · Limite atual | A previsão salva pode ficar velha e o primeiro município pode ser homônimo | Mostrar data de consulta, validade e UF, permitir escolha entre cidades e oferecer atualização sem sobrescrever valores manuais |
 | P1 · Risco em código | Todas as imagens são carregadas em memória. O catálogo cresce em base64 | Medir 10, 50 e 100 peças em aparelho de entrada. Avaliar miniaturas, arquivos locais, grade virtualizada e migração reversível |
-| P1 · Risco em código | Bloqueio usa busca parcial sem acentos. Termos curtos podem excluir itens indevidos | Testar “lã” e “blazer”, cores compostas e plurais. Oferecer bloqueios por atributo ou palavra inteira |
+| P1 · Corrigido em 28/12 | “Lã” bloqueava “blazer” e “laranja” | Bloqueio por palavra inteira, coberto por testes. Um bloqueio por atributo continua como ideia |
+| P1 · Corrigido em 28/12 | Pico de calor ignorado, 14 ocasiões com só 3 resultados, look casual descrito como formal e bermuda empatada com calça no frio | Cobertos por testes e conferidos no Chrome com previsão simulada. Com 11 nomes do reconhecimento, as ocasiões geraram 13 listas distintas. Faculdade e Viagem coincidem. Avaliar as escolhas com um armário real |
+| P2 · Limite atual | Peças salvas antes desta correção mantêm “Médio” e “Casual” | Revisar aquecimento e formalidade ao editar a peça. Avaliar uma revisão em lote |
 | P1 · Teste pendente | Mudança de disponibilidade, troca, fixação e reabertura de favoritos têm validações em pontos diferentes | Centralizar validação dos IDs e adicionar testes de integração para edição, exclusão, troca e reabertura |
 | P2 · Manutenção | Grande parte da interface está em `src/app/index.tsx` | Extrair telas e lógica gradualmente, manter comparações visuais e criar ícone próprio e favicon |
 
@@ -195,7 +198,7 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 
 ## 10. Git e rotina de manutenção
 
-Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), remoto `origin`, branch `main`. A tag [v0.1.0](https://github.com/lhrangelis/veste.-app/tree/v0.1.0) aponta para `2406998` e a [v0.1.1](https://github.com/lhrangelis/veste.-app/tree/v0.1.1), para o commit que atualizou versão e documentação em 28/12.
+Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), remoto `origin`, branch `main`. A tag [v0.1.0](https://github.com/lhrangelis/veste.-app/tree/v0.1.0) aponta para `2406998`, a [v0.1.1](https://github.com/lhrangelis/veste.-app/tree/v0.1.1) para `dd5b66b` e a [v0.1.2](https://github.com/lhrangelis/veste.-app/tree/v0.1.2) para o commit que atualizou versão e documentação dessa entrega.
 
 | Commit | Entrega |
 | --- | --- |
@@ -206,6 +209,7 @@ Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), 
 | `91627c3` | 0.1.1: foto ausente e confirmação só após gravar |
 | `c479f5e` | 0.1.1: novo treino do reconhecimento |
 | `921501a` | 0.1.1: contorno de peças claras e pedido de categoria na dúvida |
+| `c9a2881` | 0.1.2: máxima do dia, ocasiões, formalidade e bloqueio por palavra |
 
 **Ao encerrar cada sessão**
 
