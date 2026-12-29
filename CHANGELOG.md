@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## 0.8.0 · 28/12/2026 · Mala de viagem
+
+[Detalhes e decisões](docs/historico/v0.8.0.md) e [capturas](docs/telas/v0.8.0). Sem teste em aparelho Android.
+
+- **Planejamento › Montar mala de viagem** pede destino, ida, dias e ocasiões e devolve uma lista enxuta, com um look para cada dia.
+- O clima vem da previsão de cada dia, para cidades do Brasil nos próximos 16 dias, ou é digitado.
+- A lista por categoria pode ser marcada enquanto a mala é feita e continua salva.
+- Se faltar roupa limpa para todos os dias, o app diz antes de quais dias lavar.
+- **Colocar os looks na agenda** faz cada um aparecer no Início no dia certo.
+- 79 testes, sendo 8 da mala. O backup passa a incluir a viagem.
+
 ## 0.7.0 · 28/12/2026 · Peças esquecidas
 
 [Detalhes e decisões](docs/historico/v0.7.0.md) e [capturas](docs/telas/v0.7.0). Sem teste em aparelho Android.
