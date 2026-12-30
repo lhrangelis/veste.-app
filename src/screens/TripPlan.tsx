@@ -20,6 +20,7 @@ import { bagOf, maxDays, packTrip, type Trip } from "../domain/trip";
 import { cities, explain, tripForecast } from "../backend/weather";
 import { CityChoice } from "./CityChoice";
 import { count } from "../domain/text";
+import { outfit } from "../domain/wardrobe";
 
 const days = (n: number) => n + (n === 1 ? " dia" : " dias");
 export function TripPlan({
@@ -242,9 +243,7 @@ export function TripPlan({
       })}
       <Text style={s.sub}>Dia a dia</Text>
       {trip.days.map((d) => {
-        const outfit = d.ids.flatMap(
-          (id) => items.find((x) => x.id === id) ?? [],
-        );
+        const { pieces, whole } = outfit(d.ids, items, "");
         return (
           <View key={d.date} style={s.box}>
             <Text style={s.meta}>
@@ -253,8 +252,13 @@ export function TripPlan({
             <Text style={s.note}>
               {d.low}° a {d.high}° · chuva {d.rain}%
             </Text>
-            <Flat pieces={outfit} small />
-            <Text style={s.body}>{outfit.map((x) => x.name).join(" · ")}</Text>
+            {!!pieces.length && <Flat pieces={pieces} small />}
+            <Text style={s.body}>{pieces.map((x) => x.name).join(" · ")}</Text>
+            {!whole && (
+              <Text style={s.label}>
+                Look incompleto. Refaça a mala para completar este dia.
+              </Text>
+            )}
           </View>
         );
       })}

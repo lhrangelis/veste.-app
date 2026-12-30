@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { gone, keep, usedIds } from "../src/domain/history.ts";
+import { keep, usedIds } from "../src/domain/history.ts";
+import { outfit } from "../src/domain/wardrobe.ts";
 import { marks } from "../src/domain/calendar.ts";
 import { forgotten } from "../src/domain/forgotten.ts";
 import { initial, rank } from "../src/domain/looks.ts";
@@ -23,6 +24,7 @@ const item = (id, category) => ({
 const items = [item("calça", 1), item("tênis", 4)];
 const ids = ["camisa", "calça", "tênis"];
 const day = "28/12/2026";
+const gone = (record, items) => outfit(record.ids, items, "").lost;
 const record = (action, list = ids) => ({ ids: list, action, date: day });
 const history = [
   record("use"),

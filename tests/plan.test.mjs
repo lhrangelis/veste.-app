@@ -2,7 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { dateText, daysBetween, toDate } from "../src/domain/dates.ts";
 import { planFor } from "../src/domain/plan.ts";
-const item = (id, status = 0) => ({ id, name: id, color: "Preto", status });
+const places = { camisa: 0, blazer: 0, calça: 1, tênis: 4 };
+const item = (id, status = 0) => ({
+  id,
+  name: id,
+  color: "Preto",
+  category: places[id],
+  status,
+});
 const items = [item("camisa"), item("calça"), item("tênis"), item("blazer")];
 const day = "28/12/2026";
 const record = (action, date, ...ids) => ({ action, date, ids });
@@ -58,4 +65,7 @@ test("explica o que impede o look", () => {
 });
 test("ignora agenda com peça que não existe mais", () => {
   assert.equal(planFor(day, items.slice(1), [plan], ""), null);
+  const other = record("plan", day, "blazer", "calça", "tênis");
+  const found = planFor(day, items.slice(1), [other, plan], "");
+  assert.equal(found.record, other);
 });

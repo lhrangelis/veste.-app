@@ -1,4 +1,5 @@
-import { blocker, key, statuses, type Item, type RecordLook } from "./looks.ts";
+import { key, type Item, type RecordLook } from "./looks.ts";
+import { outfit } from "./wardrobe.ts";
 
 export type Plan = {
   record: RecordLook;
@@ -19,24 +20,12 @@ export function planFor(
       .filter((r) => r.action === "use" && r.date === day)
       .map((r) => key(r.ids)),
   );
-  const record = history.findLast(
+  const plans = history.filter(
     (r) => r.action === "plan" && r.date === day && !used.has(key(r.ids)),
   );
-  if (!record) return null;
-  const pieces = record.ids.flatMap(
-    (id) => items.find((x) => x.id === id) ?? [],
-  );
-  if (pieces.length < record.ids.length) return null;
-  const blocked = blocker(avoid);
-  return {
-    record,
-    pieces,
-    problems: pieces.flatMap((piece) =>
-      piece.status
-        ? { piece, reason: statuses[piece.status].toLowerCase() }
-        : blocked(piece)
-          ? { piece, reason: "em “Nunca sugerir”" }
-          : [],
-    ),
-  };
+  for (const record of plans.reverse()) {
+    const { pieces, whole, problems } = outfit(record.ids, items, avoid);
+    if (whole) return { record, pieces, problems };
+  }
+  return null;
 }

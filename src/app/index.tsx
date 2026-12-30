@@ -59,8 +59,9 @@ import { LaundryBox, WashPrompt } from "../screens/Laundry";
 import { clean as washed, dirty, wash } from "../domain/laundry";
 import { dateText, daysBetween, rollDay, toDate } from "../domain/dates";
 import { planFor } from "../domain/plan";
-import { keep, usedIds } from "../domain/history";
-import { pin, tidy } from "../domain/adjust";
+import { usedIds } from "../domain/history";
+import { pin } from "../domain/adjust";
+import { dropPiece, outfit, putPiece, tripPlans } from "../domain/wardrobe";
 import { Adjust } from "../screens/Adjust";
 import { forgotten, rescue, since, type Forgotten } from "../domain/forgotten";
 import { ForgottenBox } from "../screens/ForgottenBox";
@@ -69,7 +70,6 @@ import { Calendar } from "../screens/Calendar";
 import { Grid } from "../screens/Grid";
 import { Records } from "../screens/Records";
 import { TripPlan } from "../screens/TripPlan";
-import { without } from "../domain/trip";
 import { PlanNotice } from "../screens/PlanNotice";
 import { briefly, count, placed, some } from "../domain/text";
 import { expired, savedAt } from "../domain/validity";
@@ -114,7 +114,10 @@ export default function Home() {
   const [search, find] = useState(""),
     [filter, filterBy] = useState(0),
     [index, select] = useState(0),
-    [custom, swap] = useState<Item[] | null>(null);
+    // IDs do look montado à mão ou reaberto.
+    [custom, setCustom] = useState<string[] | null>(null);
+  const swap = (list: Item[] | null) =>
+    setCustom(list && list.map((x) => x.id));
   const [c, setC] = useState(clean.ctx),
     [nums, setNums] = useState(fresh(c)),
     [name, setName] = useState(""),
@@ -341,10 +344,9 @@ export default function Home() {
     plan && !plan.problems.length && skipped !== day + key(plan.record.ids)
       ? plan.pieces
       : null;
-  const pieces = custom?.every((p) =>
-    items.some((x) => x.id === p.id && !x.status),
-  )
-    ? custom
+  const chosen = custom && outfit(custom, items, ctx.avoid);
+  const pieces = chosen?.ready
+    ? chosen.pieces
     : (planned ?? look?.pieces ?? []);
   const ids = pieces.map((x) => x.id);
   // Favoritar ou registrar o uso não muda o look. Se ele continua entre as
@@ -455,7 +457,7 @@ export default function Home() {
     } else done("Look agendado para " + only + ".");
   }
   // Previsão guardada para um look da agenda, com o que não combina.
-  function weatherOf(r: RecordLook, outfit: Item[]) {
+  function weatherOf(r: RecordLook, pieces: Item[]) {
     const found = db.outlook?.days.filter((d) => d.date === r.date) ?? [];
     const away = db.trip?.days.some(
       (d) => d.date === r.date && key(d.ids) === key(r.ids),
@@ -475,7 +477,7 @@ export default function Home() {
         sky.rain +
         "% · consulta de " +
         dateText(new Date(db.outlook!.saved)).slice(0, 5),
-      warnings: mismatch(outfit, sky, ctx.comfort),
+      warnings: mismatch(pieces, sky, ctx.comfort),
     };
   }
   async function explainNo(why: Why, piece?: string) {
@@ -539,15 +541,20 @@ export default function Home() {
   }
   // Os looks da viagem substituem o que ela mesma já tinha agendado.
   async function packAgenda() {
-    const looks: RecordLook[] = (db.trip?.days ?? [])
-      .filter((d) => d.ids.length)
-      .map((d) => ({ action: "plan", date: d.date, ids: d.ids }));
-    const same = (a: RecordLook, b: RecordLook) =>
-      a.action === "plan" && a.date === b.date && key(a.ids) === key(b.ids);
-    const rest = history.filter((r) => !looks.some((l) => same(r, l)));
-    if (!(await persist({ history: [...looks.reverse(), ...rest] }))) return;
+    const { history: next, planned, skipped } = tripPlans(latest.current);
+    if (!planned) {
+      note("Faltam peças nos looks da mala. Refaça a mala antes de agendar.");
+      return;
+    }
+    if (!(await persist({ history: next }))) return;
     go(3);
-    done("Looks da viagem na agenda.");
+    if (skipped)
+      note(
+        "Looks da viagem na agenda. " +
+          some(skipped, "dia ficou", "dias ficaram") +
+          " de fora por falta de peça.",
+      );
+    else done("Looks da viagem na agenda.");
   }
   function reset() {
     swap(null);
@@ -660,17 +667,7 @@ export default function Home() {
       note("Confira o preço. Use, por exemplo, 129,90.");
       return;
     }
-    const exists = items.some((x) => x.id === draft.id);
-    const next = exists
-      ? items.map((x) => (x.id === draft.id ? draft : x))
-      : [draft, ...items];
-    const ok = await persist(
-      {
-        items: next,
-        ctx: { ...ctx, locks: tidy(next, ctx.locks) },
-      },
-      newPhoto(draft),
-    );
+    const ok = await persist(putPiece(latest.current, draft), newPhoto(draft));
     if (!ok) return;
     reset();
     filterBy(0);
@@ -679,17 +676,9 @@ export default function Home() {
     done("Peça salva.");
   }
   async function removeItem(x: Item) {
-    const rest = items.filter((i) => i.id !== x.id);
-    const ok = await persist(
-      {
-        items: rest,
-        history: keep(history, rest),
-        trip: without(db.trip, x.id),
-        ctx: { ...ctx, locks: ctx.locks.filter((id) => id !== x.id) },
-      },
-      undefined,
-      [x.id],
-    );
+    const ok = await persist(dropPiece(latest.current, x.id), undefined, [
+      x.id,
+    ]);
     if (!ok) return;
     reset();
     go(1);
@@ -835,10 +824,10 @@ export default function Home() {
       <Records
         list={list}
         items={items}
-        blocked={blocked}
-        open={async (outfit) => {
+        avoid={ctx.avoid}
+        open={async (pieces) => {
           if (!(await persist({ ctx: { ...ctx, locks: [] } }))) return;
-          swap(outfit);
+          swap(pieces);
           go(0);
         }}
         remove={(r) => persist({ history: history.filter((x) => x !== r) })}
@@ -1402,16 +1391,18 @@ export default function Home() {
                                 Number.isNaN(draft.price)
                               )
                                 return;
-                              const next = items.map((x) =>
-                                x.id === draft.id ? draft : x,
-                              );
+                              const next = putPiece(latest.current, draft);
                               const ok = await persist(
                                 {
+                                  ...next,
                                   ctx: {
-                                    ...ctx,
-                                    locks: pin(next, ctx.locks, draft.id),
+                                    ...next.ctx,
+                                    locks: pin(
+                                      next.items,
+                                      next.ctx.locks,
+                                      draft.id,
+                                    ),
                                   },
-                                  items: next,
                                 },
                                 newPhoto(draft),
                               );

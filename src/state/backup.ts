@@ -8,10 +8,9 @@ import {
   type Item,
   type RecordLook,
 } from "../domain/looks.ts";
-import { maxDays, without, type Trip } from "../domain/trip.ts";
+import { maxDays, type Trip } from "../domain/trip.ts";
 import { modes } from "../domain/palette.ts";
-import { tidy } from "../domain/adjust.ts";
-import { keep } from "../domain/history.ts";
+import { mend } from "../domain/wardrobe.ts";
 import { off } from "../domain/reminders.ts";
 import { whys, type Why } from "../domain/opinions.ts";
 import { isoText, toDate } from "../domain/dates.ts";
@@ -135,21 +134,16 @@ export function unpack(text: string): { data: Data; created: number } {
     (raw.outlook !== null && !isOutlook(raw.outlook))
   )
     throw new BackupError("Este backup está danificado e não foi usado.");
-  const ids = new Set(items.map((x) => x.id));
-  let trip = raw.trip as Trip | null;
-  for (const id of trip?.days.flatMap((d) => d.ids).concat(trip.packed) ?? [])
-    if (!ids.has(id)) trip = without(trip, id);
   const created = Number.isFinite(file.created) ? (file.created as number) : 0;
   return {
     created,
-    data: {
+    data: mend({
       ...(raw as Data),
       backup: created,
       // Lembretes dependem da permissão de cada aparelho.
       reminders: off,
-      trip,
-      ctx: { ...ctx, locks: tidy(items, ctx.locks) },
-      history: keep(history, items),
-    },
+      trip: raw.trip as Trip | null,
+      ctx,
+    }),
   };
 }

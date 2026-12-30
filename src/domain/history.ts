@@ -8,9 +8,6 @@ export const keep = (history: RecordLook[], items: Item[]) => {
     (r) => r.action === "use" || r.ids.every((id) => ids.has(id)),
   );
 };
-// Quantas peças do registro já saíram do armário.
-export const gone = (record: RecordLook, items: Item[]) =>
-  record.ids.filter((id) => !items.some((x) => x.id === id)).length;
 // Peças do armário atual que já foram usadas.
 export function usedIds(history: RecordLook[], items: Item[]) {
   const used = new Set(
