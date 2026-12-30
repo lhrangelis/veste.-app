@@ -90,6 +90,15 @@ export const themes = {
 };
 export const Theme = createContext(themes.light);
 export const useTheme = () => useContext(Theme);
+export function Title({ text, meta }: { text: string; meta?: string }) {
+  const { s } = useTheme();
+  return (
+    <View style={{ gap: 7 }}>
+      {meta && <Text style={s.meta}>{meta}</Text>}
+      <Text style={s.title}>{text}</Text>
+    </View>
+  );
+}
 export type Icon = React.ComponentProps<typeof Feather>["name"];
 export function Btn({
   text,
