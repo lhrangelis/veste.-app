@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.16.0 · 30/12/2026 · Conferir peças de uma vez
+
+[Detalhes e decisões](docs/historico/v0.16.0.md) e [capturas](docs/telas/v0.16.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Conferir peças de uma vez.** O Guarda-roupa avisa quando o nome de uma peça sugere outro aquecimento ou outra formalidade, e ajusta várias com um toque.
+- Nada muda sem a pessoa confirmar. O que for desmarcado fica como está e não volta a aparecer.
+- 166 testes.
+
 ## 0.15.1 · 30/12/2026 · Looks incompletos
 
 [Detalhes e decisões](docs/historico/v0.15.1.md) e [capturas](docs/telas/v0.15.1). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

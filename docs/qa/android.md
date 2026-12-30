@@ -1,4 +1,4 @@
-# QA • Veste. 0.15.1
+# QA • Veste. 0.16.0
 
 ## Executado no computador
 
@@ -209,6 +209,12 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 
 - 10 testes de integração em `npm test`, com gravação e reabertura a cada passo.
 - BlueStacks, Android 9: o erro foi reproduzido no APK 0.15.0 e não ocorre na 0.15.1. Também conferidos a agenda já defeituosa, a mala incompleta e o favorito com categoria trocada.
+
+### 0.16.0 · Conferir peças de uma vez, 30/12/2026
+
+- 5 testes em `npm test`: o que aparece, o que é respeitado, ajuste parcial, efeito na sugestão e backup.
+- BlueStacks, Android 9: aviso no Guarda-roupa, desmarcar, ajustar, segunda leva com mais de 20 peças, reabrir sem repetir a pergunta e botão voltar.
+- APK final assinado, três arquiteturas, 74 MB. As 21 verificações da regressão P06 a P14 passaram, e a atualização sobre a 0.15.0 manteve peças, usos e calendário.
 
 ## Pendente em Android físico
 

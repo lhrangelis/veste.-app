@@ -1,10 +1,10 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 30/12/2026 · MVP v0.15.1 · Android primeiro · Português brasileiro**
+**Atualização em 30/12/2026 · MVP v0.16.0 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — A `feature` está na 0.15.1 e a `main` na 0.15.0, e não há erro conhecido em aberto. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
+> **Onde paramos** — A `feature` está na 0.16.0 e a `main` na 0.15.0, e não há erro conhecido em aberto. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
 >
-> **O que já foi feito.** Uma feature por versão, da 0.2.0 à 0.9.0. Correção dos [achados do BlueStacks](docs/qa/achados-0.9.0.md), da 0.9.1 à 0.9.3. Sugestões S01 a S08, da 0.9.4 à 0.9.11. [Proposta](docs/qa/proposta-0.9.11.md) completa, da 0.9.12 à 0.15.0. Pendências que não dependem de celular, a partir da 0.15.1. A `feature` foi levada à `main` em 29/12 e em 30/12, e continua sendo a branch de trabalho.
+> **O que já foi feito.** Uma feature por versão, da 0.2.0 à 0.9.0. Correção dos [achados do BlueStacks](docs/qa/achados-0.9.0.md), da 0.9.1 à 0.9.3. Sugestões S01 a S08, da 0.9.4 à 0.9.11. [Proposta](docs/qa/proposta-0.9.11.md) completa, da 0.9.12 à 0.15.0. Pendências que não dependem de celular, na 0.15.1 e na 0.16.0. A `feature` foi levada à `main` em 29/12 e em 30/12, e continua sendo a branch de trabalho.
 >
 > **O que falta.** Testar em um celular físico, com o [roteiro](docs/qa/android.md#pendente-em-android-físico). Guardar uma cópia da pasta Documentos/Veste-chave, que assina o app e fica fora do Git. Não há publicação em loja nem conta remota.
 
@@ -20,7 +20,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.15.1 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch feature, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.16.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch feature, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
 **Como interpretar este arquivo** — Ele registra o estado conhecido em 30/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
@@ -77,10 +77,11 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 | Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.15.1, versionCode 33 |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.16.0, versionCode 34 |
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Fluxos, estado de tela, câmera, navegação, ações e mensagens. Hoje várias telas compartilham uma rota |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
 | [src/domain/looks.ts](src/domain/looks.ts) | Tipos, categorias, estilos, ocasiões, filtros, composição e ordenação |
+| [src/domain/review.ts](src/domain/review.ts) e [tela](src/screens/Review.tsx) | Conferência em lote de aquecimento e formalidade |
 | [src/domain/wardrobe.ts](src/domain/wardrobe.ts) | Validade de um look salvo e ajuste dos dados quando uma peça muda ou sai |
 | [src/domain/rules.ts](src/domain/rules.ts) | Bloqueio por palavra inteira, guia das ocasiões e valores iniciais do cadastro |
 | [src/domain/contour.ts](src/domain/contour.ts), [vision.ts](src/domain/vision.ts) e [assets/model.json](assets/model.json) | Contorno da peça, regra de dúvida, inferência local e pesos quantizados. Sem chave de IA |
@@ -142,8 +143,8 @@ python scripts/capturas.py
 
 | Verificação | Resultado registrado |
 | --- | --- |
-| Testes, TypeScript e ESLint | Em 30/12, na 0.15.0, 151/151, tipagem e lint passaram |
-| BlueStacks, Android 9 | APK 0.15.0 com 21/21 na regressão, e um roteiro próprio para cada versão desde a 0.9.1. A atualização da 0.9.11 para a 0.15.0 manteve os dados |
+| Testes, TypeScript e ESLint | Em 30/12, na 0.16.0, 166/166, tipagem e lint passaram |
+| BlueStacks, Android 9 | APK 0.16.0 com 21/21 na regressão, e um roteiro próprio para cada versão desde a 0.9.1. As atualizações da 0.9.11 para a 0.15.0 e da 0.15.0 para a 0.16.0 mantiveram os dados |
 | Expo | Na rodada de implementação, dependências compatíveis, Expo Doctor 20/20 e exportações Android Hermes e web concluídas. Metro respondeu ao manifesto e ao pedido do bundle Android |
 | Testes de domínio | Base incompleta e peça única, indisponibilidade e fixação, diversidade, camada térmica, chuva/cor/formalidade, rejeição e repetição, madrugada e foto sem contraste |
 | Integração externa | O adaptador consultou Curitiba das 20h à 1h com resposta real. O teste automatizado de intervalo usa dados fixos |
@@ -198,7 +199,7 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 | P1 · Corrigido na 0.14.0, falta aparelho | A grade travava a partir de 100 peças | Medido até 200 peças no BlueStacks. Repetir em aparelho de entrada |
 | P1 · Corrigido em 28/12 | “Lã” bloqueava “blazer” e “laranja” | Bloqueio por palavra inteira, coberto por testes. Um bloqueio por atributo continua como ideia |
 | P1 · Corrigido em 28/12 | Pico de calor ignorado, 14 ocasiões com só 3 resultados, look casual descrito como formal e bermuda empatada com calça no frio | Cobertos por testes e conferidos no Chrome com previsão simulada. Com 11 nomes do reconhecimento, as ocasiões geraram 13 listas distintas. Faculdade e Viagem coincidem. Avaliar as escolhas com um armário real |
-| P2 · Limite atual | Peças salvas antes desta correção mantêm “Médio” e “Casual” | Revisar aquecimento e formalidade ao editar a peça. Avaliar uma revisão em lote |
+| P2 · Corrigido na 0.16.0 | Peças salvas antes da 0.1.2 mantinham “Médio” e “Casual” | O Guarda-roupa mostra as que o nome contradiz e ajusta várias de uma vez |
 | P1 · Testado no BlueStacks, falta aparelho | Salvar em pasta, enviar e abrir o backup usam módulos do Android | Funcionou no emulador. Conferir no celular antes de confiar no backup para dados reais |
 | P2 · Calibrar | Pausa de quatro dias entre usos, seis graus para frio ou calor, 30 dias para esquecidas e três usos por calça na mala são valores de projeto | Ajustar com uso real |
 | P1 · Corrigido na 0.15.1 | Disponibilidade, troca, fixação e reabertura de favoritos eram conferidas em pontos diferentes, e uma mala incompleta fechava o app | Conferência única em `wardrobe.ts`, com testes que gravam e reabrem a cada passo |
