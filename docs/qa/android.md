@@ -1,4 +1,4 @@
-# QA • Veste. 0.16.0
+# QA • Veste. 0.16.1
 
 ## Executado no computador
 
@@ -215,6 +215,11 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 5 testes em `npm test`: o que aparece, o que é respeitado, ajuste parcial, efeito na sugestão e backup.
 - BlueStacks, Android 9: aviso no Guarda-roupa, desmarcar, ajustar, segunda leva com mais de 20 peças, reabrir sem repetir a pergunta e botão voltar.
 - APK final assinado, três arquiteturas, 74 MB. As 21 verificações da regressão P06 a P14 passaram, e a atualização sobre a 0.15.0 manteve peças, usos e calendário.
+
+### 0.16.1 · Telas em arquivos próprios, 30/12/2026
+
+- Chrome: 69 estados comparados antes e depois, com imagem, estrutura e dados gravados idênticos.
+- BlueStacks, Android 9, com o APK final de três arquiteturas: todas as telas abertas sem erro e regressão P06 a P14.
 
 ## Pendente em Android físico
 

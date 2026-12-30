@@ -1,4 +1,4 @@
-# Veste. · Android 0.16.0
+# Veste. · Android 0.16.1
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,13 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.16.0
+## Novidades da 0.16.1
 
-- **Conferir peças de uma vez.** Peças cadastradas nas primeiras versões podem ter ficado com aquecimento e formalidade genéricos. O Guarda-roupa mostra quais são e ajusta várias com um toque.
+- **Código mais organizado.** Cada tela agora tem o próprio arquivo. Nada muda para quem usa.
 
-<img src="docs/telas/v0.16.0/01-aviso.png" alt="Aviso no Guarda-roupa" width="30%"> <img src="docs/telas/v0.16.0/02-conferir.png" alt="Peças a conferir" width="30%">
+A novidade mais recente é [conferir peças de uma vez](docs/historico/v0.16.0.md), da 0.16.0.
+
+<img src="docs/telas/v0.16.1/01-inicio.png" alt="Início" width="30%"> <img src="docs/telas/v0.16.1/02-planejamento.png" alt="Planejamento" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.16.1 · 30/12/2026 · Telas em arquivos próprios
+
+[Detalhes e decisões](docs/historico/v0.16.1.md) e [capturas](docs/telas/v0.16.1). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Organização interna.** Início, Guarda-roupa, Montar look, Planejamento, Perfil e cadastro de peças saíram de `src/app/index.tsx` para `src/screens`. Nada muda para quem usa.
+
 ## 0.16.0 · 30/12/2026 · Conferir peças de uma vez
 
 [Detalhes e decisões](docs/historico/v0.16.0.md) e [capturas](docs/telas/v0.16.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
