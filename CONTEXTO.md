@@ -1,8 +1,12 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 28/12/2026 · MVP v0.15.0 · Android primeiro · Português brasileiro**
+**Atualização em 30/12/2026 · MVP v0.15.0 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — Luís testou o cadastro no Chrome em 28/12, e os problemas encontrados foram corrigidos na 0.1.1. Ainda não pôde testar no celular. O próximo marco é concluir uma rodada no Android físico pelo Expo Go, registrar os resultados e corrigir falhas de captura, recuperação ou perda de dados antes de ampliar o produto. A versão está no GitHub. Não foi gerado APK, não houve publicação em loja e não há conta remota. A 0.1.2 corrigiu cinco falhas nas sugestões. O Luís decidiu deixar o teste no celular para depois. As versões 0.2.0 em diante são feitas na branch `feature`, uma feature por versão. A sequência terminou na 0.9.0. Em 29/12, a `feature` foi levada à `main` com tudo até a 0.9.11, e a branch foi mantida. Em 29/12, um APK de teste rodou no BlueStacks. A correção dos [achados](docs/qa/achados-0.9.0.md) segue por etapas: críticos na 0.9.1, importantes na 0.9.2 e pontos de atenção na 0.9.3. Todos foram retestados no BlueStacks. As sugestões S01 a S08 saíram uma por versão, da 0.9.4 à 0.9.11, também testadas no BlueStacks. Depois vieram as correções e os recursos da [proposta](docs/qa/proposta-0.9.11.md), um por versão a partir da 0.9.12, na branch `feature`. A lista terminou na 0.15.0. Em 30/12, a `feature` foi levada de novo à `main`, agora com tudo até a 0.15.0, e a branch foi mantida. Próximo passo: celular físico, quando houver tempo. A chave que assina o app fica em Documentos/Veste-chave, fora do Git, e precisa de uma cópia de segurança.
+> **Onde paramos** — O app está na 0.15.0, igual na `main` e na `feature`, e não há erro conhecido em aberto. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
+>
+> **O que já foi feito.** Uma feature por versão, da 0.2.0 à 0.9.0. Correção dos [achados do BlueStacks](docs/qa/achados-0.9.0.md), da 0.9.1 à 0.9.3. Sugestões S01 a S08, da 0.9.4 à 0.9.11. [Proposta](docs/qa/proposta-0.9.11.md) completa, da 0.9.12 à 0.15.0. A `feature` foi levada à `main` em 29/12 e em 30/12, e continua sendo a branch de trabalho.
+>
+> **O que falta.** Testar em um celular físico, com o [roteiro](docs/qa/android.md#pendente-em-android-físico). Guardar uma cópia da pasta Documentos/Veste-chave, que assina o app e fica fora do Git. Não há publicação em loja nem conta remota.
 
 ## 1. Retomada em cinco minutos
 
@@ -12,20 +16,20 @@
 4. Cadastre um segundo calçado e uma jaqueta. Em **Montar look**, escolha Barzinho, saída 20h e volta 0h. Para reproduzir o exemplo, digite 23 °C na saída, mínima 17 °C e chuva 10%. Toque em **Ver combinações**. Confira a camada e os dois calçados alternativos.
 5. Favorite um look, marque uso, feche completamente e reabra o projeto. Confira fotos, favoritos e histórico. Anote o resultado na [ficha de teste](#ficha-de-teste).
 
-Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dados do navegador, Expo Go e futuro APK são independentes. **Não desinstale, limpe dados ou apague o perfil para resolver um erro de inicialização se houver peças importantes.** Desde a 0.2.0, faça antes um backup em **Perfil › Backup**.
+Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dados do navegador, do Expo Go e do APK são independentes. **Não desinstale, limpe dados ou apague o perfil para resolver um erro de inicialização se houver peças importantes.** Desde a 0.2.0, faça antes um backup em **Perfil › Backup**.
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.15.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Preserve os dados locais, o design e o fluxo Expo Go escolhido. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, bundle Android e aparelho físico. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.15.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch feature, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
-**Como interpretar este arquivo** — Ele registra o estado conhecido em 27/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
+**Como interpretar este arquivo** — Ele registra o estado conhecido em 30/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
 ## 3. Produto e decisões já tomadas
 
 **Veste. — Seu armário, novas combinações.** A pergunta central é “Com que roupa eu vou?”. O objetivo é ajudar a pessoa a decidir rapidamente usando o que já possui, inclusive quando o clima muda entre a saída e a volta.
 
 - **Público** — Pessoas com rotinas variadas, pouco tempo para escolher e interesse em conforto e reaproveitamento. Não exigir fotos do corpo nem inferir gênero ou tamanho.
-- **Escopo escolhido por Luís** — Android primeiro, prioridade no fluxo básico por foto, reconhecimento, clima e personalização. Usar Expo Go agora e deixar a configuração do APK para depois. Não instalar SDK local nem iniciar build paga ou em nuvem por conta desta decisão.
+- **Escopo escolhido por Luís** — Android primeiro, prioridade no fluxo básico por foto, reconhecimento, clima e personalização. O app roda no Expo Go e em APK gerado neste computador, com o SDK instalado em `C:/veste-android` com a autorização do Luís. Não iniciar build paga ou em nuvem sem nova decisão.
 - **Organização** — Usar o MeuBolso como referência de estrutura, documentação, versionamento, scripts e prints. Os repositórios e credenciais são independentes. Não reutilizar segredos, configurações Firebase ou identificadores do MeuBolso.
 - **Decisões técnicas do MVP** — Um perfil por instalação, IA de classificação local, clima sob demanda por cidade e recomendação por regras. A proposta considerava FastAPI e Supabase. Nenhum dos dois é necessário para esta versão.
 - **Design** — Fundo marfim `#FCFBF6`, texto `#252D25`, verde `#38543B`, seleção `#E4ECD9`, superfícies `#F1EFE7`. Títulos DM Serif Display, corpo do sistema, ícones Feather. Fotografias e colagens em destaque, botões arredondados, cinco seções inferiores. O modo escuro, desde a 0.9.0, usa fundo `#1E251F` e verde `#C4E0B1`, com fotos sobre fundo claro.
@@ -38,9 +42,9 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | [Especificação original em 19 seções](docs/historico/prototipo/Veste.md) | Personas, wireframes, lógica proposta, arquitetura futura, LGPD, métricas e negócio |
 | [Protótipo HTML original](docs/historico/prototipo/Veste.html) | Referência visual com 11 peças simuladas. Abrir o arquivo localmente no navegador |
 | [Arquitetura implementada](docs/arquitetura.md) | Fluxo de fotos, clima, inferência e armazenamento |
-| Capturas [v0.1.2](docs/telas/v0.1.2), [v0.1.1](docs/telas/v0.1.1) e [v0.1.0](docs/telas/v0.1.0) | Telas da prévia web móvel com imagens sintéticas. A 0.1.1 inclui dúvida, peça sem foto e falha ao salvar. A 0.1.2 acrescenta máxima do dia e aviso de formalidade |
-| [Execução e APK](docs/execucao/android.md) e [QA Android](docs/qa/android.md) | Configuração e testes pendentes |
-| Histórico [v0.1.2](docs/historico/v0.1.2.md), [v0.1.1](docs/historico/v0.1.1.md), [v0.1.0](docs/historico/v0.1.0.md) e [CHANGELOG](CHANGELOG.md) | Decisões e evolução entregue |
+| [Capturas](docs/telas), uma pasta por versão | Telas com imagens sintéticas. Até a 0.9.0, no navegador. Da 0.9.1 em diante, quase todas no BlueStacks |
+| [Execução e APK](docs/execucao/android.md) e [QA Android](docs/qa/android.md) | Como gerar o APK, resultados e testes pendentes |
+| [Histórico](docs/historico), um arquivo por versão, e [CHANGELOG](CHANGELOG.md) | Decisões e evolução entregue |
 
 ## 4. O que funciona hoje
 
@@ -49,14 +53,16 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | Perfil | Nome, estilo, sensibilidade térmica, cor preferida e termos a evitar | Sem autenticação, múltiplos perfis ou sincronização |
 | Guarda-roupa | Câmera ou galeria, revisão, salvar e adicionar outra, grade, busca, filtros, edição, exclusão, favorita e quatro situações | Uma peça por foto. Captura física ainda pendente |
 | Visão | Sugestão de categoria, nome e cor. Recorte automático quando possível, com restauração na revisão | Modelo por silhueta. Tecido, caimento e conforto não são inferidos automaticamente |
-| Montar look | 14 ocasiões com regras próprias, ajuste de formalidade, cidade, horários, sensação na saída, mínima, máxima e chance de chuva | Horas inteiras. A cidade precisa ser confirmada e a previsão consultada manualmente |
+| Montar look | 14 ocasiões com regras próprias, ajuste de formalidade, cidade, horários, sensação na saída, mínima, máxima e chance de chuva | Horas inteiras. A previsão é consultada por um toque, com escolha entre cidades de mesmo nome |
 | Início | Look do Dia, fotos, motivo, outra opção, frio ou calor em um toque, ajuste com inclusão e retirada de camada e acessório, várias fixações, favorito, recusa e uso | O nome “Look do Dia” não implica atualização automática. O lembrete diário é opcional |
 | Planejamento | Agendar combinação de hoje em diante, ver histórico, reabrir ou remover registro. No dia, o look abre o Início e avisa se faltar peça | Calendário mensal com planejados e usados. Previsão da data em até 16 dias, consultada ao agendar ou por um botão |
 | Mala de viagem | Destino, dias e ocasiões. Lista enxuta para marcar, look por dia, aviso de lavagem e envio à agenda | Uma viagem por vez, até 14 dias. Previsão só no Brasil e em 16 dias |
 | Peças esquecidas | Lista do que está sem uso há 30 dias ou mais e look com uma delas | Depende de registrar o uso. Prazo único |
+| Estatísticas | Peças mais usadas, parte do armário em uso e custo por uso | Depende de registrar o uso e de informar o preço |
+| Lembretes | Look do dia no horário escolhido e backup atrasado. Opcionais | Texto fixo. Só no Android, ainda não vistos no 13 ou mais novo |
 | Lavanderia | Pergunta após o uso, lista de peças para lavar, liberação individual ou de todas | Não lembra a escolha por peça |
 | Backup | Arquivo com peças, fotos, preferências e histórico. Restauração com confirmação | Manual, sem senha. Substitui o armário, não mistura |
-| Aparência | Automática, clara ou escura. Ícone próprio | Ícone ainda não visto em aparelho |
+| Aparência | Automática, clara ou escura. Ícone próprio | Ícone visto no BlueStacks, não em aparelho |
 | Privacidade | Perfil e imagens no dispositivo, exclusão local, localização por cidade digitada | Sem recuperação remota ou criptografia extra do banco. Fotos originais da galeria são independentes |
 
 ### Regras que uma alteração precisa preservar
@@ -64,7 +70,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 1. O catálogo começa vazio. Nunca misturar as peças de demonstração às do usuário. Uma sugestão sempre aponta para IDs reais da instalação.
 2. Exigir parte de cima + parte de baixo + calçado, ou peça única + calçado. Camada e acessório são opcionais. Respeitar fixação e bloqueios. Excluir peças para lavar, emprestadas ou indisponíveis.
 3. Com poucas peças, mostrar o que existe ou explicar o que falta. O motor seleciona até cinco opções e considera até dez candidatos por categoria. A meta de três a cinco não autoriza duplicar ou inventar opções.
-4. O ranking considera formalidade, calor, estilo, preferência de cor, resistência à chuva, favoritos, variedade e uso. Abaixo de 19 °C ajustados, prioriza camada. A máxima do período define se as outras peças devem ser leves. A ocasião favorece ou desfavorece peças pelo nome, sem proibir. Chuva a partir de 50% favorece proteção. Considera sete registros de uso e dez recusas recentes. São eventos, não dias. Os pesos percentuais da proposta não estão implementados literalmente.
+4. O ranking considera formalidade, calor, estilo, preferência de cor, resistência à chuva, favoritos, variedade e uso. Abaixo de 19 °C ajustados, prioriza camada. A máxima do período define se as outras peças devem ser leves. A ocasião favorece ou desfavorece peças pelo nome, sem proibir. Chuva a partir de 50% favorece proteção. Considera sete registros de uso e dez recusas recentes, que são eventos, e segura por quatro dias o que foi usado ou está perto na agenda. O motivo de uma recusa ajusta as próximas sugestões. Os pesos percentuais da proposta não estão implementados literalmente.
 5. Preferência por IA local e controle humano. O modelo sugere, a pessoa corrige. Se o recorte falhar, preservar a possibilidade de usar o original. Não prometer precisão com base no conjunto de treino.
 
 ## 5. Mapa técnico
@@ -86,6 +92,8 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | [src/domain/adjust.ts](src/domain/adjust.ts) e [tela](src/screens/Adjust.tsx) | Inclusão, troca, retirada e fixação de peças |
 | [src/domain/dates.ts](src/domain/dates.ts) e [plan.ts](src/domain/plan.ts) | Datas de calendário e look agendado para o dia |
 | [src/domain/laundry.ts](src/domain/laundry.ts) e [tela](src/screens/Laundry.tsx) | Troca entre disponível e para lavar |
+| [rest.ts](src/domain/rest.ts), [opinions.ts](src/domain/opinions.ts), [history.ts](src/domain/history.ts), [stats.ts](src/domain/stats.ts) e [outlook.ts](src/domain/outlook.ts) | Pausa entre usos, motivo da recusa, histórico, estatísticas e previsão da agenda |
+| [reminders.ts](src/domain/reminders.ts) e [notify.native.ts](src/backend/notify.native.ts) | Lembretes agendados no aparelho |
 | [src/state/backup.ts](src/state/backup.ts), [tela](src/screens/Backup.tsx) e [arquivos](src/backend/file.native.ts) | Formato, validação, exportação e restauração do backup |
 | [tests/mvp.test.mjs](tests/mvp.test.mjs), [rules.test.mjs](tests/rules.test.mjs), [state.test.mjs](tests/state.test.mjs) e um arquivo por feature | Testes de domínio, das regras de sugestão, das features e de armazenamento com falhas simuladas, com o executor do Node |
 | [scripts/treinar.py](scripts/treinar.py) e [scripts/capturas.py](scripts/capturas.py) | Ferramentas de treinamento e geração de capturas para QA |
@@ -94,7 +102,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 **Fotos e IA.** Imagem salva com até 544 px no maior lado, miniatura de análise com até 112 px, silhueta normalizada em 24 × 24 e rede densa 576 → 128 → 11. As onze classes, incluindo bermuda simulada, alimentam seis grupos de uso. A cor vem de histograma e o recorte usa contraste com as bordas. O treinamento usa Fashion-MNIST, com [licença incluída](docs/LICENSE-Fashion-MNIST.txt). O modelo já está no Git. Rodar o treino novamente baixa o conjunto público e sobrescreve os pesos.
 
-**Clima.** A consulta envia o nome da cidade ao geocodificador e as coordenadas do município à previsão. Usa o primeiro resultado brasileiro, fuso local, próxima ocorrência da hora inicial e maior probabilidade de chuva no intervalo. Horas iguais significam 24 h. Prazo de 12 s por requisição. O contexto inicial é um exemplo manual de 23 °C, mínima de 17 °C e 10% de chuva. Confirmar licença, limites e privacidade antes de exploração comercial.
+**Clima.** A consulta envia o nome da cidade ao geocodificador e as coordenadas do município à previsão. Se houver mais de uma cidade com o nome, a pessoa escolhe pelo estado. Usa fuso local, próxima ocorrência da hora inicial e maior probabilidade de chuva no intervalo. Horas iguais significam 24 h. Prazo de 12 s por requisição. O contexto inicial é um exemplo manual de 23 °C, mínima de 17 °C e 10% de chuva. Confirmar licença, limites e privacidade antes de exploração comercial.
 
 ## 6. Ambiente, comandos e verificações
 
@@ -127,20 +135,21 @@ npx expo export --platform web --output-dir .cache/web
 python scripts/capturas.py
 ```
 
-**Distribuição.** O perfil EAS `qa` prevê APK interno e `production` prevê AAB. Ainda não há projeto EAS vinculado nem configuração de assinatura validada. `npm run build:qa` é um comando de build remota para uma decisão futura. A exportação Hermes não gera um instalador. Ver [guia de build](docs/execucao/android.md) quando Luís decidir avançar.
+**Distribuição.** O perfil EAS `qa` prevê APK interno e `production` prevê AAB. Não são usados: o APK sai de `npm run build:apk`, neste computador, assinado com a chave de Documentos/Veste-chave. `npm run build:qa` é uma build remota para uma decisão futura. Ver o [guia](docs/execucao/android.md).
 
 ## 7. Evidências e limites dos testes
 
 | Verificação | Resultado registrado |
 | --- | --- |
-| Testes, TypeScript e ESLint | Em 28/12, na 0.9.0, 85/85, tipagem e lint passaram |
+| Testes, TypeScript e ESLint | Em 30/12, na 0.15.0, 151/151, tipagem e lint passaram |
+| BlueStacks, Android 9 | APK 0.15.0 com 21/21 na regressão, e um roteiro próprio para cada versão desde a 0.9.1. A atualização da 0.9.11 para a 0.15.0 manteve os dados |
 | Expo | Na rodada de implementação, dependências compatíveis, Expo Doctor 20/20 e exportações Android Hermes e web concluídas. Metro respondeu ao manifesto e ao pedido do bundle Android |
 | Testes de domínio | Base incompleta e peça única, indisponibilidade e fixação, diversidade, camada térmica, chuva/cor/formalidade, rejeição e repetição, madrugada e foto sem contraste |
 | Integração externa | O adaptador consultou Curitiba das 20h à 1h com resposta real. O teste automatizado de intervalo usa dados fixos |
 | Navegador | Em 28/12, falhas de gravação, foto ausente, reparo e fotos do relato. Em 27/12, Chrome 390 × 844, cadastro e revisão de seis fotos sintéticas, grade, ocasião, favoritos, ajustes, registro de uso, agenda e reabertura após recarga. Favicon web ausente |
 | Modelo | Treinado de novo em 28/12 com espelhos, inclinações, pares de calçado e bermudas simuladas. 93,67% nos seis grupos do teste padrão, contra 92,69% do modelo 0.1.0 na mesma medição. Detalhes em [QA](docs/qa/android.md). Não mede desempenho em fotos reais |
 | Fotos do protótipo | Acertou quatro de seis grupos inicialmente e cinco de seis após ajuste de contraste na mesma amostra. A camiseta branca melhorou. Calça dobrada virou camisa. A amostra foi usada no ajuste e não mede desempenho em fotos reais |
-| Android físico | **Ainda não testado.** Permissões, câmera real, SQLite nativo, estabilidade e velocidade no aparelho continuam em aberto |
+| Android físico | **Ainda não testado.** Câmera real, fotos reais, Android 13 ou mais novo e velocidade em aparelho continuam em aberto |
 
 ### Roteiro de aceite no Android
 
@@ -184,12 +193,12 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 | P0 · Corrigido em 28/12, falta aparelho | Uma foto ausente impedia abrir o perfil inteiro | A peça abre como “Sem foto” e pode ser fotografada de novo. Coberto por testes e conferido no Chrome. Confirmar no SQLite do Android |
 | P0 · Corrigido em 28/12, falta aparelho | A tela mudava antes da conclusão de `save()` | A tela espera a gravação, avisa a falha e permite repetir. Falhas desfazem a foto e exclusões interrompidas terminam depois. Testar falta real de espaço e fechamento forçado no Android |
 | P1 · Melhorado em 28/12, falta aparelho | Bermuda branca em fundo claro e calçado com bico à direita eram confundidos com bolsa. A calça dobrada agora pede a categoria em vez de errar | Medir em fotos reais independentes, sobretudo roupas brancas, e o tempo de análise no aparelho. Orientar a abrir a peça com margem. Manter edição manual |
-| P1 · Limite atual | A previsão salva pode ficar velha e o primeiro município pode ser homônimo | Mostrar data de consulta, validade e UF, permitir escolha entre cidades e oferecer atualização sem sobrescrever valores manuais |
+| P1 · Corrigido na 0.9.4 e na 0.9.14 | A previsão salva podia ficar velha e o primeiro município podia ser homônimo | O Início avisa quando o clima é de outro dia e atualiza com um toque. Cidades de mesmo nome aparecem com o estado para escolha |
 | P1 · Corrigido na 0.14.0, falta aparelho | A grade travava a partir de 100 peças | Medido até 200 peças no BlueStacks. Repetir em aparelho de entrada |
 | P1 · Corrigido em 28/12 | “Lã” bloqueava “blazer” e “laranja” | Bloqueio por palavra inteira, coberto por testes. Um bloqueio por atributo continua como ideia |
 | P1 · Corrigido em 28/12 | Pico de calor ignorado, 14 ocasiões com só 3 resultados, look casual descrito como formal e bermuda empatada com calça no frio | Cobertos por testes e conferidos no Chrome com previsão simulada. Com 11 nomes do reconhecimento, as ocasiões geraram 13 listas distintas. Faculdade e Viagem coincidem. Avaliar as escolhas com um armário real |
 | P2 · Limite atual | Peças salvas antes desta correção mantêm “Médio” e “Casual” | Revisar aquecimento e formalidade ao editar a peça. Avaliar uma revisão em lote |
-| P1 · Teste pendente | Salvar em pasta, enviar e abrir o backup no Android usam módulos que só rodam no aparelho | Seguir o roteiro de QA antes de confiar no backup para dados reais |
+| P1 · Testado no BlueStacks, falta aparelho | Salvar em pasta, enviar e abrir o backup usam módulos do Android | Funcionou no emulador. Conferir no celular antes de confiar no backup para dados reais |
 | P2 · Calibrar | Pausa de quatro dias entre usos, seis graus para frio ou calor, 30 dias para esquecidas e três usos por calça na mala são valores de projeto | Ajustar com uso real |
 | P1 · Teste pendente | Mudança de disponibilidade, troca, fixação e reabertura de favoritos têm validações em pontos diferentes | Centralizar validação dos IDs e adicionar testes de integração para edição, exclusão, troca e reabertura |
 | P2 · Manutenção | Grande parte da interface está em `src/app/index.tsx` | As telas novas já nascem em src/screens. Extrair as antigas aos poucos, com comparação visual |
@@ -213,7 +222,7 @@ A classificação abaixo separa o que foi observado do que foi identificado em l
 
 ## 10. Git e rotina de manutenção
 
-Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), remoto `origin`, branch `main`. A tag [v0.1.0](https://github.com/lhrangelis/veste.-app/tree/v0.1.0) aponta para `2406998`, a [v0.1.1](https://github.com/lhrangelis/veste.-app/tree/v0.1.1) para `dd5b66b` e a [v0.1.2](https://github.com/lhrangelis/veste.-app/tree/v0.1.2) para o commit que atualizou versão e documentação dessa entrega.
+Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), remoto `origin`. O trabalho acontece na `feature`, e a `main` recebe as versões prontas. A tag [v0.1.0](https://github.com/lhrangelis/veste.-app/tree/v0.1.0) aponta para `2406998`, a [v0.1.1](https://github.com/lhrangelis/veste.-app/tree/v0.1.1) para `dd5b66b` e a [v0.1.2](https://github.com/lhrangelis/veste.-app/tree/v0.1.2) para o commit que atualizou versão e documentação dessa entrega.
 
 | Commit | Entrega |
 | --- | --- |

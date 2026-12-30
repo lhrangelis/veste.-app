@@ -207,44 +207,66 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 
 ## Pendente em Android físico
 
-- [ ] Lembretes no Android 13 ou mais novo: conceder e negar a permissão, inclusive depois de negar uma vez.
-- [ ] Receber o aviso com o aparelho parado por horas e depois de reiniciar.
-- [ ] Ver o ícone do aviso na barra de status.
-- [ ] Rolar o Guarda-roupa com um armário real e observar travamentos.
-- [ ] Digitar preço com vírgula no teclado do aparelho.
-- [ ] Recusar looks com motivo por alguns dias e avaliar se as sugestões melhoram.
-- [ ] Agendar um look para a semana e comparar o aviso com o clima do dia.
-- [ ] Registrar o uso por uma semana e avaliar se a pausa de quatro dias é adequada.
-- [ ] Excluir uma peça já usada e conferir o calendário.
-- [ ] Consultar a própria cidade e conferir o estado mostrado.
-- [ ] Conferir se as jaquetas alternadas fazem sentido em um armário real.
-- [ ] Conferir as sugestões com cores escritas à mão em um armário real.
-- [ ] Instalar o APK da 0.9.11 em um celular e seguir este roteiro a partir do cadastro.
-- [ ] Conferir peças brancas e pretas em tela OLED e com brilho baixo.
-- [ ] Comparar o recorte de uma roupa com estampa ou renda antes e depois de salvar.
-- [ ] Com TalkBack, conferir se a confirmação é lida inteira antes de sumir.
-- [ ] Favoritar looks do próprio armário e conferir se a explicação faz sentido.
-- [ ] Em um dia acima de 32°, conferir se as sugestões do Início estão leves o bastante.
-- [ ] Consultar a previsão em modo avião e com sinal fraco, e conferir a mensagem.
-- [ ] Usar por alguns dias e conferir se o aviso de clima antigo aparece na hora certa.
-- [ ] Cadastrar bermudas e calças reais, abertas e dobradas, e anotar quando o nome sair trocado.
-- [ ] Em Android 13 ou mais novo, conferir a abertura e o teclado, com navegação por gestos e por botões.
-- [ ] Enviar o backup por um app de mensagens e pelo Google Drive, abrir no destino e restaurar.
-- [ ] Alternar o tema do aparelho com o app em Automático. Conferir barra de status, teclado e leitura no sol. Quando houver APK, conferir o ícone em formatos diferentes.
-- [ ] Montar uma mala com a previsão real e outra com clima digitado. Marcar peças, fechar, reabrir e colocar os looks na agenda. Medir o tempo com o armário cheio.
-- [ ] Depois de 30 dias de uso real, conferir se a lista de esquecidas faz sentido e se o toque responde rápido.
-- [ ] Tocar em “Estou com frio” e “Estou com calor” em dias diferentes. Conferir se o look muda como esperado e se volta ao normal no dia seguinte.
-- [ ] Em Ajustar peças, retirar e incluir a camada, fixar duas peças, gerar outras sugestões e reabrir o app. As fixadas devem continuar.
-- [ ] Agendar um look para o dia seguinte, deixar o app em segundo plano durante a noite e conferir o Início pela manhã.
-- [ ] Registrar um uso, mandar duas peças para lavar, fechar e reabrir o app. Conferir a Lavanderia e liberar uma peça e depois todas.
+Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o bloco 1.
+
+### 1. Antes de usar com roupas de verdade
+
+- [ ] Instalar em um celular o APK mais recente, gerado por `npm run build:apk`, e cadastrar as primeiras peças.
 - [ ] No Perfil, salvar o backup em uma pasta e enviar para outro app. Desistir da escolha e repetir. Apagar o perfil de teste, restaurar e conferir fotos, favoritos e histórico.
-- [ ] Abrir via Expo Go, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
+- [ ] Enviar o backup por um app de mensagens e pelo Google Drive, abrir no destino e restaurar.
+- [ ] No APK, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
 - [ ] Revisar máscara, desfazer recorte e corrigir cor. Salvar, fechar o aplicativo e confirmar persistência de fotos no SQLite.
+- [ ] Com pouco espaço livre, tentar salvar uma peça. Esperado: aviso, formulário mantido e nova tentativa após liberar espaço.
+- [ ] Em perfil descartável, excluir peça e conta. Verificar se os dados continuam ausentes após reinício.
+
+### 2. Câmera e reconhecimento
+
+- [ ] Cadastrar bermudas e calças reais, abertas e dobradas, e anotar quando o nome sair trocado.
+- [ ] Fotografar roupa branca em lençol ou piso claro, com e sem margem. Anotar categoria sugerida, dúvidas e tempo de análise.
+- [ ] Comparar o recorte de uma roupa com estampa ou renda antes e depois de salvar.
+
+### 3. Sugestões e clima
+
 - [ ] Cadastrar camiseta, calça e dois tênis. Marcar um para lavar, verificar a única opção e indisponibilizar o outro. Esperado pedido de calçado.
 - [ ] Reativar, fixar um item, trocar outro e confirmar que o fixado permanece. Confirmar bloqueio de cor e rejeição.
 - [ ] Consultar cidade e revisar data, previsão e chuva. Com rede ausente, testar os campos manuais após o app estar aberto.
-- [ ] Consultar um dia de manhã fria e tarde quente e conferir a máxima e as peças leves. Comparar Academia, Praia, Barzinho e Casamento com o próprio armário e anotar escolhas estranhas.
+- [ ] Consultar a própria cidade e conferir o estado mostrado.
+- [ ] Consultar a previsão em modo avião e com sinal fraco, e conferir a mensagem.
+- [ ] Em Ajustar peças, retirar e incluir a camada, fixar duas peças, gerar outras sugestões e reabrir o app. As fixadas devem continuar.
+
+### 4. Android 13 ou mais novo
+
+- [ ] Lembretes no Android 13 ou mais novo: conceder e negar a permissão, inclusive depois de negar uma vez.
+- [ ] Receber o aviso com o aparelho parado por horas e depois de reiniciar.
+- [ ] Ver o ícone do aviso na barra de status.
+- [ ] Em Android 13 ou mais novo, conferir a abertura e o teclado, com navegação por gestos e por botões.
+
+### 5. Tela, teclado e acessibilidade
+
+- [ ] Rolar o Guarda-roupa com um armário real e observar travamentos.
+- [ ] Digitar preço com vírgula no teclado do aparelho.
+- [ ] Conferir peças brancas e pretas em tela OLED e com brilho baixo.
+- [ ] Com TalkBack, conferir se a confirmação é lida inteira antes de sumir.
+- [ ] Alternar o tema do aparelho com o app em Automático. Conferir barra de status, teclado e leitura no sol. Conferir o ícone em formatos diferentes.
 - [ ] Validar navegação com botão voltar, TalkBack, fonte ampliada, pouca memória, rotação da câmera e interrupção durante captura.
-- [ ] Fotografar roupa branca em lençol ou piso claro, com e sem margem. Anotar categoria sugerida, dúvidas e tempo de análise.
-- [ ] Com pouco espaço livre, tentar salvar uma peça. Esperado: aviso, formulário mantido e nova tentativa após liberar espaço.
-- [ ] Em perfil descartável, excluir peça e conta. Verificar se os dados continuam ausentes após reinício.
+
+### 6. Agenda, lavanderia e mala
+
+- [ ] Agendar um look para o dia seguinte, deixar o app em segundo plano durante a noite e conferir o Início pela manhã.
+- [ ] Registrar um uso, mandar duas peças para lavar, fechar e reabrir o app. Conferir a Lavanderia e liberar uma peça e depois todas.
+- [ ] Excluir uma peça já usada e conferir o calendário.
+- [ ] Montar uma mala com a previsão real e outra com clima digitado. Marcar peças, fechar, reabrir e colocar os looks na agenda. Medir o tempo com o armário cheio.
+
+### 7. Depois de alguns dias de uso
+
+- [ ] Recusar looks com motivo por alguns dias e avaliar se as sugestões melhoram.
+- [ ] Agendar um look para a semana e comparar o aviso com o clima do dia.
+- [ ] Registrar o uso por uma semana e avaliar se a pausa de quatro dias é adequada.
+- [ ] Conferir se as jaquetas alternadas fazem sentido em um armário real.
+- [ ] Conferir as sugestões com cores escritas à mão em um armário real.
+- [ ] Favoritar looks do próprio armário e conferir se a explicação faz sentido.
+- [ ] Em um dia acima de 32°, conferir se as sugestões do Início estão leves o bastante.
+- [ ] Usar por alguns dias e conferir se o aviso de clima antigo aparece na hora certa.
+- [ ] Depois de 30 dias de uso real, conferir se a lista de esquecidas faz sentido e se o toque responde rápido.
+- [ ] Tocar em “Estou com frio” e “Estou com calor” em dias diferentes. Conferir se o look muda como esperado e se volta ao normal no dia seguinte.
+- [ ] Consultar um dia de manhã fria e tarde quente e conferir a máxima e as peças leves. Comparar Academia, Praia, Barzinho e Casamento com o próprio armário e anotar escolhas estranhas.
