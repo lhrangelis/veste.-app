@@ -2,7 +2,7 @@
 
 **Atualização em 30/12/2026 · MVP v0.16.0 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — A `feature` está na 0.16.0 e a `main` na 0.15.0, e não há erro conhecido em aberto. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
+> **Onde paramos** — A `feature` está na 0.16.0, sem erro conhecido em aberto. A `main` está na 0.15.0 e ainda tem a falha do look incompleto, corrigida na 0.15.1. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
 >
 > **O que já foi feito.** Uma feature por versão, da 0.2.0 à 0.9.0. Correção dos [achados do BlueStacks](docs/qa/achados-0.9.0.md), da 0.9.1 à 0.9.3. Sugestões S01 a S08, da 0.9.4 à 0.9.11. [Proposta](docs/qa/proposta-0.9.11.md) completa, da 0.9.12 à 0.15.0. Pendências que não dependem de celular, na 0.15.1 e na 0.16.0. A `feature` foi levada à `main` em 29/12 e em 30/12, e continua sendo a branch de trabalho.
 >
@@ -236,6 +236,7 @@ Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), 
 | `c479f5e` | 0.1.1: novo treino do reconhecimento |
 | `921501a` | 0.1.1: contorno de peças claras e pedido de categoria na dúvida |
 | `c9a2881` | 0.1.2: máxima do dia, ocasiões, formalidade e bloqueio por palavra |
+| Tags `v0.15.1` e `v0.16.0` | Looks incompletos e conferência de peças em lote, na branch `feature` |
 | Tags `v0.9.12` a `v0.15.0` | Correções C01 a C04 e recursos R01 a R06 da proposta, um por versão, feitos na branch `feature` e já na `main` |
 | Tags `v0.9.1` a `v0.9.11` | Correções P01 a P14 e sugestões S01 a S08 do teste no BlueStacks, feitas na branch `feature` e já na `main` |
 | Tags `v0.2.0` a `v0.9.0` | Uma feature por versão, feitas na branch `feature` e já na `main`, com um commit da feature e um da versão |
