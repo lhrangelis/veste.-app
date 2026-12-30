@@ -38,6 +38,8 @@ import {
   statuses,
   styles,
   events,
+  formals,
+  warms,
   rank,
   combine,
   called,
@@ -75,6 +77,8 @@ import { briefly, count, placed, some } from "../domain/text";
 import { expired, savedAt } from "../domain/validity";
 import { degrees, price, typed } from "../domain/number";
 import { Stats } from "../screens/Stats";
+import { Review, ReviewBox } from "../screens/Review";
+import { batch, settle, toReview, type Doubt } from "../domain/review";
 import { Reminders } from "../screens/Reminders";
 import { backupDue } from "../domain/reminders";
 import { canRemind, schedule } from "../backend/notify";
@@ -93,7 +97,6 @@ const tabs = [
   "Perfil",
 ];
 const icons: Icon[] = ["home", "grid", "plus", "calendar", "user"];
-const formal = ["Casual", "Arrumado", "Formal"];
 const today = () => dateText(new Date());
 const hour = (h: number) => String(h).padStart(2, "0") + "h";
 const fresh = (c: Context) =>
@@ -293,7 +296,13 @@ export default function Home() {
         return true;
       }
       setPage(
-        page === 5 || page === 6 ? 1 : page === 9 ? 3 : page === 10 ? 4 : 0,
+        page === 5 || page === 6 || page === 11
+          ? 1
+          : page === 9
+            ? 3
+            : page === 10
+              ? 4
+              : 0,
       );
       scroll.current?.scrollTo({ y: 0, animated: false });
       ask(false);
@@ -643,6 +652,8 @@ export default function Home() {
   // Uma foto nova, inclusive de peça já cadastrada, precisa ir para o disco.
   const newPhoto = (x: Item) =>
     items.find((i) => i.id === x.id)?.photo === x.photo ? undefined : x;
+  // Quem salva pelo formulário já viu aquecimento e formalidade.
+  const seen = (x: Item) => ({ ...x, reviewed: true });
   // Em peça nova, aquecimento e formalidade acompanham o nome e a categoria
   // enquanto a pessoa não escolher outro valor. Peça já salva não muda sozinha.
   function describe(change: { name?: string; category?: number }) {
@@ -667,7 +678,10 @@ export default function Home() {
       note("Confira o preço. Use, por exemplo, 129,90.");
       return;
     }
-    const ok = await persist(putPiece(latest.current, draft), newPhoto(draft));
+    const ok = await persist(
+      putPiece(latest.current, seen(draft)),
+      newPhoto(draft),
+    );
     if (!ok) return;
     reset();
     filterBy(0);
@@ -682,6 +696,19 @@ export default function Home() {
     if (!ok) return;
     reset();
     go(1);
+  }
+  async function review(shown: Doubt[], chosen: string[], left: number) {
+    const ok = await persist({
+      items: settle(latest.current.items, shown, chosen),
+    });
+    if (!ok) return;
+    reset();
+    go(left ? 11 : 1);
+    done(
+      chosen.length
+        ? some(chosen.length, "peça ajustada.", "peças ajustadas.")
+        : "Peças mantidas como estavam.",
+    );
   }
   function update(p: Partial<Context>) {
     setC({ ...c, ...p });
@@ -852,6 +879,8 @@ export default function Home() {
     const days = daysBetween(toDate(day)!, date);
     return days >= 0 && days <= reach;
   });
+  const unsure = page === 1 || page === 11 ? toReview(items) : [],
+    now = unsure.slice(0, batch);
   const washing = items.filter((x) => x.status === dirty);
   const used = items.filter((x) => worn.includes(x.id) && !x.status);
   const brand = (
@@ -877,6 +906,7 @@ export default function Home() {
       )}
       <Btn text="Adicionar peça" kind="primary" icon="plus" on={() => go(5)} />
       <LaundryBox pieces={washing} release={(list) => launder(list, washed)} />
+      <ReviewBox total={unsure.length} open={() => go(11)} />
       <ForgottenBox list={asleep} suggest={wake} />
       <Field
         label="Buscar"
@@ -892,7 +922,7 @@ export default function Home() {
       />
     </>
   );
-  const active = [0, 1, 2, 3, 4, 1, 1, 0, 0, 3, 4][page];
+  const active = [0, 1, 2, 3, 4, 1, 1, 0, 0, 3, 4, 1][page];
   return (
     <Theme.Provider value={theme}>
       {/* Em telas largas, as laterais seguem o tema. */}
@@ -1337,13 +1367,13 @@ export default function Home() {
                     />
                     <Choices
                       label="Formalidade"
-                      values={formal}
+                      values={formals}
                       value={draft.formal}
                       set={(formal) => edit({ ...draft, formal })}
                     />
                     <Choices
                       label="Aquecimento"
-                      values={["Leve", "Médio", "Quente"]}
+                      values={warms}
                       value={draft.warm}
                       set={(warm) => edit({ ...draft, warm })}
                     />
@@ -1391,7 +1421,10 @@ export default function Home() {
                                 Number.isNaN(draft.price)
                               )
                                 return;
-                              const next = putPiece(latest.current, draft);
+                              const next = putPiece(
+                                latest.current,
+                                seen(draft),
+                              );
                               const ok = await persist(
                                 {
                                   ...next,
@@ -1674,6 +1707,24 @@ export default function Home() {
                       open={openPiece}
                     />
                     <Btn text="Voltar ao perfil" kind="link" on={() => go(4)} />
+                  </>
+                )}
+                {page === 11 && (
+                  <>
+                    {top("Conferir peças", "Guarda-roupa")}
+                    <Review
+                      key={now.map((x) => x.piece.id).join()}
+                      list={now}
+                      total={unsure.length}
+                      save={(chosen) =>
+                        review(now, chosen, unsure.length - now.length)
+                      }
+                    />
+                    <Btn
+                      text="Voltar ao armário"
+                      kind="link"
+                      on={() => go(1)}
+                    />
                   </>
                 )}
                 {page === 7 && (

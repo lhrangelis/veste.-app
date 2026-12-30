@@ -39,6 +39,9 @@ export const events = [
   "Jantar",
   "Evento formal",
 ];
+// Nomes de `warm` e `formal`.
+export const warms = ["Leve", "Médio", "Quente"];
+export const formals = ["Casual", "Arrumado", "Formal"];
 const levels = ["descontraído", "arrumado", "formal"];
 export type Item = {
   id: string;
@@ -54,6 +57,8 @@ export type Item = {
   photo: string;
   // Em reais. Opcional, só para o custo por uso.
   price?: number;
+  // Aquecimento e formalidade já vistos pela pessoa. Ausente até a 0.15.1.
+  reviewed?: boolean;
 };
 export type Context = {
   city: string;
