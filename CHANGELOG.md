@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.15.1 · 30/12/2026 · Looks incompletos
+
+[Detalhes e decisões](docs/historico/v0.15.1.md) e [capturas](docs/telas/v0.15.1). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Corrigido um erro que fechava o app.** Excluir uma peça da mala e depois enviar a mala à agenda podia deixar um look com uma peça só, e o Início não abria naquele dia.
+- Um dia da mala que perdeu peça aparece como incompleto e fica fora da agenda, com aviso.
+- Favorito ou look agendado que deixou de ter base ou calçado, por mudança de categoria, aparece como incompleto.
+- 161 testes.
+
 ## 0.15.0 · 29/12/2026 · Lembretes
 
 [Detalhes e decisões](docs/historico/v0.15.0.md) e [capturas](docs/telas/v0.15.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

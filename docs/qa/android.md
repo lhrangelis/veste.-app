@@ -1,4 +1,4 @@
-# QA • Veste. 0.15.0
+# QA • Veste. 0.15.1
 
 ## Executado no computador
 
@@ -204,6 +204,11 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 3 testes em `npm test`: horários, data do lembrete de backup e restauração.
 - APK final assinado, três arquiteturas, 74 MB. Atualização sobre a 0.9.11 manteve peças, usos e calendário. As 21 verificações da regressão P06 a P14 passaram, e o percurso completo no Chrome também.
 - BlueStacks, Android 9: ligar, reabrir sem duplicar, receber o aviso com o app fechado, abrir pelo aviso e desligar. A data do aparelho foi adiantada para o teste.
+
+### 0.15.1 · Looks incompletos, 30/12/2026
+
+- 10 testes de integração em `npm test`, com gravação e reabertura a cada passo.
+- BlueStacks, Android 9: o erro foi reproduzido no APK 0.15.0 e não ocorre na 0.15.1. Também conferidos a agenda já defeituosa, a mala incompleta e o favorito com categoria trocada.
 
 ## Pendente em Android físico
 

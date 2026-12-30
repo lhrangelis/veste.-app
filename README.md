@@ -1,4 +1,4 @@
-# Veste. · Android 0.15.0
+# Veste. · Android 0.15.1
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,13 +8,12 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.15.0
+## Novidades da 0.15.1
 
-- **Lembretes opcionais.** Um aviso no horário em que você se arruma e outro quando o backup estiver atrasado.
+- **O app não fecha mais por causa de um look incompleto.** Excluir uma peça da mala e enviar a mala à agenda podia impedir a abertura do Início.
+- **Looks incompletos ficam claros.** Favoritos, agenda e mala avisam quando falta peça.
 
-Esta versão encerra a [proposta](docs/qa/proposta-0.9.11.md): cores e variedade nas sugestões, cidade certa, histórico preservado, menos repetição, previsão na agenda, motivo da recusa, estatísticas e armário grande.
-
-<img src="docs/telas/v0.15.0/01-perfil.png" alt="Lembretes no Perfil" width="30%"> <img src="docs/telas/v0.15.0/02-aviso.png" alt="Aviso do look do dia" width="30%">
+<img src="docs/telas/v0.15.1/01-mala.png" alt="Dia incompleto na mala" width="30%"> <img src="docs/telas/v0.15.1/02-agenda.png" alt="Aviso ao agendar a mala" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 
