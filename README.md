@@ -1,4 +1,4 @@
-# Veste. · Android 0.16.1
+# Veste. · Android 0.16.2
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,13 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.16.1
+## Novidades da 0.16.2
 
-- **Código mais organizado.** Cada tela agora tem o próprio arquivo. Nada muda para quem usa.
+- **Recusas por calor ou frio têm prazo.** “Muito quente” e “Pouco quente” ajustam as sugestões por 30 dias. O que você recusou no verão não atrapalha mais o inverno.
 
-A novidade mais recente é [conferir peças de uma vez](docs/historico/v0.16.0.md), da 0.16.0.
-
-<img src="docs/telas/v0.16.1/01-inicio.png" alt="Início" width="30%"> <img src="docs/telas/v0.16.1/02-planejamento.png" alt="Planejamento" width="30%">
+<img src="docs/telas/v0.16.2/01-recusa-antiga.png" alt="Recusas antigas não tiram a jaqueta" width="30%"> <img src="docs/telas/v0.16.2/02-recusa-recente.png" alt="Recusas recentes ainda ajustam" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

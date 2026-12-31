@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.16.2 · 30/12/2026 · Recusas com prazo
+
+[Detalhes e decisões](docs/historico/v0.16.2.md) e [capturas](docs/telas/v0.16.2). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **“Muito quente” e “Pouco quente” valem por 30 dias.** Antes, recusas do verão continuavam a esconder a jaqueta no inverno.
+- “Não combinam” e “Não gosto de uma peça” seguem valendo, porque não dependem da estação.
+- 168 testes.
+
 ## 0.16.1 · 30/12/2026 · Telas em arquivos próprios
 
 [Detalhes e decisões](docs/historico/v0.16.1.md) e [capturas](docs/telas/v0.16.1). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

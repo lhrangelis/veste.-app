@@ -1,4 +1,4 @@
-# QA • Veste. 0.16.1
+# QA • Veste. 0.16.2
 
 ## Executado no computador
 
@@ -220,6 +220,11 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 
 - Chrome: 69 estados comparados antes e depois, com imagem, estrutura e dados gravados idênticos.
 - BlueStacks, Android 9, com o APK final de três arquiteturas: todas as telas abertas sem erro e regressão P06 a P14.
+
+### 0.16.2 · Recusas com prazo, 30/12/2026
+
+- 2 testes novos em `npm test`: prazo no limite, relógio atrasado, gosto preservado e mala de viagem.
+- BlueStacks, Android 9: três recusas antigas não tiram mais a jaqueta. Três recusas recentes ainda ajustam, com o aviso no texto.
 
 ## Pendente em Android físico
 
