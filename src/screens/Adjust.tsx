@@ -2,9 +2,10 @@ import React from "react";
 import { View, Text } from "react-native";
 import { useTheme, Btn, Flat } from "../ui";
 import { categories, type Item } from "../domain/looks";
-import { exclude, include, optional, slots } from "../domain/adjust";
+import { exclude, include, maxExtras, optional, slots } from "../domain/adjust";
 import { Tiles } from "./Tiles";
 
+const has = (pieces: Item[], id: string) => pieces.some((x) => x.id === id);
 export function Adjust({
   pieces,
   stock,
@@ -27,41 +28,59 @@ export function Adjust({
         Fixe quantas peças quiser. As sugestões seguintes giram em torno delas.
       </Text>
       {slots(pieces).map((category) => {
-        const piece = pieces.find((x) => x.category === category),
-          others = stock.filter(
-            (x) => x.category === category && x.id !== piece?.id,
-          ),
-          fixed = !!piece && locks.includes(piece.id);
-        if (!piece && !others.length) return null;
+        const own = pieces.filter((x) => x.category === category),
+          extras = category === 5,
+          all = stock.filter((x) => x.category === category),
+          others = all.filter((x) => !own.some((p) => p.id === x.id)),
+          fixed = (x: Item) => locks.includes(x.id),
+          // Uma peça fixada só sai do lugar depois de desafixada.
+          open = extras || !own.some(fixed);
+        if (!own.length && !others.length) return null;
         return (
           <View key={category} style={{ gap: 8 }}>
             <Text style={s.meta}>{categories[category]}</Text>
-            <Text style={s.label}>
-              {piece ? piece.name + " · " + piece.color : "Nenhuma neste look"}
-            </Text>
-            <View style={s.wrap}>
-              {piece && (
-                <Btn
-                  text={fixed ? "Desafixar" : "Fixar"}
-                  icon={fixed ? "lock" : "unlock"}
-                  kind={fixed ? "active" : "normal"}
-                  on={() => lock(piece.id, !fixed)}
-                />
-              )}
-              {piece && !fixed && optional.includes(category) && (
-                <Btn
-                  text="Retirar"
-                  icon="minus"
-                  on={() => change(exclude(pieces, piece.id))}
-                />
-              )}
-            </View>
-            {!fixed && others.length > 0 && (
+            {!own.length && <Text style={s.label}>Nenhuma neste look</Text>}
+            {own.map((piece) => (
+              <View key={piece.id} style={{ gap: 8 }}>
+                <Text style={s.label}>{piece.name + " · " + piece.color}</Text>
+                <View style={s.wrap}>
+                  <Btn
+                    text={fixed(piece) ? "Desafixar" : "Fixar"}
+                    label={
+                      (fixed(piece) ? "Desafixar " : "Fixar ") + piece.name
+                    }
+                    icon={fixed(piece) ? "lock" : "unlock"}
+                    kind={fixed(piece) ? "active" : "normal"}
+                    on={() => lock(piece.id, !fixed(piece))}
+                  />
+                  {!fixed(piece) && optional.includes(category) && (
+                    <Btn
+                      text="Retirar"
+                      label={"Retirar " + piece.name}
+                      icon="minus"
+                      on={() => change(exclude(pieces, piece.id))}
+                    />
+                  )}
+                </View>
+              </View>
+            ))}
+            {extras && others.length > 0 && (
+              <Text style={s.note}>
+                Até {maxExtras} por look. Dois do mesmo tipo, como dois cintos,
+                trocam de lugar.
+              </Text>
+            )}
+            {open && others.length > 0 && (
               <Tiles
-                pieces={piece ? [piece, ...others] : others}
-                chosen={piece ? [piece.id] : []}
-                action={piece ? "Trocar por" : "Incluir"}
-                tap={(x) => change(include(pieces, x))}
+                pieces={[...own, ...others]}
+                chosen={own.map((x) => x.id)}
+                action={own.length && !extras ? "Trocar por" : "Incluir"}
+                tap={(x) => {
+                  // Um acessório fixado não sai para dar lugar a outro.
+                  const next = include(pieces, x);
+                  if (locks.every((id) => !has(pieces, id) || has(next, id)))
+                    change(next);
+                }}
               />
             )}
           </View>

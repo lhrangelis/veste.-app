@@ -1,6 +1,6 @@
 import { core, learn, type Why } from "./opinions.ts";
 import { repeated, resting, tired } from "./rest.ts";
-import { blocker, guide, hues, matcher } from "./rules.ts";
+import { blocker, guide, hues, kindOf, matcher } from "./rules.ts";
 export { blocker, normalized, traits } from "./rules.ts";
 export const categories = [
   "Parte de cima",
@@ -232,32 +232,51 @@ export function combine(
             x.warm >= jackets[0].warm && (!wet || x.rain >= jackets[0].rain),
         )
       : [];
-  const extra = near(
-    extras.filter(
-      (x) =>
-        fixed(x) ||
-        ((x.liked || x.style === ctx.style || occasion.good(x.name)) &&
-          !occasion.bad(x.name)),
-    ),
+  const suits = extras.filter(
+    (x) =>
+      (x.liked || x.style === ctx.style || occasion.good(x.name)) &&
+      !occasion.bad(x.name),
   );
+  // Um segundo acessório só entra se for favorito ou pedido pela ocasião, e de
+  // outro tipo. Sozinho, cada um continua como alternativa.
+  const second = (x: Item) =>
+    suits.find(
+      (y) =>
+        (y.liked || occasion.good(y.name)) &&
+        kindOf(x.name) >= 0 &&
+        kindOf(y.name) >= 0 &&
+        kindOf(x.name) !== kindOf(y.name),
+    );
+  const pinned = extras.filter(fixed),
+    single = near(suits).map((x) => [x]),
+    pairs = single.flatMap(([x]) => {
+      const y = second(x);
+      // O melhor dos dois conta na nota, como se estivesse sozinho.
+      return y ? [quality(y) > quality(x) ? [y, x] : [x, y]] : [];
+    });
+  const sets: Item[][] = pinned.length
+    ? [pinned]
+    : single.length
+      ? [...pairs, ...single]
+      : [[]];
   const finishes = (layers.length ? layers : [null]).flatMap((layer) =>
-    (extra.length ? extra : [null]).map((x) => [layer, x] as const),
+    sets.map((extra) => [layer, extra] as const),
   );
   const build = (
     base: Item[],
     shoe: Item,
     [layer, extra]: (typeof finishes)[number],
   ) => {
-    const pieces = [
-      ...base,
-      ...(layer ? [layer] : []),
-      shoe,
-      ...(extra ? [extra] : []),
-    ];
+    const pieces = [...base, ...(layer ? [layer] : []), shoe, ...extra];
+    // O segundo acessório é um extra: não muda a nota do look.
+    const rated = pieces.slice(
+      0,
+      pieces.length - Math.max(0, extra.length - 1),
+    );
     const ids = pieces.map((x) => x.id);
     const colors = new Set(pieces.flatMap((x) => hues(x.color)));
     const score =
-      pieces.reduce((a, x) => a + quality(x), 0) / pieces.length -
+      rated.reduce((a, x) => a + quality(x), 0) / rated.length -
       Math.max(0, colors.size - 2) * 2 +
       (favorites.some((r) => key(r.ids) === key(ids)) ? 2 : 0) -
       (uses.some((r) => key(r.ids) === key(ids)) ? 4 : 0) -

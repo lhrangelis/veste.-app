@@ -50,7 +50,10 @@ export function Grid({
           </Text>
           <Text style={s.note}>
             {x.color} · {statuses[x.status]}
-            {uses ? " · " + some(uses.get(x.id) ?? 0, "uso", "usos") : ""}
+            {uses
+              ? " · " +
+                some(uses.get(x.id) ?? 0, "uso", "usos").replace(" ", "\u00a0")
+              : ""}
           </Text>
         </Pressable>
       )}

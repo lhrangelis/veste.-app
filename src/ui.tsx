@@ -269,6 +269,9 @@ export function Flat({
   small?: boolean;
 }) {
   const { c } = useTheme();
+  // As duas primeiras em destaque. As outras em linhas de duas ou de três.
+  const rest = pieces.length - 2,
+    third = rest === 3 || rest > 4;
   return (
     <View
       style={{
@@ -286,7 +289,7 @@ export function Flat({
           key={x.id}
           piece={x}
           style={{
-            width: i < 2 ? "49%" : pieces.length === 5 ? "32%" : "43%",
+            width: i < 2 ? "49%" : third ? "32%" : "43%",
             aspectRatio: small ? 1.6 : i < 2 ? 1.1 : 1.3,
           }}
         />

@@ -1,4 +1,4 @@
-import { tidy } from "./adjust.ts";
+import { maxExtras, tidy } from "./adjust.ts";
 import { keep } from "./history.ts";
 import { blocker, key, statuses } from "./looks.ts";
 import type { Context, Item, RecordLook } from "./looks.ts";
@@ -16,7 +16,7 @@ export type Outfit = {
   pieces: Item[];
   // Quantas peças já saíram do armário.
   lost: number;
-  // Tem base e calçado, sem duas peças para o mesmo lugar.
+  // Tem base e calçado, sem duas peças para o mesmo lugar. Acessórios, até três.
   whole: boolean;
   // Peças que impedem o uso agora, com o motivo.
   problems: { piece: Item; reason: string }[];
@@ -27,7 +27,7 @@ function dressed(pieces: Item[]) {
   const n = (category: number) =>
     pieces.filter((x) => x.category === category).length;
   const base = n(3) ? n(3) === 1 && !n(0) && !n(1) : n(0) === 1 && n(1) === 1;
-  return base && n(4) === 1 && n(2) <= 1 && n(5) <= 1;
+  return base && n(4) === 1 && n(2) <= 1 && n(5) <= maxExtras;
 }
 export function outfit(ids: string[], items: Item[], avoid: string): Outfit {
   const pieces = ids.flatMap((id) => items.find((x) => x.id === id) ?? []),

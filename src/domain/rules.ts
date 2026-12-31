@@ -59,6 +59,25 @@ export function blocker(avoid: string) {
     match(x.name) || match(x.color);
 }
 
+// Acessórios que ocupam o mesmo lugar. Dois do mesmo tipo não vão juntos.
+const kinds = [
+  "boné, chapéu, gorro, boina, viseira",
+  "cinto, suspensório",
+  "bolsa, mochila, pochete, carteira, sacola",
+  "óculos",
+  "relógio",
+  "gravata",
+  "cachecol, lenço, echarpe, pashmina",
+  "colar, corrente, gargantilha",
+  "brinco",
+  "pulseira, bracelete",
+  "anel",
+  "luva",
+  "guarda-chuva, sombrinha",
+].map((terms) => matcher(terms.split(",")));
+// Tipo do acessório pelo nome, ou -1 quando o nome não diz.
+export const kindOf = (name: string) => kinds.findIndex((match) => match(name));
+
 // Na mesma ordem de `events`. `good` e `bad` são palavras do nome da peça e
 // `styles` são índices da lista de estilos. Orientam a nota, sem proibir.
 type Occasion = {
