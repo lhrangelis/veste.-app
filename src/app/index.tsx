@@ -33,7 +33,7 @@ import {
   type Context,
   type RecordLook,
 } from "../domain/looks";
-import { clean, read, restore, save, type Data } from "../state/data";
+import { clean, read, restore, save, shot, type Data } from "../state/data";
 import { AddPiece } from "../screens/AddPiece";
 import { Home as Today } from "../screens/Home";
 import { Outing } from "../screens/Outing";
@@ -645,11 +645,16 @@ export default function Home() {
         aspect: [1, 1],
         quality: 0.9,
       };
+      // Se não der para guardar, só se perde a volta à peça certa caso o
+      // Android feche o app durante a foto.
+      if (!restored && target)
+        await shot.keep(target, instant()).catch(() => {});
       const result =
         restored ??
         (await (camera
           ? picker.launchCameraAsync(options)
           : picker.launchImageLibraryAsync(options)));
+      if (!restored && target) await shot.forget().catch(() => {});
       if (result.canceled) return;
       setBusy("Analisando no aparelho…");
       const { photo, guess, cut } = await analyze(result.assets[0]);
@@ -687,21 +692,30 @@ export default function Home() {
       setBusy("");
     }
   }
-  useEffect(() => {
-    if (ready && Platform.OS === "android")
-      picker
-        .getPendingResultAsync()
-        .then((r) => {
-          if (r && "assets" in r && !r.canceled) void capture(false, r);
-        })
-        .catch(() => note("Selecione novamente a foto."));
-  }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
   function openPiece(x: Item) {
     pair([]);
     edit(x);
     setCost(typed(x.price));
     go(6);
   }
+  useEffect(() => {
+    if (ready && Platform.OS === "android")
+      picker
+        .getPendingResultAsync()
+        .then(async (r) => {
+          const piece = await shot.take(items, instant());
+          if (r && "assets" in r && !r.canceled)
+            void capture(false, r, piece ?? undefined);
+          else if (piece) {
+            // O app inteiro foi fechado e a foto se perdeu.
+            openPiece(piece);
+            note(
+              "O Android fechou o Veste antes de receber a foto. Escolha ou tire de novo.",
+            );
+          }
+        })
+        .catch(() => note("Selecione novamente a foto."));
+  }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
   // Uma foto nova, inclusive de peça já cadastrada, precisa ir para o disco.
   const newPhoto = (x: Item) =>
     items.find((i) => i.id === x.id)?.photo === x.photo ? undefined : x;
