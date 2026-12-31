@@ -1,4 +1,4 @@
-# QA • Veste. 0.16.5
+# QA • Veste. 0.16.6
 
 ## Executado no computador
 
@@ -241,8 +241,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 1 teste novo em `npm test`: o tempo do aviso com e sem “Desfazer”.
 - BlueStacks, Android 9: desfazer a limpeza de recusas, um uso removido, um favorito e um “Não curti”, com os dados conferidos depois de fechar e reabrir.
 
+### 0.16.6 · Foto na peça certa, 30/12/2026
+
+- 4 testes novos em `npm test`: volta à peça certa em outra execução, anotação ausente, ilegível ou antiga e falha de leitura.
+- BlueStacks, Android 9: refazer a foto pela galeria, desistir e repetir. Com o processo encerrado durante a escolha, a peça reabre com o nome editado e o aviso.
+
 ## Pendente em Android físico
 
+- [ ] Com “Não manter atividades” ligado nas opções do desenvolvedor, refazer a foto de uma peça pela câmera e conferir se ela volta para a mesma peça.
 Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o bloco 1.
 
 ### 1. Antes de usar com roupas de verdade

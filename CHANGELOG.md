@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.16.6 · 30/12/2026 · Foto na peça certa
+
+[Detalhes e decisões](docs/historico/v0.16.6.md) e [capturas](docs/telas/v0.16.6). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Refazer a foto de uma peça funciona mesmo se o Android fechar o app durante a câmera.** A foto volta para a mesma peça ou, se o aparelho a perdeu, o app reabre a peça e pede outra.
+- O que já tinha sido mudado no formulário também volta.
+- 179 testes.
+
 ## 0.16.5 · 30/12/2026 · Desfazer
 
 [Detalhes e decisões](docs/historico/v0.16.5.md) e [capturas](docs/telas/v0.16.5). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
