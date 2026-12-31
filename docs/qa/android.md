@@ -1,4 +1,4 @@
-# QA • Veste. 0.16.2
+# QA • Veste. 0.16.3
 
 ## Executado no computador
 
@@ -225,6 +225,11 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 
 - 2 testes novos em `npm test`: prazo no limite, relógio atrasado, gosto preservado e mala de viagem.
 - BlueStacks, Android 9: três recusas antigas não tiram mais a jaqueta. Três recusas recentes ainda ajustam, com o aviso no texto.
+
+### 0.16.3 · Busca flexível, 30/12/2026
+
+- 4 testes novos em `npm test`: ordem, plural e gênero, digitação em andamento, categoria e estilo, situação.
+- BlueStacks, Android 9: “camisa preta”, “calcados”, busca sem resultado e volta à lista completa.
 
 ## Pendente em Android físico
 

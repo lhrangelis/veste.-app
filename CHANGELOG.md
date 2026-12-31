@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.16.3 · 30/12/2026 · Busca flexível
+
+[Detalhes e decisões](docs/historico/v0.16.3.md) e [capturas](docs/telas/v0.16.3). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **A busca do Guarda-roupa aceita plural, feminino e qualquer ordem.** “Camisas pretas” acha a “Camisa” de cor “Preto”.
+- Também procura por categoria e estilo, como “calçados” ou “camisa clássica”.
+- Uma busca sem resultado diz isso, em vez de parecer um armário vazio.
+- 172 testes.
+
 ## 0.16.2 · 30/12/2026 · Recusas com prazo
 
 [Detalhes e decisões](docs/historico/v0.16.2.md) e [capturas](docs/telas/v0.16.2). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
