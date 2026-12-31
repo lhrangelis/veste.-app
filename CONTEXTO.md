@@ -1,8 +1,8 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 30/12/2026 · MVP v0.21.0 · Android primeiro · Português brasileiro**
+**Atualização em 30/12/2026 · MVP v0.22.0 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — A `feature` está na 0.21.0, sem erro conhecido em aberto. A `main` está na 0.15.0 e ainda tem a falha do look incompleto, corrigida na 0.15.1. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
+> **Onde paramos** — A `feature` está na 0.22.0, sem erro conhecido em aberto. A `main` está na 0.15.0 e ainda tem a falha do look incompleto, corrigida na 0.15.1. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
 >
 > **O que já foi feito.** Uma feature por versão, da 0.2.0 à 0.9.0. Correção dos [achados do BlueStacks](docs/qa/achados-0.9.0.md), da 0.9.1 à 0.9.3. Sugestões S01 a S08, da 0.9.4 à 0.9.11. [Proposta](docs/qa/proposta-0.9.11.md) completa, da 0.9.12 à 0.15.0. Pendências que não dependem de celular, na 0.15.1, na 0.16.0 e na 0.16.1. A `feature` foi levada à `main` em 29/12 e em 30/12, e continua sendo a branch de trabalho.
 >
@@ -20,7 +20,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.21.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch feature, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.22.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch feature, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
 **Como interpretar este arquivo** — Ele registra o estado conhecido em 30/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
@@ -77,12 +77,12 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 | Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.21.0, versionCode 45 |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.22.0, versionCode 46 |
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Estado, gravação, câmera, navegação, ações e mensagens. Todas as telas compartilham uma rota |
 | [src/screens](src/screens) | Uma tela ou caixa por arquivo: `Home`, `Wardrobe`, `Outing` (Montar look), `Planner`, `Profile`, `AddPiece`, `PieceForm`. A moldura fica em `Shell` |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
 | [src/domain/looks.ts](src/domain/looks.ts) | Tipos, categorias, estilos, ocasiões, filtros, composição e ordenação |
-| [src/domain/search.ts](src/domain/search.ts) | Busca do Guarda-roupa |
+| [src/domain/search.ts](src/domain/search.ts) e [shelf.ts](src/domain/shelf.ts) | Busca, filtros e ordem do Guarda-roupa |
 | [src/domain/review.ts](src/domain/review.ts) e [tela](src/screens/Review.tsx) | Conferência em lote de aquecimento e formalidade |
 | [src/domain/wardrobe.ts](src/domain/wardrobe.ts) | Validade de um look salvo e ajuste dos dados quando uma peça muda ou sai |
 | [src/domain/rules.ts](src/domain/rules.ts) | Bloqueio por palavra inteira, guia das ocasiões e valores iniciais do cadastro |

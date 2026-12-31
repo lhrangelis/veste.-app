@@ -1,4 +1,4 @@
-# QA • Veste. 0.21.0
+# QA • Veste. 0.22.0
 
 ## Executado no computador
 
@@ -269,6 +269,11 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 ### 0.21.0 · Ajustar com fotos, 30/12/2026
 
 - BlueStacks, Android 9: trocar, incluir e retirar por foto, fixar, “Mostrar mais” com 24 peças de cima e leitura dos rótulos.
+
+### 0.22.0 · Filtrar e ordenar, 30/12/2026
+
+- 3 testes novos em `npm test`: situação e favoritas combinadas, ordem por nome e por uso, armário intacto.
+- BlueStacks, Android 9: favoritas, para lavar, mais usadas com contagem, limpar filtros e busca sem os avisos.
 
 ## Pendente em Android físico
 

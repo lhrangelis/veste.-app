@@ -1,4 +1,4 @@
-# Arquitetura • 0.21.0
+# Arquitetura • 0.22.0
 
 - **src/app** reúne a rota do Expo Router, o estado da sessão, a navegação e as ações. **src/screens** contém o desenho das telas, que recebem os dados prontos e não gravam nada diretamente. **Shell.tsx** é a moldura: marca, abas, avisos e janelas. **src/ui.tsx** define componentes, estilos e o contexto de tema, com as cores de **src/domain/palette.ts** e DM Serif Display.
 - **src/backend/photo.ts** recebe a imagem do [seletor Expo](https://docs.expo.dev/versions/v58.0.0/sdk/imagepicker/), limita a maior dimensão a 544 px e analisa uma miniatura. O algoritmo estima o fundo pelas bordas e retira regiões conectadas de cor próxima. O recorte pode ser desfeito antes de salvar. Sem IA, ainda é possível preencher manualmente se o JPEG for legível.
@@ -8,7 +8,7 @@
 - **src/domain/looks.ts** filtra indisponíveis e termos bloqueados, admite até dez candidatos por categoria, exige calçado e base completa e considera a peça fixa. Abaixo de 19 °C ajustados privilegia camada. O calor das outras peças segue a máxima do período, no campo opcional `high`. Em dados antigos sem esse campo, vale a temperatura de saída. O motivo compara a formalidade de cada peça com a da ocasião. A nota considera distância de formalidade e calor, afinidade de estilo e cor, chuva, favoritos, variedade e sete usos recentes. Remove as dez recusas mais recentes. O MVP usa regras simplificadas em relação à proposta. Não há modelo generativo de roupas.
 - **src/domain/wardrobe.ts** decide se um look guardado por IDs ainda pode ser vestido e ajusta fixações, histórico e mala quando uma peça muda ou sai. Toda tela que abre um look salvo passa por ele.
 - **src/domain/review.ts** encontra peças com o aquecimento e a formalidade das primeiras versões e aplica só as mudanças confirmadas.
-- **src/domain/search.ts** decide quais peças atendem à busca do Guarda-roupa.
+- **src/domain/search.ts** decide quais peças atendem à busca do Guarda-roupa. **src/domain/shelf.ts** aplica filtros e ordem.
 - **src/domain/draft.ts** diz se as escolhas na tela mudam algo do que está em uso.
 - **src/screens/Tiles.tsx** mostra peças em fotos pequenas para escolher, no ajuste do look e no registro de uso.
 - **src/domain/rules.ts** reúne as regras por palavra. Compara palavras inteiras, sem acento, no singular e com cores no masculino. Contém o bloqueio de “Nunca sugerir”, o guia das 14 ocasiões, na mesma ordem de `events`, e os valores iniciais de aquecimento e formalidade. As palavras vêm do nome da peça, então um nome genérico recebe menos orientação.

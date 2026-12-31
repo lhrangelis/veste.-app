@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.22.0 · 30/12/2026 · Filtrar e ordenar
+
+[Detalhes e decisões](docs/historico/v0.22.0.md) e [capturas](docs/telas/v0.22.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Filtrar e ordenar o Guarda-roupa.** Por situação ou favoritas, e por mais recentes, nome, mais usadas ou menos usadas.
+- O número de peças encontradas aparece, com um botão para limpar os filtros.
+- Durante a busca, os avisos de lavanderia, conferência e esquecidas saem da frente.
+- 189 testes.
+
 ## 0.21.0 · 30/12/2026 · Ajustar com fotos
 
 [Detalhes e decisões](docs/historico/v0.21.0.md) e [capturas](docs/telas/v0.21.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
