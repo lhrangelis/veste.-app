@@ -62,6 +62,7 @@ import { Records } from "../screens/Records";
 import { TripPlan } from "../screens/TripPlan";
 import { briefly, count, some } from "../domain/text";
 import { changed, typedWeather as fresh } from "../domain/draft";
+import { open } from "../domain/shelf";
 import { expired } from "../domain/validity";
 import { degrees, price, typed } from "../domain/number";
 import { Stats } from "../screens/Stats";
@@ -104,8 +105,7 @@ export default function Home() {
     [busy, setBusy] = useState(""),
     [error, fail] = useState(""),
     [confirm, ask] = useState(false);
-  const [search, find] = useState(""),
-    [filter, filterBy] = useState(0),
+  const [shelf, setShelf] = useState(open),
     [index, select] = useState(0),
     // IDs do look montado à mão ou reaberto.
     [custom, setCustom] = useState<string[] | null>(null);
@@ -850,8 +850,8 @@ export default function Home() {
     );
     if (!ok) return;
     reset();
-    filterBy(0);
-    find("");
+    // Mostra a peça salva, na ordem que a pessoa escolheu.
+    setShelf({ ...open, order: shelf.order });
     if (queue && queue.at + 1 < queue.list.length) {
       await reviewNext(queue.list, queue.at + 1, "Peça salva.");
       return;
@@ -1049,10 +1049,10 @@ export default function Home() {
                 items={items}
                 asleep={asleep}
                 unsure={unsure.length}
-                search={search}
-                filter={filter}
-                find={find}
-                filterBy={filterBy}
+                history={history}
+                now={dayDate}
+                shelf={shelf}
+                put={(change) => setShelf({ ...shelf, ...change })}
                 add={() => go(5)}
                 open={openPiece}
                 release={(list) => launder(list, washed)}

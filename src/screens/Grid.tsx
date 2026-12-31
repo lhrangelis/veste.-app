@@ -2,6 +2,7 @@ import React from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { useTheme, Photo } from "../ui";
 import { statuses, type Item } from "../domain/looks";
+import { some } from "../domain/text";
 
 // Só os cartões perto da tela existem. Com todas as fotos montadas, rolar um
 // armário de 100 peças já travava.
@@ -9,12 +10,15 @@ export function Grid({
   pieces,
   header,
   empty,
+  uses,
   open,
 }: {
   pieces: Item[];
   header: React.ReactElement;
   // Texto para quando não há peça a mostrar.
   empty: string;
+  // Usos por peça, quando a ordem é por uso.
+  uses: Map<string, number> | null;
   open: (piece: Item) => void;
 }) {
   const { s } = useTheme();
@@ -46,6 +50,7 @@ export function Grid({
           </Text>
           <Text style={s.note}>
             {x.color} · {statuses[x.status]}
+            {uses ? " · " + some(uses.get(x.id) ?? 0, "uso", "usos") : ""}
           </Text>
         </Pressable>
       )}
