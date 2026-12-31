@@ -9,11 +9,14 @@ export function AddPiece({
   capture,
   several,
   back,
+  gemini,
 }: {
   capture: (camera: boolean) => void;
   // Várias da galeria, revisadas uma após a outra.
   several: () => void;
   back: () => void;
+  // A IA do Google está ligada.
+  gemini: boolean;
 }) {
   const { s, c } = useTheme();
   return (
@@ -36,7 +39,9 @@ export function AddPiece({
       <Btn text="Escolher da galeria" icon="image" on={() => capture(false)} />
       <Btn text="Escolher várias fotos" icon="layers" on={several} />
       <Text style={s.note}>
-        A análise acontece no aparelho. A IA estima a categoria pela silhueta.
+        {gemini
+          ? "A foto vai para o Gemini, do Google, que reconhece a peça. Mostre só a roupa, sem pessoas ou documentos."
+          : "A análise acontece no aparelho e só vê a silhueta, então erra bastante. Para reconhecer pela foto real, ligue o Gemini no Perfil."}{" "}
         Você revisa antes de salvar. Até {limit} fotos da galeria por vez.
       </Text>
       <Btn text="Voltar ao armário" kind="link" on={back} />

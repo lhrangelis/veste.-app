@@ -33,7 +33,11 @@ function png(rgba: Uint8Array, w: number, h: number) {
       fromByteArray(encode({ ...image, channels: 4 }, { zlib: { level: 2 } })),
   );
 }
-export async function analyze(asset: ImagePickerAsset) {
+// `ready` recebe a foto pronta antes da análise local, para outra começar junto.
+export async function analyze(
+  asset: ImagePickerAsset,
+  ready?: (photo: string) => void,
+) {
   const size = asset.width > asset.height ? { width: 544 } : { height: 544 };
   const ctx = ImageManipulator.manipulate(asset.uri);
   const img = await ctx.resize(size).renderAsync();
@@ -44,6 +48,7 @@ export async function analyze(asset: ImagePickerAsset) {
   });
   if (!saved.base64) throw Error("Sem imagem");
   const photo = "data:image/jpeg;base64," + saved.base64;
+  ready?.(photo);
   try {
     // A foto da câmera pode vir deitada, com o tamanho antes de girar.
     const mini = await ImageManipulator.manipulate(img)

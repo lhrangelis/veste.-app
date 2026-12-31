@@ -36,6 +36,8 @@ export type Shown = {
   onPlan: boolean;
   // O que no look agendado não combina com o clima.
   doubts: string[];
+  // Lugar entre as ideias do Gemini, ou -1. `null` com ele desligado.
+  idea: { place: number; total: number } | null;
 };
 export type HomeActions = {
   go: (page: number) => void;
@@ -51,6 +53,8 @@ export type HomeActions = {
   others: () => void;
   backToPlan: () => void;
   next: () => void;
+  ask: () => void;
+  nextIdea: () => void;
   wake: () => void;
   clearNo: () => void;
 };
@@ -90,6 +94,7 @@ export function Home({
     plan,
     onPlan,
     doubts,
+    idea,
   } = look;
   const washing = items.filter((x) => x.status === dirty);
   const used = items.filter((x) => worn.includes(x.id) && !x.status);
@@ -220,9 +225,11 @@ export function Home({
               <Text style={s.meta}>
                 {onPlan
                   ? "Planejado para hoje"
-                  : place < 0
-                    ? "Sua seleção"
-                    : placed(place, total)}
+                  : idea && idea.place >= 0
+                    ? "Ideia do Gemini · " + placed(idea.place, idea.total)
+                    : place < 0
+                      ? "Sua seleção"
+                      : placed(place, total)}
               </Text>
               <Text style={s.sub}>
                 {pieces[0].name} + {pieces[1].name}
@@ -268,6 +275,20 @@ export function Home({
               kind="primary"
               icon="arrow-right"
               on={on.next}
+            />
+          )}
+          {idea && idea.place >= 0 && idea.place + 1 < idea.total && (
+            <Btn text="Próxima ideia do Gemini" icon="zap" on={on.nextIdea} />
+          )}
+          {idea && (
+            <Btn
+              text={
+                idea.total
+                  ? "Pedir novas ideias ao Gemini"
+                  : "Pedir ideias ao Gemini"
+              }
+              icon="zap"
+              on={on.ask}
             />
           )}
           <View style={s.wrap}>

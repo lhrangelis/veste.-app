@@ -23,6 +23,7 @@ export function Profile({
   erase,
   backup,
   reminders,
+  gemini,
 }: {
   db: Data;
   // Preferências e nome ainda não salvos.
@@ -38,6 +39,7 @@ export function Profile({
   erase: () => void;
   backup: React.ReactElement;
   reminders: React.ReactElement;
+  gemini: React.ReactElement;
 }) {
   const { s } = useTheme();
   return (
@@ -51,7 +53,7 @@ export function Profile({
           ? count(db.items.length) +
             " · " +
             some(usedIds(db.history, db.items).length, "usada", "usadas")
-          : "Crie seu perfil neste aparelho. As fotos ficam aqui. Para consultar o clima, só a cidade é enviada ao Open-Meteo."}
+          : "Crie seu perfil neste aparelho. As fotos ficam aqui. Para consultar o clima, só a cidade é enviada ao Open-Meteo. Uma IA do Google pode ser ligada depois, no Perfil, e só ela envia fotos."}
       </Text>
       {!!db.name && db.items.length > 0 && (
         <Btn text="Ver estatísticas" icon="bar-chart-2" on={stats} />
@@ -99,6 +101,7 @@ export function Profile({
           set={setTheme}
         />
       )}
+      {!!db.name && gemini}
       {backup}
       {canRemind && !!db.name && reminders}
       {db.name && (

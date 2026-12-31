@@ -55,6 +55,8 @@ export type Item = {
   rain: boolean;
   liked: boolean;
   photo: string;
+  // Estampa, tecido e corte, em texto livre. Só a IA do Gemini usa.
+  detail?: string;
   // Em reais. Opcional, só para o custo por uso.
   price?: number;
   // Aquecimento e formalidade já vistos pela pessoa. Ausente até a 0.15.1.

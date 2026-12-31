@@ -46,6 +46,7 @@ const isItem = (x: unknown) =>
   typeof x.liked === "boolean" &&
   (x.price === undefined ||
     (Number.isFinite(x.price) && (x.price as number) >= 0)) &&
+  (x.detail === undefined || isText(x.detail)) &&
   (x.reviewed === undefined || typeof x.reviewed === "boolean") &&
   isText(x.photo) &&
   /^($|data:image\/(jpeg|png|webp);base64,)/.test(x.photo);

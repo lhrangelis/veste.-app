@@ -168,12 +168,15 @@ export function Field({
   value,
   set,
   number = false,
+  secret = false,
   placeholder = "",
 }: {
   label: string;
   value: string;
   set: (x: string) => void;
   number?: boolean;
+  // Esconde o que foi digitado.
+  secret?: boolean;
   placeholder?: string;
 }) {
   const { c, s } = useTheme();
@@ -187,6 +190,10 @@ export function Field({
         value={value}
         onChangeText={set}
         placeholder={placeholder}
+        secureTextEntry={secret}
+        {...(secret
+          ? { autoCapitalize: "none", autoCorrect: false, autoComplete: "off" }
+          : {})}
         placeholderTextColor={c.hint}
         keyboardType={
           number && Platform.OS !== "web"

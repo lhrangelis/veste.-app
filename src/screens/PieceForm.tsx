@@ -27,6 +27,7 @@ export function PieceForm({
   cancel,
   queue,
   jump,
+  see,
 }: {
   draft: Item;
   // A peça já está no armário.
@@ -49,6 +50,8 @@ export function PieceForm({
   queue: { at: number; total: number } | null;
   // Passa para a próxima foto sem salvar esta.
   jump: () => void;
+  // Preenche os dados com o Gemini, ou null com ele desligado.
+  see: (() => void) | null;
 }) {
   const { s } = useTheme();
   const more = !!queue && queue.at + 1 < queue.total;
@@ -108,6 +111,9 @@ export function PieceForm({
           }
         />
       )}
+      {!!draft.photo && see && (
+        <Btn text="Preencher com o Gemini" icon="zap" on={see} />
+      )}
       <Field
         label="Nome"
         value={draft.name}
@@ -117,6 +123,12 @@ export function PieceForm({
         label="Cor predominante"
         value={draft.color}
         set={(color) => change({ ...draft, color })}
+      />
+      <Field
+        label="Detalhes (opcional)"
+        value={draft.detail ?? ""}
+        set={(detail) => change({ ...draft, detail })}
+        placeholder="Ex. Estampa listrada, algodão"
       />
       <Choices
         label="Categoria"

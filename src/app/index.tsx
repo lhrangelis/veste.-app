@@ -33,9 +33,18 @@ import {
   type Context,
   type RecordLook,
 } from "../domain/looks";
-import { clean, read, restore, save, shot, type Data } from "../state/data";
+import {
+  clean,
+  read,
+  restore,
+  save,
+  secret,
+  shot,
+  type Data,
+} from "../state/data";
 import { AddPiece, limit } from "../screens/AddPiece";
 import { Home as Today } from "../screens/Home";
+import { Gemini } from "../screens/Gemini";
 import { Outing } from "../screens/Outing";
 import { PieceForm } from "../screens/PieceForm";
 import { Planner } from "../screens/Planner";
@@ -75,6 +84,8 @@ import { backupDue } from "../domain/reminders";
 import { canRemind, schedule } from "../backend/notify";
 import { isDark } from "../domain/palette";
 import { analyze } from "../backend/photo";
+import * as gemini from "../backend/gemini";
+import { explain as geminiSays, type Idea, type Seen } from "../domain/gemini";
 import { cities, explain, forecast, planForecast } from "../backend/weather";
 import { mismatch, pending } from "../domain/outlook";
 
@@ -86,6 +97,13 @@ const freshId = (items: Item[]) => {
   while (items.some((x) => x.id === String(n))) n++;
   return String(n);
 };
+const filled =
+    "Preenchido pelo Gemini a partir da foto. Confira antes de salvar.",
+  nothing =
+    "O Gemini não encontrou uma roupa nesta foto. Preencha os dados ou troque a foto.";
+// Lugar do look entre as ideias, ou -1.
+const onIdea = (ideas: Idea[], ids: string[]) =>
+  ideas.findIndex((x) => key(x.ids) === key(ids));
 // Tela para onde o botão Voltar do Android leva.
 const above: Record<number, number> = { 5: 1, 6: 1, 11: 1, 9: 3, 10: 4, 12: 3 };
 export default function Home() {
@@ -109,6 +127,9 @@ export default function Home() {
     [index, select] = useState(0),
     // IDs do look montado à mão ou reaberto.
     [custom, setCustom] = useState<string[] | null>(null);
+  // Chave do Gemini, vazia com ele desligado, e as últimas ideias dele.
+  const [brain, setBrain] = useState(""),
+    [ideas, setIdeas] = useState<Idea[]>([]);
   const swap = (list: Item[] | null) =>
     setCustom(list && list.map((x) => x.id));
   const [c, setC] = useState(clean.ctx),
@@ -270,6 +291,7 @@ export default function Home() {
     }
   }
   useEffect(() => {
+    void secret.read().then(setBrain);
     read()
       .then((data) => {
         latest.current = data;
@@ -366,13 +388,15 @@ export default function Home() {
   // sugestões, mantém o lugar e o motivo.
   const place = looks.findIndex((x) => key(x.ids) === key(ids));
   const shown = key(ids);
+  const idea = onIdea(ideas, ids);
   const reason = useMemo(
     () =>
+      ideas[idea]?.reason ??
       looks[place]?.reason ??
       combine(items, { ...ctx, feel, locks: [] }, history, toDate(day)!)
         .variants(ids)
         .find((x) => key(x.ids) === key(ids))?.reason,
-    [looks, place, items, ctx, feel, history, day, shown], // eslint-disable-line react-hooks/exhaustive-deps
+    [ideas, idea, looks, place, items, ctx, feel, history, day, shown], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const onPlan = !!planned && key(ids) === key(planned.map((x) => x.id));
   const favorite = history.some(
@@ -616,6 +640,83 @@ export default function Home() {
     swap(null);
     go(0);
   }
+  // O Gemini vê as fotos e devolve até três looks, já conferidos.
+  async function askIdeas() {
+    setBusy("O Gemini está vendo suas roupas…");
+    try {
+      const found = await gemini.advise(brain, {
+        items,
+        ctx: { ...ctx, feel },
+        history,
+        now: dayDate,
+        shown: ideas.map((x) => x.ids),
+      });
+      if (!found.length) {
+        note(
+          "O Gemini não achou outro look bom com as peças disponíveis. As sugestões do aparelho continuam valendo.",
+        );
+        return;
+      }
+      setIdeas(found);
+      refuse(null);
+      setCustom(found[0].ids);
+      go(0);
+    } catch (error) {
+      note(geminiSays(error) + " As sugestões do aparelho continuam valendo.");
+    } finally {
+      setBusy("");
+    }
+  }
+  function nextIdea() {
+    setCustom(ideas[idea + 1].ids);
+    go(0);
+  }
+  async function startGemini(key: string) {
+    setBusy("Testando a chave…");
+    try {
+      await gemini.check(key);
+    } catch (error) {
+      note(geminiSays(error) + " O Gemini continua desligado.");
+      return false;
+    } finally {
+      setBusy("");
+    }
+    try {
+      await secret.keep(key);
+    } catch {
+      note("A chave funciona, mas não foi possível guardá-la no aparelho.");
+      return false;
+    }
+    setBrain(key);
+    done("Gemini ligado.");
+    return true;
+  }
+  async function stopGemini() {
+    try {
+      await secret.forget();
+    } catch {
+      note("Não foi possível apagar a chave. Tente de novo.");
+      return;
+    }
+    setBrain("");
+    setIdeas([]);
+    done("Gemini desligado e chave apagada.");
+  }
+  // Refaz os dados da peça aberta. Situação, preço e favorita não mudam.
+  async function fill() {
+    if (!draft) return;
+    setBusy("O Gemini está vendo a foto…");
+    try {
+      const seen = await gemini.see(brain, draft.photo);
+      if (seen) edit({ ...draft, ...seen });
+      note(seen ? filled : nothing);
+      scroll.current?.scrollTo({ y: 0, animated: false });
+    } catch (error) {
+      note(geminiSays(error) + " Os dados da peça não mudaram.");
+    } finally {
+      setBusy("");
+    }
+  }
   const clearNo = () =>
     drop(
       history.filter((r) => r.action !== "no"),
@@ -643,16 +744,26 @@ export default function Home() {
       items.map((x) => x.id),
     );
     if (!ok) return;
+    const forgot = await secret.forget().then(
+      () => true,
+      () => false,
+    );
+    if (forgot) setBrain("");
     setC(clean.ctx);
     setName("");
     edit(null);
     reset();
     ask(false);
-    done("Dados removidos.");
+    if (forgot) done("Dados removidos.");
+    else
+      note(
+        "Dados removidos, mas a chave do Gemini continua no aparelho. Desligue o Gemini no Perfil.",
+      );
   }
   function reset() {
     swap(null);
     select(0);
+    setIdeas([]);
   }
   async function capture(
     camera: boolean,
@@ -768,8 +879,16 @@ export default function Home() {
   // Analisa uma foto e abre a revisão. Devolve a orientação mostrada.
   async function examine(asset: picker.ImagePickerAsset, target?: Item) {
     try {
-      setBusy("Analisando no aparelho…");
-      const { photo, guess, cut } = await analyze(asset);
+      const remote = !target && !!brain;
+      setBusy(
+        remote ? "O Gemini está vendo a foto…" : "Analisando no aparelho…",
+      );
+      let answer: Promise<Seen | null | Error> | undefined;
+      const { photo, guess, cut } = await analyze(asset, (photo) => {
+        if (remote)
+          answer = gemini.see(brain, photo).catch((error: Error) => error);
+      });
+      const seen = await answer;
       // A foto real é a que fica. O recorte só entra se a pessoa pedir.
       pair(cut ? [photo, cut] : []);
       setCost(typed(target?.price));
@@ -790,13 +909,25 @@ export default function Home() {
         ...traits(guess?.name || "", guess?.category ?? -1),
         status: 0,
         liked: false,
+        ...(seen instanceof Error ? {} : seen),
+        // O palpite local não vale se o Gemini não viu roupa na foto.
+        ...(seen === null ? { name: "", category: -1 } : {}),
       });
       go(6);
-      const hint = guess
+      if (seen !== undefined && !(seen instanceof Error)) {
+        const hint = seen ? filled : nothing;
+        note(hint);
+        return hint;
+      }
+      const local = guess
         ? guess.category < 0
           ? "Fiquei em dúvida sobre a peça. Escolha a categoria e o nome abaixo."
           : "Sugestão da IA local. Revise categoria, cor, aquecimento e formalidade."
         : "Não consegui separar a peça do fundo. Preencha os dados abaixo ou toque em Trocar foto para cortar mais perto.";
+      const hint = seen
+        ? geminiSays(seen) +
+          " Usei a análise do aparelho, que erra mais. Confira tudo."
+        : local;
       note(hint);
       return hint;
     } finally {
@@ -1097,6 +1228,7 @@ export default function Home() {
                       plan,
                       doubts,
                       message,
+                      idea: brain ? { place: idea, total: ideas.length } : null,
                     }}
                     feel={feel}
                     old={old}
@@ -1121,6 +1253,8 @@ export default function Home() {
                       others: showOthers,
                       backToPlan,
                       next: nextLook,
+                      ask: askIdeas,
+                      nextIdea,
                       wake: () => wake(),
                       clearNo,
                     }}
@@ -1131,6 +1265,7 @@ export default function Home() {
                     capture={capture}
                     several={() => capture(false, undefined, undefined, true)}
                     back={() => go(1)}
+                    gemini={!!brain}
                   />
                 )}
 
@@ -1154,6 +1289,7 @@ export default function Home() {
                     cancel={() => leave(1)}
                     queue={queue && { at: queue.at, total: queue.list.length }}
                     jump={() => queue && reviewNext(queue.list, queue.at + 1)}
+                    see={brain ? fill : null}
                   />
                 )}
                 {page === 2 && (
@@ -1194,6 +1330,14 @@ export default function Home() {
                           if (await persist({ backup: instant() }))
                             done("Backup concluído.");
                         }}
+                      />
+                    }
+                    gemini={
+                      <Gemini
+                        on={!!brain}
+                        start={startGemini}
+                        stop={stopGemini}
+                        note={note}
                       />
                     }
                     reminders={
