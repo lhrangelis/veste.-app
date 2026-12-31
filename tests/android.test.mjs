@@ -70,3 +70,27 @@ test("o app não pede permissões de contadores e mensagens remotas", () => {
   assert.ok(blocked.includes("com.google.android.c2dm.permission.RECEIVE"));
   assert.ok(blocked.some((x) => x.includes("badge")));
 });
+test("a câmera abre no Android 9: a permissão que ela exige não é bloqueada", () => {
+  const name = "android.permission.WRITE_EXTERNAL_STORAGE";
+  // Se o módulo deixar de exigir, este ajuste pode sair.
+  const picker = readFileSync(
+    new URL(
+      "../node_modules/expo-image-picker/android/src/main/java/expo/modules/imagepicker/ImagePickerModule.kt",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  assert.match(picker, /WRITE_EXTERNAL_STORAGE\.takeIf/);
+  const { android, plugins } = json("app.json").expo;
+  assert.ok(!android.blockedPermissions.includes(name));
+  assert.ok(!android.blockedPermissions.includes("android.permission.CAMERA"));
+  assert.ok(plugins.includes("./plugins/android"));
+  const { "uses-permission": list } = plugin.oldStorage(
+    plugin.oldStorage({
+      $: {},
+      "uses-permission": [{ $: { "android:name": name } }],
+    }),
+  );
+  assert.equal(list.length, 1);
+  assert.equal(list[0].$["android:maxSdkVersion"], "28");
+});

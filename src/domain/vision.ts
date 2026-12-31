@@ -25,7 +25,7 @@ export function recognize(
   const shape = outline(rgb, w, h),
     pixels = w * h;
   if (!shape) return null;
-  const { mask, bg, threshold, clean } = shape;
+  const { mask, bg, threshold, clean, parts } = shape;
   let left = w,
     right = 0,
     top = h,
@@ -59,16 +59,21 @@ export function recognize(
               ? "Roxo"
               : "Azul"
             : max === g
-              ? "Verde"
+              ? // Amarelo vivo costuma sair com o verde um pouco acima.
+                r > 0.82 * g && b < 0.5 * g
+                ? "Amarelo"
+                : "Verde"
               : g > 0.76 * r && b < 0.55 * r
                 ? "Amarelo"
-                : b > g
-                  ? "Rosa"
-                  : g > 0.58 * r
-                    ? r > 190
-                      ? "Bege"
-                      : "Marrom"
-                    : "Vermelho";
+                : g > 0.38 * r && b < 0.38 * r && r > 165
+                  ? "Laranja"
+                  : b > g && b > 0.4 * r
+                    ? "Rosa"
+                    : g > 0.58 * r
+                      ? r > 190
+                        ? "Bege"
+                        : "Marrom"
+                      : "Vermelho";
     hist.set(color, (hist.get(color) || 0) + 1);
   }
   if (total < pixels * 0.045 || total > pixels * 0.91) return null;
@@ -128,10 +133,19 @@ export function recognize(
     (bottom - top + 1) / (right - left + 1) < 1.3;
   return {
     category: sure ? category : -1,
-    name: sure ? (short ? "Bermuda" : names[label]) : "",
+    name: sure
+      ? short
+        ? "Bermuda"
+        : // A silhueta não mostra botões. Na dúvida, a mais comum.
+          names[label] === "Camisa" && labels[6] < 3 * labels[0]
+          ? "Camiseta"
+          : names[label]
+      : "",
     color: [...hist].sort((a, b) => b[1] - a[1])[0][0],
     bg,
     threshold,
     clean,
+    mask,
+    parts,
   };
 }

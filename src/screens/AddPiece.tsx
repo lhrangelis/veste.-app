@@ -23,8 +23,8 @@ export function AddPiece({
         <Feather name="camera" size={55} color={c.green} />
         <Text style={s.sub}>Uma peça por foto</Text>
         <Text style={s.body}>
-          Estenda a roupa sobre um fundo liso de cor contrastante. Deixe uma
-          margem livre ao redor e fotografe de cima.
+          Estenda a roupa sobre um fundo de outra cor. Fotografe de cima, com a
+          peça inteira na foto e um pouco de margem.
         </Text>
       </View>
       <Btn
@@ -37,8 +37,7 @@ export function AddPiece({
       <Btn text="Escolher várias fotos" icon="layers" on={several} />
       <Text style={s.note}>
         A análise acontece no aparelho. A IA estima a categoria pela silhueta.
-        Você revisa antes de salvar. Várias fotos entram sem o corte manual, até{" "}
-        {limit} por vez.
+        Você revisa antes de salvar. Até {limit} fotos da galeria por vez.
       </Text>
       <Btn text="Voltar ao armário" kind="link" on={back} />
     </>

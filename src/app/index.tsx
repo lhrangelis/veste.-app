@@ -660,6 +660,7 @@ export default function Home() {
     target?: Item,
     several = false,
   ) {
+    let opening = !restored;
     try {
       if (
         !restored &&
@@ -675,14 +676,15 @@ export default function Home() {
       const options: picker.ImagePickerOptions = {
         mediaTypes: ["images"],
         quality: 0.9,
-        // O corte do Android só existe para uma foto.
+        // O app enquadra a peça sozinho. Cortar à mão fica para quando ele não
+        // consegue, ao trocar a foto.
         ...(several
           ? {
               allowsMultipleSelection: true,
               selectionLimit: limit,
               orderedSelection: true,
             }
-          : { allowsEditing: true, aspect: [1, 1] }),
+          : { allowsEditing: !!target }),
       };
       // Se não der para guardar, só se perde a volta à peça certa caso o
       // Android feche o app durante a foto.
@@ -693,6 +695,7 @@ export default function Home() {
         (await (camera
           ? picker.launchCameraAsync(options)
           : picker.launchImageLibraryAsync(options)));
+      opening = false;
       if (!restored && target) await shot.forget().catch(() => {});
       if (result.canceled) return;
       if (!target && result.assets.length > 1) {
@@ -703,7 +706,16 @@ export default function Home() {
       if (!target) setQueue(null);
       await examine(result.assets[0], target);
     } catch {
-      note("Não foi possível ler a foto. Tente outra imagem ou use a galeria.");
+      if (target) await shot.forget().catch(() => {});
+      note(
+        !opening
+          ? "Não foi possível ler a foto. Tente outra imagem ou use a galeria."
+          : !camera
+            ? "Não consegui abrir a galeria. Tente de novo."
+            : Platform.OS === "android" && Number(Platform.Version) < 29
+              ? "Não consegui abrir a câmera. Neste Android, ela também precisa do acesso ao armazenamento. Toque em Fotografar e permita, ou use a galeria."
+              : "Não consegui abrir a câmera. Tente de novo ou use a galeria.",
+      );
     }
   }
   // Abre a revisão da próxima foto legível. Uma que falhe não para as outras.
@@ -783,7 +795,7 @@ export default function Home() {
         ? guess.category < 0
           ? "Fiquei em dúvida sobre a peça. Escolha a categoria e o nome abaixo."
           : "Sugestão da IA local. Revise categoria, cor, aquecimento e formalidade."
-        : "Não consegui separar a peça do fundo. Preencha os dados abaixo.";
+        : "Não consegui separar a peça do fundo. Preencha os dados abaixo ou toque em Trocar foto para cortar mais perto.";
       note(hint);
       return hint;
     } finally {

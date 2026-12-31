@@ -76,7 +76,7 @@ export function PieceForm({
         <>
           <Text style={s.body}>
             {draft.photo
-              ? "A foto muda só quando você salvar. Os outros dados continuam como estão."
+              ? "Depois de escolher, arraste as bordas para cortar perto da peça. A foto muda só quando você salvar."
               : "A foto desta peça não foi encontrada no aparelho. Os outros dados continuam salvos."}
           </Text>
           <View style={s.wrap}>

@@ -1,5 +1,6 @@
 // Ajustes no projeto Android gerado pelo Expo. Vale para o build local e na nuvem.
 const {
+  withAndroidManifest,
   withAppBuildGradle,
   withSettingsGradle,
 } = require("expo/config-plugins");
@@ -50,7 +51,33 @@ function releaseKey(text) {
       'signingConfig findProperty("vesteChave") ? signingConfigs.release : signingConfigs.debug',
   );
 }
+// Até o Android 9, a câmera só abre com a permissão de gravar no armazenamento.
+// Do 10 em diante ela não é usada, então nem aparece.
+const storage = "android.permission.WRITE_EXTERNAL_STORAGE";
+function oldStorage(manifest) {
+  manifest.$ = {
+    ...manifest.$,
+    "xmlns:tools": "http://schemas.android.com/tools",
+  };
+  manifest["uses-permission"] = [
+    ...(manifest["uses-permission"] ?? []).filter(
+      (x) => x.$["android:name"] !== storage,
+    ),
+    {
+      $: {
+        "android:name": storage,
+        "android:maxSdkVersion": "28",
+        "tools:replace": "android:maxSdkVersion",
+      },
+    },
+  ];
+  return manifest;
+}
 module.exports = (config) => {
+  config = withAndroidManifest(config, (c) => {
+    c.modResults.manifest = oldStorage(c.modResults.manifest);
+    return c;
+  });
   config = withSettingsGradle(config, (c) => {
     c.modResults.contents = projectName(c.modResults.contents);
     return c;
@@ -60,4 +87,9 @@ module.exports = (config) => {
     return c;
   });
 };
-Object.assign(module.exports, { projectName, shortPaths, releaseKey });
+Object.assign(module.exports, {
+  projectName,
+  shortPaths,
+  releaseKey,
+  oldStorage,
+});

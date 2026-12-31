@@ -3,6 +3,7 @@ import { decode } from "jpeg-js";
 import { encode } from "fast-png";
 import { toByteArray, fromByteArray } from "base64-js";
 import model from "../../assets/model.json";
+import { matte, trim } from "../domain/contour";
 import { recognize } from "../domain/vision";
 import type { ImagePickerAsset } from "expo-image-picker";
 
@@ -24,6 +25,14 @@ async function shrink(png: string) {
   }
   return png;
 }
+// Recorte enquadrado na peça.
+function png(rgba: Uint8Array, w: number, h: number) {
+  const image = trim(rgba, w, h);
+  return shrink(
+    "data:image/png;base64," +
+      fromByteArray(encode({ ...image, channels: 4 }, { zlib: { level: 2 } })),
+  );
+}
 export async function analyze(asset: ImagePickerAsset) {
   const size = asset.width > asset.height ? { width: 544 } : { height: 544 };
   const ctx = ImageManipulator.manipulate(asset.uri);
@@ -36,8 +45,9 @@ export async function analyze(asset: ImagePickerAsset) {
   if (!saved.base64) throw Error("Sem imagem");
   const photo = "data:image/jpeg;base64," + saved.base64;
   try {
+    // A foto da câmera pode vir deitada, com o tamanho antes de girar.
     const mini = await ImageManipulator.manipulate(img)
-      .resize(asset.width > asset.height ? { width: 112 } : { height: 112 })
+      .resize(img.width > img.height ? { width: 112 } : { height: 112 })
       .renderAsync();
     const buffer = await mini.saveAsync({
       format: SaveFormat.JPEG,
@@ -55,6 +65,12 @@ export async function analyze(asset: ImagePickerAsset) {
       const w = full.width,
         h = full.height,
         rgba = full.data;
+      const { mask, parts } = guess;
+      if (parts) {
+        const alpha = matte({ mask, parts }, width, height, rgba, w, h);
+        for (let n = 0; n < alpha.length; n++) rgba[n * 4 + 3] = alpha[n];
+        return { photo, guess, cut: await png(rgba, w, h) };
+      }
       const queue = new Int32Array(w * h);
       let head = 0,
         tail = 0;
@@ -86,15 +102,7 @@ export async function analyze(asset: ImagePickerAsset) {
         if (n < w * (h - 1)) visit(n + w);
       }
       if (tail > w * h * 0.1 && tail < w * h * 0.93) {
-        const png = encode(
-          { data: rgba, width: w, height: h, channels: 4 },
-          { zlib: { level: 2 } },
-        );
-        return {
-          photo,
-          guess,
-          cut: await shrink("data:image/png;base64," + fromByteArray(png)),
-        };
+        return { photo, guess, cut: await png(rgba, w, h) };
       }
     } catch {
       /* A revisão do JPEG continua disponível. */
