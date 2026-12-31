@@ -69,97 +69,97 @@ type Occasion = {
 };
 const occasions: Occasion[] = [
   // Dia a dia
-  { formal: 0, styles: [0], good: "", bad: "gravata, salto" },
+  { formal: 0, styles: [0], good: "", bad: "gravata, salto, scarpin" },
   // Trabalho
   {
     formal: 1,
     styles: [2, 4],
-    good: "camisa, calça, blazer, sapato, mocassim",
-    bad: "bermuda, short, regata, chinelo, sandália, moletom, legging",
+    good: "camisa, calça, blazer, sapato, mocassim, alfaiataria, oxford, loafer, scarpin, sapatilha, polo, cardigã",
+    bad: "bermuda, short, regata, chinelo, sandália, moletom, legging, cropped, rasteirinha, papete, croc, macaquinho",
   },
   // Faculdade
   {
     formal: 0,
     styles: [0, 1],
-    good: "camiseta, calça, jeans, moletom, tênis",
-    bad: "gravata, salto, chinelo",
+    good: "camiseta, calça, jeans, moletom, tênis, cardigã, tricô, jardineira",
+    bad: "gravata, salto, chinelo, scarpin",
   },
   // Encontro
   {
     formal: 1,
     styles: [1, 2],
-    good: "camisa, vestido, jeans, bota",
-    bad: "bermuda, regata, chinelo, moletom, legging",
+    good: "camisa, vestido, jeans, bota, macacão, scarpin, sapatilha",
+    bad: "bermuda, regata, chinelo, moletom, legging, papete, croc",
   },
   // Barzinho
   {
     formal: 0,
     styles: [0, 1],
-    good: "camisa, calça, jeans, jaqueta, bota",
-    bad: "bermuda, chinelo, sandália, moletom, legging, gravata",
+    good: "camisa, calça, jeans, jaqueta, bota, coturno, cropped, macacão",
+    bad: "bermuda, chinelo, sandália, moletom, legging, gravata, papete, croc",
   },
   // Balada
   {
     formal: 1,
     styles: [1],
-    good: "vestido, jaqueta, bota, salto",
-    bad: "bermuda, chinelo, sandália, moletom, legging, gravata",
+    good: "vestido, jaqueta, bota, salto, cropped, coturno, scarpin, macacão",
+    bad: "bermuda, chinelo, sandália, moletom, legging, gravata, rasteirinha, papete, croc",
   },
   // Festa
   {
     formal: 1,
     styles: [1, 2],
-    good: "vestido, camisa, salto, sapato",
-    bad: "bermuda, regata, chinelo, moletom, legging",
+    good: "vestido, camisa, salto, sapato, macacão, scarpin, alfaiataria, oxford",
+    bad: "bermuda, regata, chinelo, moletom, legging, papete, croc",
   },
   // Casamento
   {
     formal: 2,
     styles: [2],
-    good: "vestido, terno, blazer, social, gravata, salto, sapato",
-    bad: "bermuda, short, camiseta, regata, jeans, tênis, chinelo, moletom, legging",
+    good: "vestido, terno, blazer, social, gravata, salto, sapato, scarpin, alfaiataria, oxford",
+    bad: "bermuda, short, camiseta, regata, jeans, tênis, chinelo, moletom, legging, cropped, rasteirinha, papete, croc, coturno, macaquinho, galocha",
   },
   // Academia
   {
     formal: 0,
     styles: [3],
     good: "camiseta, regata, top, bermuda, short, legging, tênis",
-    bad: "camisa, vestido, blazer, jeans, bota, sandália, chinelo, salto, sapato, social, gravata",
+    bad: "camisa, vestido, blazer, jeans, bota, sandália, chinelo, salto, sapato, social, gravata, scarpin, oxford, sapatilha, alfaiataria, macacão, coturno, rasteirinha, papete, croc, cardigã, tricô",
   },
   // Praia
   {
     formal: 0,
     styles: [0],
-    good: "regata, camiseta, bermuda, short, vestido, maiô, biquíni, sunga, sandália, chinelo",
-    bad: "calça, jeans, blazer, moletom, bota, salto, sapato, social, gravata",
+    good: "regata, camiseta, bermuda, short, vestido, maiô, biquíni, sunga, sandália, chinelo, rasteirinha, papete, croc, macaquinho, saída de praia, canga",
+    bad: "calça, jeans, blazer, moletom, bota, salto, sapato, social, gravata, scarpin, oxford, alfaiataria, coturno, tricô, galocha",
   },
   // Passeio
   {
     formal: 0,
     styles: [0, 1],
-    good: "camiseta, bermuda, tênis",
-    bad: "salto, social, gravata",
+    good: "camiseta, bermuda, tênis, jardineira, macaquinho, papete",
+    bad: "salto, social, gravata, scarpin",
   },
   // Viagem
   {
     formal: 0,
     styles: [0, 3],
-    good: "camiseta, calça, moletom, legging, tênis",
-    bad: "salto, bota, social, gravata",
+    good: "camiseta, calça, moletom, legging, tênis, cardigã",
+    bad: "salto, bota, social, gravata, scarpin, alfaiataria",
   },
   // Jantar
   {
     formal: 1,
     styles: [2, 4],
-    good: "camisa, vestido, calça, sapato, bota",
-    bad: "bermuda, short, regata, chinelo, moletom, legging",
+    good: "camisa, vestido, calça, sapato, bota, macacão, scarpin, sapatilha, alfaiataria, oxford",
+    bad: "bermuda, short, regata, chinelo, moletom, legging, papete, croc",
   },
   // Evento formal
   {
     formal: 2,
     styles: [2],
-    good: "terno, blazer, camisa, vestido, social, gravata, salto, sapato",
-    bad: "bermuda, short, camiseta, regata, jeans, tênis, sandália, chinelo, moletom, legging",
+    good: "terno, blazer, camisa, vestido, social, gravata, salto, sapato, scarpin, alfaiataria, oxford",
+    bad: "bermuda, short, camiseta, regata, jeans, tênis, sandália, chinelo, moletom, legging, cropped, rasteirinha, papete, croc, coturno, macaquinho, galocha",
   },
 ];
 const guides = occasions.map((o) => ({
@@ -170,26 +170,40 @@ const guides = occasions.map((o) => ({
 }));
 export const guide = (event: number) => guides[event] ?? guides[0];
 
-// Aquecimento (0 a 2) e formalidade (0 a 2) que cada palavra do nome sugere.
+// Aquecimento (0 a 2) e formalidade (0 a 2) que cada termo do nome sugere.
 // Vale a primeira que informar o valor, então material e corte vêm antes.
 const hints: [terms: string, warm: number | null, formal: number | null][] = [
-  ["lã, moletom, veludo, forrada, forrado", 2, null],
-  ["linho", 0, null],
-  ["social, terno, smoking, gravata, salto", null, 2],
+  ["lã, moletom, veludo, forrada, forrado, tricô, térmica, térmico", 2, null],
+  ["fleece, puffer, acolchoada, acolchoado, de frio, gola alta", 2, null],
+  ["linho, viscose, manga curta, alcinha", 0, null],
+  ["manga longa", 1, null],
+  ["social, terno, smoking, gravata, salto, scarpin", null, 2],
   ["bermuda, short, regata, camiseta, chinelo, sandália, top", 0, 0],
-  ["maiô, biquíni, sunga", 0, 0],
+  ["maiô, biquíni, sunga, canga, saída de praia", 0, 0],
+  ["cropped, body, macaquinho, rasteirinha, papete, croc", 0, 0],
   ["vestido", 0, 1],
-  ["saia", 0, null],
-  ["camisa, blazer, sapato, mocassim", 1, 1],
-  ["suéter, casaco, sobretudo, bota", 2, 1],
+  ["polo", 0, 1],
+  ["saia, minissaia", 0, null],
+  ["corta vento, capa de chuva, anorak, galocha", 1, 0],
+  ["camisa, blazer, sapato, mocassim, alfaiataria", 1, 1],
+  ["oxford, loafer, sapatilha, cardigã, trench", 1, 1],
+  ["suéter, casaco, sobretudo, bota, pulôver", 2, 1],
+  ["coturno, parka", 2, 0],
 ];
 const clues = hints.map(
   ([terms, warm, formal]) => [matcher(terms.split(",")), warm, formal] as const,
+);
+// Só o que protege com certeza. Couro e náilon dependem da peça.
+const dry = matcher(
+  "capa de chuva, galocha, bota de chuva, impermeável, anorak, guarda-chuva, sombrinha".split(
+    ",",
+  ),
 );
 export function traits(name: string, category: number) {
   const found = clues.filter(([match]) => match(name));
   return {
     warm: found.find((x) => x[1] !== null)?.[1] ?? (category === 2 ? 2 : 1),
     formal: found.find((x) => x[2] !== null)?.[2] ?? 0,
+    rain: dry(name),
   };
 }

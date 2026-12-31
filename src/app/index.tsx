@@ -756,7 +756,6 @@ export default function Home() {
         style: ctx.style,
         ...traits(guess?.name || "", guess?.category ?? -1),
         status: 0,
-        rain: false,
         liked: false,
       });
       go(6);
@@ -800,7 +799,7 @@ export default function Home() {
     items.find((i) => i.id === x.id)?.photo === x.photo ? undefined : x;
   // Quem salva pelo formulário já viu aquecimento e formalidade.
   const seen = (x: Item) => ({ ...x, reviewed: true });
-  // Em peça nova, aquecimento e formalidade acompanham o nome e a categoria
+  // Em peça nova, aquecimento, formalidade e chuva acompanham o nome e a categoria
   // enquanto a pessoa não escolher outro valor. Peça já salva não muda sozinha.
   function describe(change: { name?: string; category?: number }) {
     if (!draft) return;
@@ -810,6 +809,7 @@ export default function Home() {
         after = traits(next.name, next.category);
       if (draft.warm === before.warm) next.warm = after.warm;
       if (draft.formal === before.formal) next.formal = after.formal;
+      if (draft.rain === before.rain) next.rain = after.rain;
     }
     edit(next);
   }

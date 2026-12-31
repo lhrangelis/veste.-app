@@ -162,7 +162,11 @@ test("avisa quando as peças são mais casuais que a ocasião", () => {
 // 5. Valores iniciais do cadastro.
 test("o tipo da peça define aquecimento e formalidade iniciais", () => {
   const is = (name, category, warm, formal) =>
-    assert.deepEqual(engine.traits(name, category), { warm, formal }, name);
+    assert.deepEqual(
+      engine.traits(name, category),
+      { warm, formal, rain: false },
+      name,
+    );
   is("Bermuda", 1, 0, 0);
   is("Camiseta", 0, 0, 0);
   is("Camisa", 0, 1, 1);
@@ -205,4 +209,50 @@ test("favoritar mantém o look entre as sugestões, com o mesmo motivo", () => {
     const same = after.find((x) => key(x.ids) === key(look.ids));
     assert.equal(same?.reason, look.reason);
   }
+});
+test("reconhece nomes comuns no cadastro", () => {
+  const { traits, warms, formals } = engine;
+  const say = (name, category = 0) => {
+    const { warm, formal } = traits(name, category);
+    return warms[warm] + " " + formals[formal];
+  };
+  const expected = {
+    Scarpin: "Médio Formal",
+    Oxford: "Médio Arrumado",
+    "Calça de alfaiataria": "Médio Arrumado",
+    "Blusa de tricô": "Quente Casual",
+    "Blusa de frio": "Quente Casual",
+    Cropped: "Leve Casual",
+    "Camisa polo": "Leve Arrumado",
+    "Camiseta manga longa": "Médio Casual",
+    "Camisa de manga curta": "Leve Arrumado",
+    Coturno: "Quente Casual",
+    Rasteirinhas: "Leve Casual",
+    // Nomes que já funcionavam.
+    Camiseta: "Leve Casual",
+    "Camisa social": "Médio Formal",
+    "Suéter de lã": "Quente Arrumado",
+    "Calça jeans": "Médio Casual",
+  };
+  for (const [name, value] of Object.entries(expected))
+    assert.equal(say(name), value, name);
+  assert.equal(say("Cardigã", 2), "Médio Arrumado");
+  assert.equal(say("Jaqueta corta-vento", 2), "Médio Casual");
+  assert.equal(say("Jaqueta", 2), "Quente Casual");
+});
+test("marca como resistente à chuva só o que o nome garante", () => {
+  for (const name of ["Capa de chuva", "Galochas", "Jaqueta impermeável"])
+    assert.ok(engine.traits(name, 2).rain, name);
+  for (const name of ["Jaqueta de couro", "Tênis", "Capa", "Bota"])
+    assert.ok(!engine.traits(name, 2).rain, name);
+});
+test("ocasiões reconhecem os nomes novos", () => {
+  const party = [
+    added("Vestido", 3),
+    added("Papete", 4),
+    added("Scarpin", 4),
+    added("Tênis", 4),
+  ];
+  assert.ok(first(party, event("Casamento")).includes("Scarpin"));
+  assert.ok(first(party, event("Praia")).includes("Papete"));
 });
