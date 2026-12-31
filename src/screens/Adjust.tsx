@@ -1,8 +1,9 @@
 import React from "react";
 import { View, Text } from "react-native";
 import { useTheme, Btn, Flat } from "../ui";
-import { called, categories, type Item } from "../domain/looks";
+import { categories, type Item } from "../domain/looks";
 import { exclude, include, optional, slots } from "../domain/adjust";
+import { Tiles } from "./Tiles";
 
 export function Adjust({
   pieces,
@@ -54,16 +55,15 @@ export function Adjust({
                   on={() => change(exclude(pieces, piece.id))}
                 />
               )}
-              {!fixed &&
-                others.map((x) => (
-                  <Btn
-                    key={x.id}
-                    icon={piece ? "repeat" : "plus"}
-                    text={called(x)}
-                    on={() => change(include(pieces, x))}
-                  />
-                ))}
             </View>
+            {!fixed && others.length > 0 && (
+              <Tiles
+                pieces={piece ? [piece, ...others] : others}
+                chosen={piece ? [piece.id] : []}
+                action={piece ? "Trocar por" : "Incluir"}
+                tap={(x) => change(include(pieces, x))}
+              />
+            )}
           </View>
         );
       })}
