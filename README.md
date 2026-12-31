@@ -1,4 +1,4 @@
-# Veste. · Android 0.17.0
+# Veste. · Android 0.18.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.17.0
+## Novidades da 0.18.0
 
-- **Trocar a foto de uma peça.** Ao editar, toque em “Trocar foto”. Histórico, favoritos e agenda continuam.
+- **Cadastre várias peças de uma vez.** Escolha até 20 fotos na galeria e revise uma após a outra.
 
-<img src="docs/telas/v0.17.0/01-trocar.png" alt="Trocar foto na edição" width="30%"> <img src="docs/telas/v0.17.0/02-nova.png" alt="Foto nova, antes de salvar" width="30%">
+<img src="docs/telas/v0.18.0/01-adicionar.png" alt="Escolher várias fotos" width="30%"> <img src="docs/telas/v0.18.0/02-revisar.png" alt="Revisão em sequência" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

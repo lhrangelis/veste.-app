@@ -1,4 +1,4 @@
-# QA • Veste. 0.17.0
+# QA • Veste. 0.18.0
 
 ## Executado no computador
 
@@ -251,8 +251,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 1 teste novo em `npm test`: trocar a foto mantém histórico, plano e fixação, e uma falha ao gravar preserva a anterior.
 - BlueStacks, Android 9: trocar pela galeria, descartar, trocar e salvar, fechar e reabrir.
 
+### 0.18.0 · Várias fotos de uma vez, 30/12/2026
+
+- Chrome: quatro arquivos com um ilegível, salvar, pular, tentar sair e concluir, com a contagem de peças conferida.
+- BlueStacks, Android 9: escolher duas fotos na galeria do sistema, salvar a primeira e a segunda.
+
 ## Pendente em Android físico
 
+- [ ] Escolher de cinco a dez fotos reais de uma vez, revisar todas e medir o tempo por peça. Conferir se a ordem é a da escolha.
 - [ ] Trocar a foto de uma peça pela câmera e conferir a nova em Início, Guarda-roupa e calendário.
 - [ ] Com “Não manter atividades” ligado nas opções do desenvolvedor, refazer a foto de uma peça pela câmera e conferir se ela volta para a mesma peça.
 Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o bloco 1.

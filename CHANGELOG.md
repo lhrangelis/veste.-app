@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.18.0 · 30/12/2026 · Várias fotos de uma vez
+
+[Detalhes e decisões](docs/historico/v0.18.0.md) e [capturas](docs/telas/v0.18.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Escolher várias fotos da galeria**, até 20, e revisar uma após a outra, com “Salvar e ver a próxima” e “Pular esta foto”.
+- Uma foto ilegível é avisada e não interrompe as outras.
+- Duas peças cadastradas no mesmo instante nunca dividem o mesmo identificador.
+- 180 testes.
+
 ## 0.17.0 · 30/12/2026 · Trocar a foto
 
 [Detalhes e decisões](docs/historico/v0.17.0.md) e [capturas](docs/telas/v0.17.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
