@@ -1,4 +1,4 @@
-# QA • Veste. 0.23.0
+# QA • Veste. 0.23.1
 
 ## Executado no computador
 
@@ -280,6 +280,12 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 6 testes novos em `npm test`: tipos, limite, fixação, sugestão com favorito, ordem das roupas, mala, gravação e backup.
 - BlueStacks, Android 9: incluir três acessórios, trocar por um do mesmo tipo, fixar dois, favoritar, agendar e reabrir.
 
+### 0.23.1 · Câmera e fotos reais, 31/12/2026
+
+- 5 testes novos em `npm test`: permissão da câmera, cena com parede, cama, piso e cabo, recorte, enquadramento e cores.
+- Moto G6 Plus, Android 9: relato do Luís na 0.23.0, com a câmera sem abrir e a foto da galeria sem reconhecimento.
+- BlueStacks, Android 9: a câmera abre, recusar o armazenamento explica o motivo, e uma cena desenhada com cama, parede, piso e cabo é reconhecida, em pé e com a foto girada. A captura de uma foto pela câmera não foi feita no emulador e depende do aparelho.
+
 ## Pendente em Android físico
 
 Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o bloco 1.
@@ -289,6 +295,7 @@ Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o 
 - [ ] Instalar em um celular o APK mais recente, gerado por `npm run build:apk`, e cadastrar as primeiras peças.
 - [ ] No Perfil, salvar o backup em uma pasta e enviar para outro app. Desistir da escolha e repetir. Apagar o perfil de teste, restaurar e conferir fotos, favoritos e histórico.
 - [ ] Enviar o backup por um app de mensagens e pelo Google Drive, abrir no destino e restaurar.
+- [ ] Repetir na 0.23.1 o que falhou no Moto G6 Plus: abrir a câmera, fotografar e cadastrar a camisa amarela sobre a cama.
 - [ ] No APK, negar câmera e confirmar acesso à galeria. Autorizar câmera, fotografar e repetir após cancelar.
 - [ ] Revisar máscara, desfazer recorte e corrigir cor. Salvar, fechar o aplicativo e confirmar persistência de fotos no SQLite.
 - [ ] Com pouco espaço livre, tentar salvar uma peça. Esperado: aviso, formulário mantido e nova tentativa após liberar espaço.

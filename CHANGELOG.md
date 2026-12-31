@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## 0.23.1 · 31/12/2026 · Câmera e fotos reais
+
+[Detalhes e decisões](docs/historico/v0.23.1.md) e [capturas](docs/telas/v0.23.1). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **A câmera volta a abrir no Android 9 ou anterior.** Desde a 0.15.0, o APK bloqueava uma permissão que o módulo de câmera exige nesses aparelhos. O Android pede acesso ao armazenamento na primeira foto.
+- **O app separa a peça de fundos com mais de uma cor**, como cama, parede, piso e cabos, mesmo com a manga na borda da foto.
+- **Sem corte quadrado obrigatório**, que tirava parte da roupa. O app enquadra a peça sozinho, e “Trocar foto” permite cortar à mão.
+- **Cores:** amarelo vivo não sai mais como verde, vermelho não sai como rosa, e laranja passou a existir.
+- Se a câmera não abrir, a mensagem diz o motivo.
+- 200 testes.
+
 ## 0.23.0 · 30/12/2026 · Mais de um acessório
 
 [Detalhes e decisões](docs/historico/v0.23.0.md) e [capturas](docs/telas/v0.23.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

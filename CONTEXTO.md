@@ -1,8 +1,8 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 31/12/2026 · MVP v0.23.0 · Android primeiro · Português brasileiro**
+**Atualização em 31/12/2026 · MVP v0.23.1 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — A `feature` está na 0.23.0, sem erro conhecido em aberto. A `main` está na 0.15.0 e ainda tem a falha do look incompleto, corrigida na 0.15.1. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
+> **Onde paramos** — A `feature` está na 0.23.1, com duas falhas do primeiro teste em celular corrigidas e à espera de reteste. A `main` está na 0.15.0 e ainda tem a falha do look incompleto, corrigida na 0.15.1. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Em 31/12, instalou a 0.23.0 em um Moto G6 Plus, Android 9: a câmera não abria e uma camisa sobre a cama não era reconhecida. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
 >
 > **O que já foi feito.** Uma feature por versão, da 0.2.0 à 0.9.0. Correção dos [achados do BlueStacks](docs/qa/achados-0.9.0.md), da 0.9.1 à 0.9.3. Sugestões S01 a S08, da 0.9.4 à 0.9.11. [Proposta](docs/qa/proposta-0.9.11.md) completa, da 0.9.12 à 0.15.0. Pendências que não dependem de celular, na 0.15.1, na 0.16.0 e na 0.16.1. Segunda [proposta](docs/qa/proposta-0.16.1.md) completa, cinco correções da 0.16.2 à 0.16.6 e sete melhorias da 0.17.0 à 0.23.0. A `feature` foi levada à `main` em 29/12 e em 30/12, e continua sendo a branch de trabalho.
 >
@@ -20,7 +20,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.23.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch feature, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.23.1 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch feature, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
 **Como interpretar este arquivo** — Ele registra o estado conhecido em 30/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
@@ -77,7 +77,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 | Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.23.0, versionCode 47 |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.23.1, versionCode 48 |
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Estado, gravação, câmera, navegação, ações e mensagens. Todas as telas compartilham uma rota |
 | [src/screens](src/screens) | Uma tela ou caixa por arquivo: `Home`, `Wardrobe`, `Outing` (Montar look), `Planner`, `Profile`, `AddPiece`, `PieceForm`. A moldura fica em `Shell` |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
@@ -104,7 +104,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 **Dados persistidos.** A chave `veste-v1` guarda nome, itens sem fotos, contexto, histórico e instante de atualização. Fotos ficam em `photo:<id>` como data URI. Histórico usa IDs, data e ação `use`, `fav`, `no` ou `plan`. Uma recusa pode ter `why` e `piece`. A exclusão de uma peça mantém os registros de uso que citam seu ID e remove favoritos, planos e recusas com ela. Por isso um registro `use` pode ter IDs sem peça. Muitos atributos são índices numéricos. **Não reordenar listas de categoria, situação, estilo ou ocasião sem migração**, pois isso pode mudar o significado dos dados existentes.
 
-A chave `veste-foto` existe só enquanto uma foto está sendo refeita e guarda a peça em edição. **Fotos e IA.** Imagem salva com até 544 px no maior lado, miniatura de análise com até 112 px, silhueta normalizada em 24 × 24 e rede densa 576 → 128 → 11. As onze classes, incluindo bermuda simulada, alimentam seis grupos de uso. A cor vem de histograma e o recorte usa contraste com as bordas. O treinamento usa Fashion-MNIST, com [licença incluída](docs/LICENSE-Fashion-MNIST.txt). O modelo já está no Git. Rodar o treino novamente baixa o conjunto público e sobrescreve os pesos.
+A chave `veste-foto` existe só enquanto uma foto está sendo refeita e guarda a peça em edição. **Fotos e IA.** Imagem salva com até 544 px no maior lado, miniatura de análise com até 112 px, silhueta normalizada em 24 × 24 e rede densa 576 → 128 → 11. Com fundo de mais de uma cor, `split` em `contour.ts` agrupa as cores e decide quais são da peça. As onze classes, incluindo bermuda simulada, alimentam seis grupos de uso. A cor vem de histograma e o recorte usa contraste com as bordas. O treinamento usa Fashion-MNIST, com [licença incluída](docs/LICENSE-Fashion-MNIST.txt). O modelo já está no Git. Rodar o treino novamente baixa o conjunto público e sobrescreve os pesos.
 
 **Clima.** A consulta envia o nome da cidade ao geocodificador e as coordenadas do município à previsão. Se houver mais de uma cidade com o nome, a pessoa escolhe pelo estado. Usa fuso local, próxima ocorrência da hora inicial e maior probabilidade de chuva no intervalo. Horas iguais significam 24 h. Prazo de 12 s por requisição. O contexto inicial é um exemplo manual de 23 °C, mínima de 17 °C e 10% de chuva. Confirmar licença, limites e privacidade antes de exploração comercial.
 
@@ -153,7 +153,7 @@ python scripts/capturas.py
 | Navegador | Em 28/12, falhas de gravação, foto ausente, reparo e fotos do relato. Em 27/12, Chrome 390 × 844, cadastro e revisão de seis fotos sintéticas, grade, ocasião, favoritos, ajustes, registro de uso, agenda e reabertura após recarga. Favicon web ausente |
 | Modelo | Treinado de novo em 28/12 com espelhos, inclinações, pares de calçado e bermudas simuladas. 93,67% nos seis grupos do teste padrão, contra 92,69% do modelo 0.1.0 na mesma medição. Detalhes em [QA](docs/qa/android.md). Não mede desempenho em fotos reais |
 | Fotos do protótipo | Acertou quatro de seis grupos inicialmente e cinco de seis após ajuste de contraste na mesma amostra. A camiseta branca melhorou. Calça dobrada virou camisa. A amostra foi usada no ajuste e não mede desempenho em fotos reais |
-| Android físico | **Ainda não testado.** Câmera real, fotos reais, Android 13 ou mais novo e velocidade em aparelho continuam em aberto |
+| Android físico | **Iniciado em 31/12**, Moto G6 Plus, Android 9. A 0.23.0 falhou na câmera e no reconhecimento. A 0.23.1 aguarda reteste. Android 13 ou mais novo e velocidade em aparelho continuam em aberto |
 
 ### Roteiro de aceite no Android
 
@@ -238,7 +238,7 @@ Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), 
 | `c479f5e` | 0.1.1: novo treino do reconhecimento |
 | `921501a` | 0.1.1: contorno de peças claras e pedido de categoria na dúvida |
 | `c9a2881` | 0.1.2: máxima do dia, ocasiões, formalidade e bloqueio por palavra |
-| Tags `v0.16.2` a `v0.23.0` | Correções F01 a F05 e melhorias M01 a M07 da segunda proposta, um item por versão, na branch `feature` |
+| Tags `v0.16.2` a `v0.23.0` | Correções F01 a F05 e melhorias M01 a M07 da segunda proposta, um item por versão, na branch `feature`. A `v0.23.1` corrige câmera e reconhecimento |
 | Tags `v0.15.1` a `v0.16.1` | Looks incompletos, conferência de peças em lote e telas em arquivos próprios, na branch `feature` |
 | Tags `v0.9.12` a `v0.15.0` | Correções C01 a C04 e recursos R01 a R06 da proposta, um por versão, feitos na branch `feature` e já na `main` |
 | Tags `v0.9.1` a `v0.9.11` | Correções P01 a P14 e sugestões S01 a S08 do teste no BlueStacks, feitas na branch `feature` e já na `main` |
@@ -252,4 +252,4 @@ Repositório [lhrangelis/veste.-app](https://github.com/lhrangelis/veste.-app), 
 - [ ] Atualizar README, CHANGELOG, documentação técnica, histórico e QA pertinentes. Ao lançar versão, alinhar package.json, lockfile, app.json e versionCode. Criar tag nova após verificar o conteúdo, sem mover tags antigas.
 - [ ] Fazer commits claros em português, publicar conforme o fluxo combinado e confirmar a sincronização com o remoto. Não descrever trabalho apenas local como publicado.
 
-**Último ponto de retomada** — Nenhum relato de teste do Luís no celular até esta atualização. A pausa foi por disponibilidade de tempo e plano. A decisão de usar Expo Go continua válida. A primeira pergunta útil depois da rodada é em qual etapa A01–A10 o resultado divergiu do esperado.
+**Último ponto de retomada** — O Luís testa no Moto G6 Plus, um passo por vez, guiado pela conversa. O próximo é repetir o cadastro de uma peça na 0.23.1, pela câmera. A decisão de usar Expo Go continua válida. A primeira pergunta útil depois da rodada é em qual etapa A01–A10 o resultado divergiu do esperado.
