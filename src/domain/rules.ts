@@ -6,7 +6,7 @@ export const normalized = (s: string) =>
     .trim();
 // Palavras sem acento, no singular e com as cores no masculino. O resultado
 // serve só para comparar, por isso "tênis" pode virar uma forma sem sentido.
-const words = (s: string) =>
+export const words = (s: string) =>
   normalized(s)
     .split(/[^a-z0-9]+/)
     .filter(Boolean)

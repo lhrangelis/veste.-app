@@ -1,7 +1,8 @@
 import React from "react";
 import type { Forgotten } from "../domain/forgotten";
 import { dirty } from "../domain/laundry";
-import { categories, normalized, statuses, type Item } from "../domain/looks";
+import { categories, type Item } from "../domain/looks";
+import { finder } from "../domain/search";
 import { some } from "../domain/text";
 import { Btn, Choices, Field, Title } from "../ui";
 import { ForgottenBox } from "./ForgottenBox";
@@ -41,12 +42,9 @@ export function Wardrobe({
   suggest: (piece?: Forgotten) => void;
   review: () => void;
 }) {
+  const matches = finder(search);
   const filtered = items.filter(
-    (x) =>
-      (filter === 0 || filter === x.category + 1) &&
-      normalized(x.name + " " + x.color + " " + statuses[x.status]).includes(
-        normalized(search),
-      ),
+    (x) => (filter === 0 || filter === x.category + 1) && matches(x),
   );
   const header = (
     <>
@@ -65,7 +63,7 @@ export function Wardrobe({
       <ForgottenBox list={asleep} suggest={suggest} />
       <Field
         label="Buscar"
-        placeholder="Nome, cor ou situação"
+        placeholder="Ex. camisa preta"
         value={search}
         set={find}
       />
@@ -77,5 +75,16 @@ export function Wardrobe({
       />
     </>
   );
-  return <Grid pieces={filtered} header={header} open={open} />;
+  return (
+    <Grid
+      pieces={filtered}
+      header={header}
+      empty={
+        items.length && search.trim()
+          ? "Nenhuma peça encontrada."
+          : "Nenhuma peça aqui ainda."
+      }
+      open={open}
+    />
+  );
 }

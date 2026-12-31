@@ -8,10 +8,13 @@ import { statuses, type Item } from "../domain/looks";
 export function Grid({
   pieces,
   header,
+  empty,
   open,
 }: {
   pieces: Item[];
   header: React.ReactElement;
+  // Texto para quando não há peça a mostrar.
+  empty: string;
   open: (piece: Item) => void;
 }) {
   const { s } = useTheme();
@@ -29,7 +32,7 @@ export function Grid({
       ListHeaderComponent={
         <View style={{ gap: 15, marginBottom: 15 }}>{header}</View>
       }
-      ListEmptyComponent={<Text style={s.body}>Nenhuma peça aqui ainda.</Text>}
+      ListEmptyComponent={<Text style={s.body}>{empty}</Text>}
       renderItem={({ item: x }) => (
         <Pressable
           accessibilityRole="button"
