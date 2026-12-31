@@ -770,10 +770,11 @@ export default function Home() {
     try {
       setBusy("Analisando no aparelho…");
       const { photo, guess, cut } = await analyze(asset);
+      // A foto real é a que fica. O recorte só entra se a pessoa pedir.
       pair(cut ? [photo, cut] : []);
       setCost(typed(target?.price));
       if (target) {
-        edit({ ...target, photo: cut || photo });
+        edit({ ...target, photo });
         go(6);
         const hint = "Confira a nova foto e toque em Salvar peça.";
         note(hint);
@@ -781,7 +782,7 @@ export default function Home() {
       }
       edit({
         id: freshId(latest.current.items),
-        photo: cut || photo,
+        photo,
         name: guess?.name || "",
         category: guess?.category ?? -1,
         color: guess?.color || "",
