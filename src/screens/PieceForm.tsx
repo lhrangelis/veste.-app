@@ -25,6 +25,8 @@ export function PieceForm({
   use,
   remove,
   cancel,
+  queue,
+  jump,
 }: {
   draft: Item;
   // A peça já está no armário.
@@ -43,14 +45,22 @@ export function PieceForm({
   use: () => void;
   remove: () => void;
   cancel: () => void;
+  // Lugar entre as fotos escolhidas de uma vez, ou null com uma foto só.
+  queue: { at: number; total: number } | null;
+  // Passa para a próxima foto sem salvar esta.
+  jump: () => void;
 }) {
   const { s } = useTheme();
+  const more = !!queue && queue.at + 1 < queue.total;
   // Foto que a pessoa pediu para trocar. Com outra no lugar, a troca acabou.
   const [old, setOld] = useState<string | null>(null),
     swapping = old === draft.photo;
   return (
     <>
-      <Title text="Revisar peça" />
+      <Title
+        text="Revisar peça"
+        meta={queue ? "Foto " + (queue.at + 1) + " de " + queue.total : ""}
+      />
       <Photo
         piece={draft}
         style={[s.photo, { maxHeight: 240, alignSelf: "center" }]}
@@ -159,12 +169,16 @@ export function PieceForm({
         />
       </View>
       <Btn
-        text="Salvar peça"
+        text={more ? "Salvar e ver a próxima" : "Salvar peça"}
         icon="check"
         kind="primary"
         on={() => save(false)}
       />
-      <Btn text="Salvar e adicionar outra" on={() => save(true)} />
+      {more ? (
+        <Btn text="Pular esta foto" icon="skip-forward" on={jump} />
+      ) : (
+        <Btn text="Salvar e adicionar outra" on={() => save(true)} />
+      )}
       {saved && (
         <>
           {!draft.status && <Btn text="Quero usar esta peça" on={use} />}
@@ -182,7 +196,7 @@ export function PieceForm({
           />
         </>
       )}
-      <Btn text="Cancelar" on={cancel} />
+      <Btn text={more ? "Parar por aqui" : "Cancelar"} on={cancel} />
     </>
   );
 }

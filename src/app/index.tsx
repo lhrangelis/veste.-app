@@ -34,7 +34,7 @@ import {
   type RecordLook,
 } from "../domain/looks";
 import { clean, read, restore, save, shot, type Data } from "../state/data";
-import { AddPiece } from "../screens/AddPiece";
+import { AddPiece, limit } from "../screens/AddPiece";
 import { Home as Today } from "../screens/Home";
 import { Outing } from "../screens/Outing";
 import { PieceForm } from "../screens/PieceForm";
@@ -77,6 +77,12 @@ import { mismatch, pending } from "../domain/outlook";
 
 const today = () => dateText(new Date());
 const instant = () => Date.now();
+// O instante do cadastro. Duas peças nunca dividem o mesmo.
+const freshId = (items: Item[]) => {
+  let n = instant();
+  while (items.some((x) => x.id === String(n))) n++;
+  return String(n);
+};
 // Tela para onde o botão Voltar do Android leva.
 const above: Record<number, number> = { 5: 1, 6: 1, 11: 1, 9: 3, 10: 4 };
 export default function Home() {
@@ -124,6 +130,11 @@ export default function Home() {
   // Preço como foi digitado. A peça guarda só o número.
   const [cost, setCost] = useState("");
   const [photoPair, pair] = useState<string[]>([]);
+  // Fotos escolhidas de uma vez e qual delas está em revisão.
+  const [queue, setQueue] = useState<{
+    list: picker.ImagePickerAsset[];
+    at: number;
+  } | null>(null);
   // Cidades com o mesmo nome, à espera da escolha.
   const [towns, setTowns] = useState<string[]>([]);
   // Peças do último uso, à espera da resposta sobre a lavagem.
@@ -167,6 +178,7 @@ export default function Home() {
   function go(n: number) {
     setExit(null);
     setPage(n);
+    if (n !== 6) setQueue(null);
     ask(false);
     setTowns([]);
     refuse(null);
@@ -626,6 +638,7 @@ export default function Home() {
     camera: boolean,
     restored?: picker.ImagePickerResult,
     target?: Item,
+    several = false,
   ) {
     try {
       if (
@@ -641,9 +654,15 @@ export default function Home() {
       }
       const options: picker.ImagePickerOptions = {
         mediaTypes: ["images"],
-        allowsEditing: true,
-        aspect: [1, 1],
         quality: 0.9,
+        // O corte do Android só existe para uma foto.
+        ...(several
+          ? {
+              allowsMultipleSelection: true,
+              selectionLimit: limit,
+              orderedSelection: true,
+            }
+          : { allowsEditing: true, aspect: [1, 1] }),
       };
       // Se não der para guardar, só se perde a volta à peça certa caso o
       // Android feche o app durante a foto.
@@ -656,18 +675,80 @@ export default function Home() {
           : picker.launchImageLibraryAsync(options)));
       if (!restored && target) await shot.forget().catch(() => {});
       if (result.canceled) return;
+      if (!target && result.assets.length > 1) {
+        // Galerias antigas ignoram o limite.
+        await reviewNext(result.assets.slice(0, limit), 0);
+        return;
+      }
+      if (!target) setQueue(null);
+      await examine(result.assets[0], target);
+    } catch {
+      note("Não foi possível ler a foto. Tente outra imagem ou use a galeria.");
+    }
+  }
+  // Abre a revisão da próxima foto legível. Uma que falhe não para as outras.
+  async function reviewNext(
+    list: picker.ImagePickerAsset[],
+    from: number,
+    message = "",
+  ) {
+    let failed = 0;
+    for (let at = from; at < list.length; at++)
+      try {
+        const hint = await examine(list[at]);
+        setQueue({ list, at });
+        note(
+          [
+            message,
+            failed
+              ? some(
+                  failed,
+                  "foto não pôde ser lida.",
+                  "fotos não puderam ser lidas.",
+                )
+              : "",
+            hint,
+          ]
+            .filter(Boolean)
+            .join(" "),
+        );
+        return;
+      } catch {
+        failed++;
+      }
+    edit(null);
+    go(1);
+    if (failed)
+      note(
+        [
+          message,
+          some(
+            failed,
+            "foto não pôde ser lida.",
+            "fotos não puderam ser lidas.",
+          ),
+        ]
+          .filter(Boolean)
+          .join(" "),
+      );
+    else if (message) done(message);
+  }
+  // Analisa uma foto e abre a revisão. Devolve a orientação mostrada.
+  async function examine(asset: picker.ImagePickerAsset, target?: Item) {
+    try {
       setBusy("Analisando no aparelho…");
-      const { photo, guess, cut } = await analyze(result.assets[0]);
+      const { photo, guess, cut } = await analyze(asset);
       pair(cut ? [photo, cut] : []);
       setCost(typed(target?.price));
       if (target) {
         edit({ ...target, photo: cut || photo });
         go(6);
-        note("Confira a nova foto e toque em Salvar peça.");
-        return;
+        const hint = "Confira a nova foto e toque em Salvar peça.";
+        note(hint);
+        return hint;
       }
       edit({
-        id: instant().toString(),
+        id: freshId(latest.current.items),
         photo: cut || photo,
         name: guess?.name || "",
         category: guess?.category ?? -1,
@@ -679,15 +760,13 @@ export default function Home() {
         liked: false,
       });
       go(6);
-      note(
-        guess
-          ? guess.category < 0
-            ? "Fiquei em dúvida sobre a peça. Escolha a categoria e o nome abaixo."
-            : "Sugestão da IA local. Revise categoria, cor, aquecimento e formalidade."
-          : "Não consegui separar a peça do fundo. Preencha os dados abaixo.",
-      );
-    } catch {
-      note("Não foi possível ler a foto. Tente outra imagem ou use a galeria.");
+      const hint = guess
+        ? guess.category < 0
+          ? "Fiquei em dúvida sobre a peça. Escolha a categoria e o nome abaixo."
+          : "Sugestão da IA local. Revise categoria, cor, aquecimento e formalidade."
+        : "Não consegui separar a peça do fundo. Preencha os dados abaixo.";
+      note(hint);
+      return hint;
     } finally {
       setBusy("");
     }
@@ -753,6 +832,10 @@ export default function Home() {
     reset();
     filterBy(0);
     find("");
+    if (queue && queue.at + 1 < queue.list.length) {
+      await reviewNext(queue.list, queue.at + 1, "Peça salva.");
+      return;
+    }
     go(again ? 5 : 1);
     done("Peça salva.");
   }
@@ -1008,7 +1091,11 @@ export default function Home() {
                   />
                 )}
                 {page === 5 && (
-                  <AddPiece capture={capture} back={() => go(1)} />
+                  <AddPiece
+                    capture={capture}
+                    several={() => capture(false, undefined, undefined, true)}
+                    back={() => go(1)}
+                  />
                 )}
 
                 {page === 6 && draft && (
@@ -1029,6 +1116,8 @@ export default function Home() {
                     use={usePiece}
                     remove={() => (confirm ? removeItem(draft) : ask(true))}
                     cancel={() => leave(1)}
+                    queue={queue && { at: queue.at, total: queue.list.length }}
+                    jump={() => queue && reviewNext(queue.list, queue.at + 1)}
                   />
                 )}
                 {page === 2 && (
@@ -1204,7 +1293,9 @@ export default function Home() {
                       ? "O que você mudou em " +
                         saved.name +
                         " ainda não foi salvo."
-                      : "A foto e os dados ainda não foram salvos."
+                      : queue && queue.at + 1 < queue.list.length
+                        ? "Esta foto e as próximas ainda não foram salvas."
+                        : "A foto e os dados ainda não foram salvos."
               }
               stay={() => setExit(null)}
               leave={() => go(exit)}

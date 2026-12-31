@@ -94,7 +94,7 @@ export function Title({ text, meta }: { text: string; meta?: string }) {
   const { s } = useTheme();
   return (
     <View style={{ gap: 7 }}>
-      {meta && <Text style={s.meta}>{meta}</Text>}
+      {!!meta && <Text style={s.meta}>{meta}</Text>}
       <Text style={s.title}>{text}</Text>
     </View>
   );
