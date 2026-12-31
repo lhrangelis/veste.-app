@@ -1,6 +1,8 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 31/12/2026 · MVP v0.23.2 · Android primeiro · Português brasileiro**
+**Atualização em 31/12/2026 · MVP v0.24.0 · Android primeiro · Português brasileiro**
+
+> **Branch `teste-gemini`** — 0.24.0, feita a partir da `feature` para experimentar o Gemini no reconhecimento e nos looks. Falta testar com uma chave real, criada pela pessoa e colada só no app. A `feature` e a `main` não mudam até o teste ser aprovado. Detalhes na [história da 0.24.0](docs/historico/v0.24.0.md).
 
 > **Onde paramos** — A `feature` está na 0.23.2, com a câmera confirmada em celular e a foto original preservada. **O reconhecimento foi reprovado em aparelho** na 0.23.1: uma camiseta saiu como “Bolsa” e “Vestido”. Falta escolher o novo modelo. A `main` está na 0.15.0 e ainda tem a falha do look incompleto, corrigida na 0.15.1. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Em 31/12, instalou a 0.23.0 em um Moto G6 Plus, Android 9: a câmera não abria e uma camisa sobre a cama não era reconhecida. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
 >
@@ -20,7 +22,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.23.2 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch feature, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.24.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch em uso, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
 **Como interpretar este arquivo** — Ele registra o estado conhecido em 30/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
@@ -31,7 +33,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 - **Público** — Pessoas com rotinas variadas, pouco tempo para escolher e interesse em conforto e reaproveitamento. Não exigir fotos do corpo nem inferir gênero ou tamanho.
 - **Escopo escolhido por Luís** — Android primeiro, prioridade no fluxo básico por foto, reconhecimento, clima e personalização. O app roda no Expo Go e em APK gerado neste computador, com o SDK instalado em `C:/veste-android` com a autorização do Luís. Não iniciar build paga ou em nuvem sem nova decisão.
 - **Organização** — Usar o MeuBolso como referência de estrutura, documentação, versionamento, scripts e prints. Os repositórios e credenciais são independentes. Não reutilizar segredos, configurações Firebase ou identificadores do MeuBolso.
-- **Decisões técnicas do MVP** — Um perfil por instalação, IA de classificação local, clima sob demanda por cidade e recomendação por regras. A proposta considerava FastAPI e Supabase. Nenhum dos dois é necessário para esta versão.
+- **Decisões técnicas do MVP** — Um perfil por instalação, IA de classificação local, Gemini opcional na `teste-gemini`, clima sob demanda por cidade e recomendação por regras. A proposta considerava FastAPI e Supabase. Nenhum dos dois é necessário para esta versão.
 - **Design** — Fundo marfim `#FCFBF6`, texto `#252D25`, verde `#38543B`, seleção `#E4ECD9`, superfícies `#F1EFE7`. Títulos DM Serif Display, corpo do sistema, ícones Feather. Fotografias e colagens em destaque, botões arredondados, cinco seções inferiores. O modo escuro, desde a 0.9.0, usa fundo `#1E251F` e verde `#C4E0B1`, com fotos sobre fundo claro.
 
 ### Materiais de referência
@@ -77,7 +79,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 | Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.23.2, versionCode 49 |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.24.0, versionCode 50 |
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Estado, gravação, câmera, navegação, ações e mensagens. Todas as telas compartilham uma rota |
 | [src/screens](src/screens) | Uma tela ou caixa por arquivo: `Home`, `Wardrobe`, `Outing` (Montar look), `Planner`, `Profile`, `AddPiece`, `PieceForm`. A moldura fica em `Shell` |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
@@ -87,6 +89,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | [src/domain/wardrobe.ts](src/domain/wardrobe.ts) | Validade de um look salvo e ajuste dos dados quando uma peça muda ou sai |
 | [src/domain/rules.ts](src/domain/rules.ts) | Bloqueio por palavra inteira, guia das ocasiões e valores iniciais do cadastro |
 | [src/domain/contour.ts](src/domain/contour.ts), [vision.ts](src/domain/vision.ts) e [assets/model.json](assets/model.json) | Contorno da peça, regra de dúvida, inferência local e pesos quantizados. Sem chave de IA |
+| [src/domain/gemini.ts](src/domain/gemini.ts), [backend/gemini.ts](src/backend/gemini.ts) e [state/secret.ts](src/state/secret.ts) | Pedidos ao Gemini, conferência das respostas, envio e guarda da chave da pessoa. **Nenhuma chave entra no repositório** |
 | [src/backend/photo.ts](src/backend/photo.ts) | Redimensionamento, miniatura, análise e recorte. Executado no cliente |
 | [src/backend/weather.ts](src/backend/weather.ts) | Geocodificação e previsão horária Open-Meteo, inclusive virada do dia |
 | [src/state/store.ts](src/state/store.ts), [data.ts](src/state/data.ts), [Android](src/state/storage.native.ts) e [web](src/state/storage.ts) | Leitura tolerante a foto ausente, gravação em fila com reversão, SQLite KV nativo e AsyncStorage na web |

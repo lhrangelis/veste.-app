@@ -1,4 +1,4 @@
-# QA • Veste. 0.23.2
+# QA • Veste. 0.24.0
 
 ## Executado no computador
 
@@ -291,8 +291,15 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - Moto G6 Plus, Android 9, 0.23.1: a câmera abre e fotografa. A camiseta amarela saiu como “Bolsa” e “Vestido”. Cor certa nas duas. **Reconhecimento reprovado em aparelho.**
 - BlueStacks, Android 9: foto da galeria e foto trocada ficam com o fundo, “Remover fundo” e “Restaurar fundo original” alternam, e a peça salva aparece no armário com a foto inteira.
 
+### 0.24.0 · Gemini em teste, 31/12/2026
+
+- BlueStacks, Android 9, com o servidor real do Google: chave falsa recusada com a orientação certa, nada guardado, cadastro e looks locais sem mudança.
+- Chrome, com respostas simuladas: ligar, reconhecer, preencher peça, foto sem roupa, limite, segundo modelo, looks, próxima ideia, sem rede e desligar.
+- **Não testado com chave real.**
+
 ## Pendente em Android físico
 
+- **Gemini:** ligar com a sua chave, fotografar de 5 a 10 peças diferentes, inclusive a camiseta amarela, e anotar quantas categorias e cores saem certas. Depois, pedir ideias no Início e ver se os looks fazem sentido.
 Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o bloco 1.
 
 ### 1. Antes de usar com roupas de verdade

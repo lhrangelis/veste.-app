@@ -1,4 +1,4 @@
-# Veste. · Android 0.23.2
+# Veste. · Android 0.24.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,15 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.23.2
+## Novidades da 0.24.0
 
-- **A foto da peça fica como você tirou**, com o fundo. Remover o fundo virou opção.
+Versão de teste, só na branch `teste-gemini`.
 
-<img src="docs/telas/v0.23.2/01-revisao.png" alt="Peça com a foto original, sem recorte" width="30%">
+- **O Gemini, IA do Google, reconhece a peça pela foto real** e monta looks quando você pede.
+- Vem desligado. Para ligar, abra o **Perfil**, crie uma chave gratuita no Google AI Studio e cole no app. **Nunca coloque a chave no código ou no GitHub.**
+- Com ele ligado, as fotos vão para o Google. Fotografe só a roupa. As capturas abaixo usam respostas simuladas.
+
+<img src="docs/telas/v0.24.0/01-perfil.png" alt="Ligar o Gemini no Perfil" width="30%"> <img src="docs/telas/v0.24.0/02-revisao.png" alt="Peça preenchida pelo Gemini" width="30%"> <img src="docs/telas/v0.24.0/03-ideia.png" alt="Look sugerido pelo Gemini" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

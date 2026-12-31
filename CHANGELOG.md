@@ -1,5 +1,17 @@
 # Histórico de versões
 
+## 0.24.0 · 31/12/2026 · Gemini em teste
+
+[Detalhes e decisões](docs/historico/v0.24.0.md) e [capturas](docs/telas/v0.24.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **O Gemini reconhece a peça pela foto real.** Preenche nome, categoria, cor, detalhes, estilo, formalidade, aquecimento e chuva. Você confere antes de salvar.
+- **Pedir ideias ao Gemini**, no Início. Ele vê as fotos das peças disponíveis, o clima e a ocasião e devolve até três looks com o motivo.
+- **Preencher com o Gemini**, na tela da peça, corrige o que já foi cadastrado.
+- **Desligado de fábrica.** Liga no Perfil, com uma chave gratuita criada pela própria pessoa. A chave fica só no aparelho, fora do backup e do código.
+- Sem internet ou no limite gratuito, a análise do aparelho e as sugestões por regras continuam.
+- Campo **Detalhes**, opcional, para estampa e tecido.
+- 217 testes.
+
 ## 0.23.2 · 31/12/2026 · A foto real fica guardada
 
 [Detalhes e decisões](docs/historico/v0.23.2.md) e [capturas](docs/telas/v0.23.2). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
