@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.19.0 · 30/12/2026 · Mais vocabulário
+
+[Detalhes e decisões](docs/historico/v0.19.0.md) e [capturas](docs/telas/v0.19.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Mais nomes reconhecidos** no cadastro e nas ocasiões, entre eles scarpin, oxford, alfaiataria, tricô, cardigã, macacão, coturno, cropped, polo, papete e rasteirinha.
+- **“Resiste à chuva” é marcado pelo nome** em capa de chuva, galocha, bota de chuva, anorak, guarda-chuva e peças impermeáveis.
+- “Manga curta”, “manga longa” e “de frio” ajustam o aquecimento.
+- 183 testes.
+
 ## 0.18.0 · 30/12/2026 · Várias fotos de uma vez
 
 [Detalhes e decisões](docs/historico/v0.18.0.md) e [capturas](docs/telas/v0.18.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

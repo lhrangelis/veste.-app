@@ -1,4 +1,4 @@
-# QA • Veste. 0.18.0
+# QA • Veste. 0.19.0
 
 ## Executado no computador
 
@@ -255,6 +255,11 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 
 - Chrome: quatro arquivos com um ilegível, salvar, pular, tentar sair e concluir, com a contagem de peças conferida.
 - BlueStacks, Android 9: escolher duas fotos na galeria do sistema, salvar a primeira e a segunda.
+
+### 0.19.0 · Mais vocabulário, 30/12/2026
+
+- 3 testes novos em `npm test`: nomes comuns, resistência à chuva e ocasiões.
+- BlueStacks, Android 9: digitar “Capa de chuva” no cadastro e conferir os valores, e ver uma calça de alfaiataria antiga em “Conferir peças”.
 
 ## Pendente em Android físico
 
