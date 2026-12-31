@@ -1,8 +1,8 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 31/12/2026 · MVP v0.23.1 · Android primeiro · Português brasileiro**
+**Atualização em 31/12/2026 · MVP v0.23.2 · Android primeiro · Português brasileiro**
 
-> **Onde paramos** — A `feature` está na 0.23.1, com duas falhas do primeiro teste em celular corrigidas e à espera de reteste. A `main` está na 0.15.0 e ainda tem a falha do look incompleto, corrigida na 0.15.1. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Em 31/12, instalou a 0.23.0 em um Moto G6 Plus, Android 9: a câmera não abria e uma camisa sobre a cama não era reconhecida. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
+> **Onde paramos** — A `feature` está na 0.23.2, com a câmera confirmada em celular e a foto original preservada. **O reconhecimento foi reprovado em aparelho** na 0.23.1: uma camiseta saiu como “Bolsa” e “Vestido”. Falta escolher o novo modelo. A `main` está na 0.15.0 e ainda tem a falha do look incompleto, corrigida na 0.15.1. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Em 31/12, instalou a 0.23.0 em um Moto G6 Plus, Android 9: a câmera não abria e uma camisa sobre a cama não era reconhecida. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
 >
 > **O que já foi feito.** Uma feature por versão, da 0.2.0 à 0.9.0. Correção dos [achados do BlueStacks](docs/qa/achados-0.9.0.md), da 0.9.1 à 0.9.3. Sugestões S01 a S08, da 0.9.4 à 0.9.11. [Proposta](docs/qa/proposta-0.9.11.md) completa, da 0.9.12 à 0.15.0. Pendências que não dependem de celular, na 0.15.1, na 0.16.0 e na 0.16.1. Segunda [proposta](docs/qa/proposta-0.16.1.md) completa, cinco correções da 0.16.2 à 0.16.6 e sete melhorias da 0.17.0 à 0.23.0. A `feature` foi levada à `main` em 29/12 e em 30/12, e continua sendo a branch de trabalho.
 >
@@ -12,7 +12,7 @@
 
 1. Abra a pasta **`C:\Users\Luís Angelis\Desktop\Projetos Portifolio\veste.-app`**. É o clone correto, ao lado de `meubolso-app`. A pasta anterior `C:\Users\Luís Angelis\Documents\ChatGPT\App Guarda-Roupa` guarda materiais de concepção. Faça alterações no clone do Desktop.
 2. Se quiser apenas testar, execute [Iniciar.cmd](Iniciar.cmd). Com computador e Android na mesma rede de confiança, abra o Expo Go compatível com SDK 58 e leia o QR **da execução atual**. O Metro precisa continuar rodando. A porta 8097 foi usada porque 8081 estava ocupada. Endereço, porta e QR podem mudar. O arquivo local `Expo-Go.png` é antigo e ignorado pelo Git.
-3. Crie um perfil de teste e cadastre uma camiseta, uma calça aberta e um tênis. Fotografe de cima, com margem e fundo liso contrastante. Confirme categoria, cor e recorte. Abra **Início**. Deve haver uma combinação com as três peças.
+3. Crie um perfil de teste e cadastre uma camiseta, uma calça aberta e um tênis. Fotografe de cima, com margem e fundo liso contrastante. Confirme categoria, cor e que a foto ficou inteira. Abra **Início**. Deve haver uma combinação com as três peças.
 4. Cadastre um segundo calçado e uma jaqueta. Em **Montar look**, escolha Barzinho, saída 20h e volta 0h. Para reproduzir o exemplo, digite 23 °C na saída, mínima 17 °C e chuva 10%. Toque em **Ver combinações**. Confira a camada e os dois calçados alternativos.
 5. Favorite um look, marque uso, feche completamente e reabra o projeto. Confira fotos, favoritos e histórico. Anote o resultado na [ficha de teste](#ficha-de-teste).
 
@@ -20,7 +20,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.23.1 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch feature, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.23.2 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch feature, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
 **Como interpretar este arquivo** — Ele registra o estado conhecido em 30/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
@@ -52,7 +52,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 | --- | --- | --- |
 | Perfil | Nome, estilo, sensibilidade térmica, cor preferida e termos a evitar | Sem autenticação, múltiplos perfis ou sincronização |
 | Guarda-roupa | Câmera ou galeria, revisão, várias fotos em sequência, troca de foto, grade, busca por palavras, filtros, ordem, edição, exclusão, favorita e quatro situações | Uma peça por foto, até 20 fotos da galeria por vez. Captura física ainda pendente |
-| Visão | Sugestão de categoria, nome e cor. Recorte automático quando possível, com restauração na revisão | Modelo por silhueta. Tecido, caimento e conforto não são inferidos automaticamente |
+| Visão | Sugestão de categoria, nome e cor. Foto original guardada, com remoção do fundo opcional na revisão | Modelo por silhueta. Tecido, caimento e conforto não são inferidos automaticamente |
 | Montar look | 14 ocasiões com regras próprias, ajuste de formalidade, cidade, horários, sensação na saída, mínima, máxima e chance de chuva | Horas inteiras. A previsão é consultada por um toque, com escolha entre cidades de mesmo nome |
 | Início | Look do Dia, fotos, motivo, outra opção, frio ou calor em um toque, ajuste por fotos com inclusão e retirada de camada e até três acessórios, várias fixações, favorito, recusa e uso | O nome “Look do Dia” não implica atualização automática. O lembrete diário é opcional |
 | Planejamento | Agendar combinação de hoje em diante, ver histórico, reabrir ou remover registro. No dia, o look abre o Início e avisa se faltar peça. Uso registrado também em dias passados | Calendário mensal com planejados e usados. Previsão da data em até 16 dias, consultada ao agendar ou por um botão |
@@ -71,13 +71,13 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 2. Exigir parte de cima + parte de baixo + calçado, ou peça única + calçado. Camada e até três acessórios são opcionais, sem dois do mesmo tipo. Respeitar fixação e bloqueios. Excluir peças para lavar, emprestadas ou indisponíveis.
 3. Com poucas peças, mostrar o que existe ou explicar o que falta. O motor seleciona até cinco opções e considera até dez candidatos por categoria. A meta de três a cinco não autoriza duplicar ou inventar opções.
 4. O ranking considera formalidade, calor, estilo, preferência de cor, resistência à chuva, favoritos, variedade e uso. Abaixo de 19 °C ajustados, prioriza camada. A máxima do período define se as outras peças devem ser leves. A ocasião favorece ou desfavorece peças pelo nome, sem proibir. Chuva a partir de 50% favorece proteção. Considera sete registros de uso e dez recusas recentes, que são eventos, e segura por quatro dias o que foi usado ou está perto na agenda. O motivo de uma recusa ajusta as próximas sugestões, e “quente” ou “pouco quente” vale por 30 dias. Os pesos percentuais da proposta não estão implementados literalmente.
-5. Preferência por IA local e controle humano. O modelo sugere, a pessoa corrige. Se o recorte falhar, preservar a possibilidade de usar o original. Não prometer precisão com base no conjunto de treino.
+5. Preferência por IA local e controle humano. O modelo sugere, a pessoa corrige. A foto original é a que fica. O recorte é opcional. Não prometer precisão com base no conjunto de treino.
 
 ## 5. Mapa técnico
 
 | Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.23.1, versionCode 48 |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.23.2, versionCode 49 |
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Estado, gravação, câmera, navegação, ações e mensagens. Todas as telas compartilham uma rota |
 | [src/screens](src/screens) | Uma tela ou caixa por arquivo: `Home`, `Wardrobe`, `Outing` (Montar look), `Planner`, `Profile`, `AddPiece`, `PieceForm`. A moldura fica em `Shell` |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |
@@ -153,7 +153,7 @@ python scripts/capturas.py
 | Navegador | Em 28/12, falhas de gravação, foto ausente, reparo e fotos do relato. Em 27/12, Chrome 390 × 844, cadastro e revisão de seis fotos sintéticas, grade, ocasião, favoritos, ajustes, registro de uso, agenda e reabertura após recarga. Favicon web ausente |
 | Modelo | Treinado de novo em 28/12 com espelhos, inclinações, pares de calçado e bermudas simuladas. 93,67% nos seis grupos do teste padrão, contra 92,69% do modelo 0.1.0 na mesma medição. Detalhes em [QA](docs/qa/android.md). Não mede desempenho em fotos reais |
 | Fotos do protótipo | Acertou quatro de seis grupos inicialmente e cinco de seis após ajuste de contraste na mesma amostra. A camiseta branca melhorou. Calça dobrada virou camisa. A amostra foi usada no ajuste e não mede desempenho em fotos reais |
-| Android físico | **Iniciado em 31/12**, Moto G6 Plus, Android 9. A 0.23.0 falhou na câmera e no reconhecimento. A 0.23.1 aguarda reteste. Android 13 ou mais novo e velocidade em aparelho continuam em aberto |
+| Android físico | **Iniciado em 31/12**, Moto G6 Plus, Android 9. A 0.23.0 falhou na câmera e no reconhecimento. Na 0.23.1, a câmera passou e o reconhecimento foi reprovado. Android 13 ou mais novo e velocidade em aparelho continuam em aberto |
 
 ### Roteiro de aceite no Android
 

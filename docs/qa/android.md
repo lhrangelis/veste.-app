@@ -1,4 +1,4 @@
-# QA • Veste. 0.23.1
+# QA • Veste. 0.23.2
 
 ## Executado no computador
 
@@ -285,6 +285,11 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 5 testes novos em `npm test`: permissão da câmera, cena com parede, cama, piso e cabo, recorte, enquadramento e cores.
 - Moto G6 Plus, Android 9: relato do Luís na 0.23.0, com a câmera sem abrir e a foto da galeria sem reconhecimento.
 - BlueStacks, Android 9: a câmera abre, recusar o armazenamento explica o motivo, e uma cena desenhada com cama, parede, piso e cabo é reconhecida, em pé e com a foto girada. A captura de uma foto pela câmera não foi feita no emulador e depende do aparelho.
+
+### 0.23.2 · A foto real fica guardada, 31/12/2026
+
+- Moto G6 Plus, Android 9, 0.23.1: a câmera abre e fotografa. A camiseta amarela saiu como “Bolsa” e “Vestido”. Cor certa nas duas. **Reconhecimento reprovado em aparelho.**
+- BlueStacks, Android 9: foto da galeria e foto trocada ficam com o fundo, “Remover fundo” e “Restaurar fundo original” alternam, e a peça salva aparece no armário com a foto inteira.
 
 ## Pendente em Android físico
 

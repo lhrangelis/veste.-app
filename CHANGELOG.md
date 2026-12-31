@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.23.2 · 31/12/2026 · A foto real fica guardada
+
+[Detalhes e decisões](docs/historico/v0.23.2.md) e [capturas](docs/telas/v0.23.2). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **A foto é guardada como foi tirada, com o fundo.** Antes, o recorte automático entrava no lugar dela e podia arrancar pedaços da roupa.
+- **Remover fundo** continua na revisão, só para quem quiser.
+- Vale também para **Trocar foto**. Peças salvas antes com recorte precisam de uma foto nova.
+- 200 testes.
+
 ## 0.23.1 · 31/12/2026 · Câmera e fotos reais
 
 [Detalhes e decisões](docs/historico/v0.23.1.md) e [capturas](docs/telas/v0.23.1). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
