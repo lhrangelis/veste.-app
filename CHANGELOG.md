@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.16.5 · 30/12/2026 · Desfazer
+
+[Detalhes e decisões](docs/historico/v0.16.5.md) e [capturas](docs/telas/v0.16.5). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **“Desfazer” no aviso** depois de limpar recusas, remover um favorito, um uso ou um look agendado, e depois de “Não curti”.
+- O aviso com “Desfazer” fica o dobro do tempo na tela.
+- 175 testes.
+
 ## 0.16.4 · 30/12/2026 · Aviso antes de sair
 
 [Detalhes e decisões](docs/historico/v0.16.4.md) e [capturas](docs/telas/v0.16.4). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.

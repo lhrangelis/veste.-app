@@ -1,4 +1,4 @@
-# Veste. · Android 0.16.4
+# Veste. · Android 0.16.5
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.16.4
+## Novidades da 0.16.5
 
-- **Nada se perde sem aviso.** Montar look e Perfil perguntam antes de descartar o que você mudou e ainda não aplicou.
+- **Desfazer.** Removeu um look do calendário, limpou as recusas ou tocou em “Não curti” sem querer? Toque em “Desfazer” no aviso.
 
-<img src="docs/telas/v0.16.4/01-montar-look.png" alt="Aviso ao sair de Montar look" width="30%"> <img src="docs/telas/v0.16.4/02-perfil.png" alt="Aviso ao sair do Perfil" width="30%">
+<img src="docs/telas/v0.16.5/01-nao-curti.png" alt="Desfazer uma recusa" width="30%"> <img src="docs/telas/v0.16.5/02-calendario.png" alt="Desfazer um uso removido" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 
