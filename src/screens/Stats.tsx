@@ -82,7 +82,7 @@ export function Stats({
           {some(looks, "look registrado", "looks registrados")}.
         </Text>
         <Text style={s.note}>
-          Conta o que você marcou com “Usei hoje”
+          Conta os usos que você registrou
           {periods[period] ? " nos últimos " + periods[period] + " dias" : ""}.
         </Text>
       </View>

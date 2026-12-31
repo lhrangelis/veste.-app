@@ -18,6 +18,7 @@ export function Planner({
   plan,
   check,
   openTrip,
+  log,
   records,
 }: {
   history: RecordLook[];
@@ -34,9 +35,12 @@ export function Planner({
   plan: () => void;
   check: () => void;
   openTrip: () => void;
+  // Registrar o que foi usado no dia escolhido.
+  log: () => void;
   records: (list: RecordLook[], empty: string) => React.ReactNode;
 }) {
   const { s } = useTheme();
+  const ago = daysBetween(toDate(date)!, toDate(day)!);
   const next = upcoming(history, day).filter((r) => r.date !== date);
   const ahead = history.some((r) => {
     const date = r.action === "plan" && toDate(r.date);
@@ -61,23 +65,30 @@ export function Planner({
         value={date}
         set={setDate}
       />
-      {!!pieces.length &&
-        (daysBetween(toDate(day)!, toDate(date)!) < 0 ? (
-          <Text style={s.note}>
-            Para agendar, escolha hoje ou uma data futura.
-          </Text>
-        ) : (
-          <>
-            <Text style={s.meta}>Look atual</Text>
-            <Flat pieces={pieces} small />
-            <Btn
-              text={"Agendar para " + date}
-              icon="calendar"
-              kind="primary"
-              on={plan}
-            />
-          </>
-        ))}
+      {!!pieces.length && ago <= 0 && (
+        <>
+          <Text style={s.meta}>Look atual</Text>
+          <Flat pieces={pieces} small />
+          <Btn
+            text={"Agendar para " + date}
+            icon="calendar"
+            kind="primary"
+            on={plan}
+          />
+        </>
+      )}
+      {!empty && ago >= 0 && (
+        <Btn
+          text={
+            ago
+              ? "Registrar uso em " + date.slice(0, 5)
+              : "Registrar o que usei"
+          }
+          icon="check"
+          kind={ago ? "primary" : "normal"}
+          on={log}
+        />
+      )}
       {ahead && (
         <Btn text="Conferir a previsão dos looks" icon="cloud" on={check} />
       )}

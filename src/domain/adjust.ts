@@ -38,3 +38,6 @@ export function pin(items: Item[], locks: string[], id: string) {
 // Mantém só fixações possíveis depois de editar, excluir ou mandar lavar.
 export const tidy = (items: Item[], locks: string[]) =>
   locks.reduce<string[]>((list, id) => pin(items, list, id), []);
+// As primeiras peças da lista, sem deixar de fora as escolhidas.
+export const few = (pieces: Item[], chosen: string[], size: number) =>
+  pieces.filter((x, i) => i < size || chosen.includes(x.id));

@@ -67,6 +67,8 @@ import { degrees, price, typed } from "../domain/number";
 import { Stats } from "../screens/Stats";
 import { Review } from "../screens/Review";
 import { batch, settle, toReview, type Doubt } from "../domain/review";
+import { UseLog } from "../screens/UseLog";
+import { addUse, unconfirmed } from "../domain/history";
 import { Reminders } from "../screens/Reminders";
 import { backupDue } from "../domain/reminders";
 import { canRemind, schedule } from "../backend/notify";
@@ -84,7 +86,7 @@ const freshId = (items: Item[]) => {
   return String(n);
 };
 // Tela para onde o botão Voltar do Android leva.
-const above: Record<number, number> = { 5: 1, 6: 1, 11: 1, 9: 3, 10: 4 };
+const above: Record<number, number> = { 5: 1, 6: 1, 11: 1, 9: 3, 10: 4, 12: 3 };
 export default function Home() {
   const [fonts, fontError] = useFonts({
     Display: DMSerifDisplay_400Regular,
@@ -389,12 +391,21 @@ export default function Home() {
         return;
       }
     }
+    if (action === "use") {
+      if (!(await persist({ history: addUse(history, ids, today()) }))) return;
+      refuse(null);
+      wear(ids);
+      swap(pieces);
+      done("Uso registrado hoje.");
+      scroll.current?.scrollTo({ y: 0 });
+      return;
+    }
     const old = history.filter(
       (r) =>
         !(
           r.action === action &&
           key(r.ids) === key(ids) &&
-          (action === "fav" || r.date === (action === "plan" ? date : today()))
+          (action === "fav" || r.date === date)
         ),
     );
     const remove = action === "fav" && favorite;
@@ -423,13 +434,11 @@ export default function Home() {
     const ok = await persist({ history: remove ? old : [record, ...old] });
     if (!ok) return;
     refuse(null);
-    if (action === "use") wear(ids);
     swap(pieces);
     done(
       remove
         ? "Removido dos favoritos."
         : {
-            use: "Uso registrado hoje.",
             fav: "Look favoritado.",
             plan: "Look agendado para " + date + ".",
           }[action],
@@ -439,6 +448,17 @@ export default function Home() {
     if (action === "plan" && date !== day && ctx.city.includes(" • "))
       void checkPlans(date);
   }
+  // Uso em um dia escolhido no calendário. Volta com "Desfazer".
+  const logUse = (ids: string[], day: string) =>
+    drop(
+      addUse(latest.current.history, ids, day),
+      day === today()
+        ? "Uso registrado hoje."
+        : "Uso registrado em " + day + ".",
+      () => {
+        if (page !== 3) go(3);
+      },
+    );
   // Consulta os dias agendados. Ao agendar, `only` avisa sobre a data escolhida
   // e uma falha não incomoda: a consulta pode ser repetida em Planejamento.
   async function checkPlans(only?: string) {
@@ -985,6 +1005,9 @@ export default function Home() {
             }[r.action],
           )
         }
+        used={(r) =>
+          unconfirmed(r, history, dayDate) ? () => logUse(r.ids, r.date) : null
+        }
         weather={weatherOf}
       />
     ) : (
@@ -1009,7 +1032,7 @@ export default function Home() {
       go={() => leave(page === 7 ? 0 : 7)}
     />
   );
-  const active = [0, 1, 2, 3, 4, 1, 1, 0, 0, 3, 4, 1][page];
+  const active = [0, 1, 2, 3, 4, 1, 1, 0, 0, 3, 4, 1, 3][page];
   return (
     <Theme.Provider value={theme}>
       {/* Em telas largas, as laterais seguem o tema. */}
@@ -1246,6 +1269,22 @@ export default function Home() {
                     />
                   </>
                 )}
+                {page === 12 && (
+                  <>
+                    <Title text="O que você usou?" meta={date} />
+                    <UseLog
+                      items={items}
+                      start={planFor(date, items, history, "")?.pieces ?? []}
+                      date={date}
+                      save={(ids) => logUse(ids, date)}
+                    />
+                    <Btn
+                      text="Voltar ao planejamento"
+                      kind="link"
+                      on={() => go(3)}
+                    />
+                  </>
+                )}
                 {page === 7 && (
                   <>
                     <Title text="Favoritos" />
@@ -1267,6 +1306,7 @@ export default function Home() {
                     plan={() => mark("plan")}
                     check={() => checkPlans()}
                     openTrip={() => go(9)}
+                    log={() => go(12)}
                     records={records}
                   />
                 )}

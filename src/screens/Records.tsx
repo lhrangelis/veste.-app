@@ -13,6 +13,7 @@ export function Records({
   avoid,
   open,
   remove,
+  used,
   weather,
 }: {
   list: RecordLook[];
@@ -20,6 +21,8 @@ export function Records({
   avoid: string;
   open: (pieces: Item[]) => void;
   remove: (record: RecordLook) => void;
+  // Confirma o uso de um look agendado. Null quando não se aplica.
+  used: (record: RecordLook) => (() => void) | null;
   // Previsão e avisos de um look agendado.
   weather?: (
     record: RecordLook,
@@ -29,7 +32,8 @@ export function Records({
   const { s, c } = useTheme();
   return list.map((r, i) => {
     const { pieces, lost, whole, ready } = outfit(r.ids, items, avoid),
-      sky = r.action === "plan" ? weather?.(r, pieces) : null;
+      sky = r.action === "plan" ? weather?.(r, pieces) : null,
+      confirm = whole ? used(r) : null;
     return (
       <View key={i} style={s.box}>
         <Text style={s.meta}>
@@ -49,6 +53,7 @@ export function Records({
             <Text style={[s.label, { flex: 1 }]}>{text}</Text>
           </View>
         ))}
+        {confirm && <Btn text="Usei este look" icon="check" on={confirm} />}
         <View style={s.row}>
           {!whole ? (
             <Text style={s.note}>Look incompleto</Text>

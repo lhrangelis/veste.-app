@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { keep, usedIds } from "../src/domain/history.ts";
+import { addUse, keep, unconfirmed, usedIds } from "../src/domain/history.ts";
 import { outfit } from "../src/domain/wardrobe.ts";
 import { marks } from "../src/domain/calendar.ts";
 import { forgotten } from "../src/domain/forgotten.ts";
@@ -74,4 +74,45 @@ test("restaurar não confunde a peça excluída com um ID novo", async () => {
   assert.equal(data.items[0].id, "a-3");
   assert.deepEqual(data.history[0].ids, ["a-3", "a-2"]);
   assert.equal(gone(data.history[0], data.items), 1);
+});
+test("uso em outro dia entra no lugar da data", () => {
+  const use = (date, ...ids) => ({ action: "use", ids, date });
+  const history = [
+    { action: "fav", ids: ["a"], date: "30/12/2026" },
+    use("30/12/2026", "a"),
+    use("20/12/2026", "b"),
+    { action: "plan", ids: ["c"], date: "02/01/2027" },
+  ];
+  const dates = (list) =>
+    list.filter((r) => r.action === "use").map((r) => r.date.slice(0, 5));
+  assert.deepEqual(dates(addUse(history, ["c"], "25/12/2026")), [
+    "30/12",
+    "25/12",
+    "20/12",
+  ]);
+  assert.deepEqual(dates(addUse(history, ["c"], "01/12/2026")), [
+    "30/12",
+    "20/12",
+    "01/12",
+  ]);
+  assert.equal(addUse(history, ["c"], "30/12/2026")[1].ids[0], "c");
+  // O mesmo look no mesmo dia conta uma vez, em qualquer ordem de peças.
+  const twice = addUse(
+    addUse([], ["a", "b"], "25/12/2026"),
+    ["b", "a"],
+    "25/12/2026",
+  );
+  assert.equal(twice.length, 1);
+  assert.equal(addUse(history, ["c"], "31/02/2026"), history);
+  assert.equal(addUse(history, ["c"], "25/12/2026").length, 5);
+});
+test("só um plano que já chegou e não foi usado pede confirmação", () => {
+  const now = new Date(2026, 11, 30),
+    plan = (date) => ({ action: "plan", ids: ["a", "b"], date });
+  assert.ok(unconfirmed(plan("29/12/2026"), [], now));
+  assert.ok(unconfirmed(plan("30/12/2026"), [], now));
+  assert.ok(!unconfirmed(plan("31/12/2026"), [], now));
+  const used = addUse([], ["b", "a"], "29/12/2026");
+  assert.ok(!unconfirmed(plan("29/12/2026"), used, now));
+  assert.ok(!unconfirmed(used[0], [], now));
 });

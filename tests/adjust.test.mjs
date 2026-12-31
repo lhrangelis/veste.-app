@@ -1,7 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { initial, rank } from "../src/domain/looks.ts";
-import { exclude, include, pin, slots, tidy } from "../src/domain/adjust.ts";
+import {
+  exclude,
+  few,
+  include,
+  pin,
+  slots,
+  tidy,
+} from "../src/domain/adjust.ts";
 import { clean, createStore } from "../src/state/store.ts";
 import { pack, unpack } from "../src/state/backup.ts";
 const item = (id, category, status = 0) => ({
@@ -50,6 +57,11 @@ test("não deixa o look sem base ou calçado", () => {
   for (const id of ids(base)) assert.deepEqual(exclude(base, id), base);
   assert.deepEqual(slots(base), [0, 1, 2, 4, 5]);
   assert.deepEqual(slots(get("vestido", "tênis")), [3, 2, 4, 5]);
+});
+test("a lista curta sempre mostra a peça escolhida", () => {
+  assert.deepEqual(ids(few(all, [], 2)), ["camisa", "regata"]);
+  assert.deepEqual(ids(few(all, ["bota"], 2)), ["camisa", "regata", "bota"]);
+  assert.equal(few(all, [], 99).length, all.length);
 });
 test("peça única substitui a base e vice-versa", () => {
   assert.deepEqual(ids(include(base, ...get("vestido"))), ["vestido", "tênis"]);
