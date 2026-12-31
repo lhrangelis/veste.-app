@@ -61,6 +61,7 @@ import { forgotten, rescue, since, type Forgotten } from "../domain/forgotten";
 import { Records } from "../screens/Records";
 import { TripPlan } from "../screens/TripPlan";
 import { briefly, count, some } from "../domain/text";
+import { changed, typedWeather as fresh } from "../domain/draft";
 import { expired } from "../domain/validity";
 import { degrees, price, typed } from "../domain/number";
 import { Stats } from "../screens/Stats";
@@ -76,8 +77,8 @@ import { mismatch, pending } from "../domain/outlook";
 
 const today = () => dateText(new Date());
 const instant = () => Date.now();
-const fresh = (c: Context) =>
-  [c.start, c.end, c.temp, c.low, c.rain, peak(c)].map(String);
+// Tela para onde o botão Voltar do Android leva.
+const above: Record<number, number> = { 5: 1, 6: 1, 11: 1, 9: 3, 10: 4 };
 export default function Home() {
   const [fonts, fontError] = useFonts({
     Display: DMSerifDisplay_400Regular,
@@ -143,11 +144,18 @@ export default function Home() {
     void setBackgroundColorAsync(colors.cream).catch(() => {});
   }, [colors.cream]);
   const blocked = blocker(ctx.avoid);
-  // Mudança não salva em uma peça. Uma foto nova conta desde o começo.
+  // Mudança não salva em uma peça, em Montar look ou no Perfil. Uma foto nova
+  // conta desde o começo.
   const saved = draft && items.find((x) => x.id === draft.id);
   const unsaved =
-    page === 6 && !!draft && JSON.stringify(draft) !== JSON.stringify(saved);
+    page === 6
+      ? !!draft && JSON.stringify(draft) !== JSON.stringify(saved)
+      : page === 2
+        ? changed(ctx, c, nums)
+        : page === 4 && !!db.name && (name !== db.name || changed(ctx, c));
   function leave(n: number) {
+    // Tocar na própria aba não perde o que está sendo preenchido.
+    if (unsaved && n === page) return;
     if (unsaved) setExit(n);
     else go(n);
   }
@@ -257,19 +265,12 @@ export default function Home() {
         return true;
       }
       if (!page || !db.name) return false;
+      const up = above[page] ?? 0;
       if (unsaved) {
-        setExit(1);
+        setExit(up);
         return true;
       }
-      setPage(
-        page === 5 || page === 6 || page === 11
-          ? 1
-          : page === 9
-            ? 3
-            : page === 10
-              ? 4
-              : 0,
-      );
+      setPage(up);
       scroll.current?.scrollTo({ y: 0, animated: false });
       ask(false);
       note("");
@@ -995,7 +996,7 @@ export default function Home() {
                     update={update}
                     save={saveProfile}
                     setTheme={(theme) => persist({ theme })}
-                    stats={() => go(10)}
+                    stats={() => leave(10)}
                     erase={erase}
                     backup={
                       <Backup
@@ -1126,7 +1127,22 @@ export default function Home() {
           </KeyboardAvoidingView>
           {exit !== null && (
             <LeaveDialog
-              name={saved ? saved.name : null}
+              title={
+                page === 6 && !saved
+                  ? "Descartar esta peça?"
+                  : "Descartar as mudanças?"
+              }
+              text={
+                page === 2
+                  ? "O que você mudou ainda não vale para as sugestões. Para aplicar, toque em Ver combinações."
+                  : page === 4
+                    ? "O que você mudou no perfil ainda não foi salvo."
+                    : saved
+                      ? "O que você mudou em " +
+                        saved.name +
+                        " ainda não foi salvo."
+                      : "A foto e os dados ainda não foram salvos."
+              }
               stay={() => setExit(null)}
               leave={() => go(exit)}
             />

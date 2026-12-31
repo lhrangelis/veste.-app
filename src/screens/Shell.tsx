@@ -107,12 +107,14 @@ export function Notice({ text, close }: { text: string; close: () => void }) {
   );
 }
 export function LeaveDialog({
-  name,
+  title,
+  text,
   stay,
   leave,
 }: {
-  // Nome da peça já cadastrada, ou null para uma nova.
-  name: string | null;
+  title: string;
+  // O que se perde ao sair.
+  text: string;
   stay: () => void;
   leave: () => void;
 }) {
@@ -130,13 +132,9 @@ export function LeaveDialog({
     >
       <View style={[s.box, { padding: 20, gap: 12 }]}>
         <Text accessibilityRole="header" style={s.sub}>
-          {name !== null ? "Descartar as mudanças?" : "Descartar esta peça?"}
+          {title}
         </Text>
-        <Text style={s.body}>
-          {name !== null
-            ? "O que você mudou em " + name + " ainda não foi salvo."
-            : "A foto e os dados ainda não foram salvos."}
-        </Text>
+        <Text style={s.body}>{text}</Text>
         <Btn kind="primary" text="Continuar editando" on={stay} />
         <Btn text="Descartar" icon="trash-2" on={leave} />
       </View>
