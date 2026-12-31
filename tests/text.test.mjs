@@ -15,3 +15,7 @@ test("aviso longo fica mais tempo que o curto", () => {
   assert.ok(briefly("Peça salva.") >= 4000);
   assert.ok(briefly("a".repeat(80)) > briefly("Peça salva."));
 });
+test("um aviso com Desfazer fica mais tempo", () => {
+  assert.ok(briefly("Uso removido.", true) >= 9000);
+  assert.equal(briefly("Uso removido.", true), 2 * briefly("Uso removido."));
+});

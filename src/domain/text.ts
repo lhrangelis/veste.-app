@@ -1,5 +1,7 @@
 // Tempo de um aviso de sucesso na tela: 4 segundos mais a leitura do texto.
-export const briefly = (text: string) => 4000 + text.length * 50;
+// Com "Desfazer", dobra o tempo para a pessoa perceber e tocar.
+export const briefly = (text: string, undo = false) =>
+  (4000 + text.length * 50) * (undo ? 2 : 1);
 // "1 peça", "2 peças". Zero vai no plural.
 export const some = (n: number, one: string, many: string) =>
   n + " " + (n === 1 ? one : many);

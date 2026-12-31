@@ -88,7 +88,11 @@ export default function Home() {
     [ready, setReady] = useState(false),
     [page, setPage] = useState(0);
   const [draft, edit] = useState<Item | null>(null),
-    [notice, setNotice] = useState({ text: "", brief: false }),
+    [notice, setNotice] = useState<{
+      text: string;
+      brief: boolean;
+      undo?: () => void;
+    }>({ text: "", brief: false }),
     [busy, setBusy] = useState(""),
     [error, fail] = useState(""),
     [confirm, ask] = useState(false);
@@ -106,13 +110,14 @@ export default function Home() {
   const msg = notice.text;
   // Erros e orientações ficam até a pessoa agir. Confirmações somem sozinhas.
   const note = (text: string) => setNotice({ text, brief: false });
-  const done = (text: string) => setNotice({ text, brief: true });
+  const done = (text: string, undo?: () => void) =>
+    setNotice({ text, brief: true, undo });
   useEffect(() => {
     if (!notice.brief) return;
     const timer = setTimeout(
       () =>
         setNotice((now) => (now === notice ? { text: "", brief: false } : now)),
-      briefly(notice.text),
+      briefly(notice.text, !!notice.undo),
     );
     return () => clearTimeout(timer);
   }, [notice]);
@@ -200,6 +205,24 @@ export default function Home() {
       setBusy("");
       saving.current = false;
     }
+  }
+  // Apaga ou recusa com volta. Toda gravação fecha o aviso anterior, então
+  // `before` ainda é o histórico certo quando a pessoa toca em "Desfazer".
+  async function drop(
+    next: RecordLook[],
+    text: string,
+    after?: () => void,
+    back?: () => void,
+  ) {
+    const before = latest.current.history;
+    if (!(await persist({ history: next }))) return;
+    after?.();
+    done(text, async () => {
+      if (!(await persist({ history: before }))) return;
+      refuse(null);
+      back?.();
+      done("Desfeito.");
+    });
   }
   async function restoreAll(data: Data) {
     if (saving.current) return false;
@@ -368,23 +391,34 @@ export default function Home() {
       ids,
       date: action === "plan" ? date : today(),
     };
+    if (action === "no") {
+      await drop(
+        [record, ...old],
+        "Look retirado das sugestões.",
+        () => {
+          refuse(record);
+          reset();
+          if (onPlan) skip(day + key(ids));
+        },
+        () => {
+          if (onPlan) skip("");
+          else swap(pieces);
+        },
+      );
+      scroll.current?.scrollTo({ y: 0 });
+      return;
+    }
     const ok = await persist({ history: remove ? old : [record, ...old] });
     if (!ok) return;
-    refuse(action === "no" ? record : null);
+    refuse(null);
     if (action === "use") wear(ids);
-    if (action !== "no") swap(pieces);
-    else {
-      swap(null);
-      select(0);
-      if (onPlan) skip(day + key(ids));
-    }
+    swap(pieces);
     done(
       remove
         ? "Removido dos favoritos."
         : {
             use: "Uso registrado hoje.",
             fav: "Look favoritado.",
-            no: "Look retirado das sugestões.",
             plan: "Look agendado para " + date + ".",
           }[action],
     );
@@ -550,14 +584,16 @@ export default function Home() {
     swap(null);
     go(0);
   }
-  async function clearNo() {
-    const ok = await persist({
-      history: history.filter((r) => r.action !== "no"),
-    });
-    if (!ok) return;
-    refuse(null);
-    reset();
-  }
+  const clearNo = () =>
+    drop(
+      history.filter((r) => r.action !== "no"),
+      "Recusas limpas. As sugestões voltam a considerar tudo.",
+      () => {
+        refuse(null);
+        reset();
+      },
+      reset,
+    );
   async function saveProfile() {
     if (!name.trim()) {
       note("Preencha seu nome.");
@@ -841,7 +877,17 @@ export default function Home() {
           swap(pieces);
           go(0);
         }}
-        remove={(r) => persist({ history: history.filter((x) => x !== r) })}
+        remove={(r) =>
+          drop(
+            history.filter((x) => x !== r),
+            {
+              plan: "Look tirado da agenda.",
+              use: "Uso removido.",
+              fav: "Removido dos favoritos.",
+              no: "",
+            }[r.action],
+          )
+        }
         weather={weatherOf}
       />
     ) : (
@@ -934,9 +980,10 @@ export default function Home() {
                       explain: explainNo,
                       skipWhy: () => refuse(null),
                       unplan: () =>
-                        persist({
-                          history: history.filter((r) => r !== plan?.record),
-                        }),
+                        drop(
+                          history.filter((r) => r !== plan?.record),
+                          "Look tirado da agenda.",
+                        ),
                       mark,
                       others: showOthers,
                       backToPlan,
@@ -1122,7 +1169,9 @@ export default function Home() {
                 )}
               </ScrollView>
             )}
-            {!!msg && <Notice text={msg} close={() => note("")} />}
+            {!!msg && (
+              <Notice text={msg} undo={notice.undo} close={() => note("")} />
+            )}
             {db.name && !typing ? <Nav active={active} go={leave} /> : null}
           </KeyboardAvoidingView>
           {exit !== null && (

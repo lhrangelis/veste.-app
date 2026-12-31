@@ -95,15 +95,36 @@ export function Nav({
     </View>
   );
 }
-export function Notice({ text, close }: { text: string; close: () => void }) {
+export function Notice({
+  text,
+  undo,
+  close,
+}: {
+  text: string;
+  // Volta ao que era antes da última ação.
+  undo?: () => void;
+  close: () => void;
+}) {
   const { s, c } = useTheme();
   return (
-    <Pressable onPress={close} style={[s.box, s.row, { margin: 8 }]}>
-      <Text accessibilityLiveRegion="polite" style={[s.body, { flex: 1 }]}>
-        {text}
-      </Text>
-      <Feather name="x" size={16} color={c.ink} />
-    </Pressable>
+    <View style={[s.box, s.row, { margin: 8 }]}>
+      <Pressable onPress={close} style={{ flex: 1 }}>
+        <Text accessibilityLiveRegion="polite" style={s.body}>
+          {text}
+        </Text>
+      </Pressable>
+      {undo && (
+        <Btn text="Desfazer" icon="corner-up-left" kind="link" on={undo} />
+      )}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Fechar aviso"
+        hitSlop={14}
+        onPress={close}
+      >
+        <Feather name="x" size={16} color={c.ink} />
+      </Pressable>
+    </View>
   );
 }
 export function LeaveDialog({
