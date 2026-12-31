@@ -1,4 +1,4 @@
-# QA • Veste. 0.19.0
+# QA • Veste. 0.20.0
 
 ## Executado no computador
 
@@ -261,8 +261,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 3 testes novos em `npm test`: nomes comuns, resistência à chuva e ocasiões.
 - BlueStacks, Android 9: digitar “Capa de chuva” no cadastro e conferir os valores, e ver uma calça de alfaiataria antiga em “Conferir peças”.
 
+### 0.20.0 · Uso em outro dia, 30/12/2026
+
+- 2 testes novos em `npm test`: ordem do registro, repetição, data inválida e quando um plano pede confirmação.
+- BlueStacks, Android 9: registrar um dia passado com uma peça para lavar, desfazer, confirmar um look agendado, e conferir calendário e estatísticas depois de reabrir.
+
 ## Pendente em Android físico
 
+- [ ] Registrar o uso de ontem pelo calendário e conferir se as sugestões de hoje evitam as mesmas peças.
 - [ ] Escolher de cinco a dez fotos reais de uma vez, revisar todas e medir o tempo por peça. Conferir se a ordem é a da escolha.
 - [ ] Trocar a foto de uma peça pela câmera e conferir a nova em Início, Guarda-roupa e calendário.
 - [ ] Com “Não manter atividades” ligado nas opções do desenvolvedor, refazer a foto de uma peça pela câmera e conferir se ela volta para a mesma peça.

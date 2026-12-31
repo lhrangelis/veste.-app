@@ -1,4 +1,4 @@
-# Veste. · Android 0.19.0
+# Veste. · Android 0.20.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.19.0
+## Novidades da 0.20.0
 
-- **O app conhece mais roupas.** De scarpin a papete, o nome já preenche aquecimento e formalidade e conta na escolha da ocasião. Capa de chuva e galocha já entram como resistentes à chuva.
+- **Esqueceu de registrar?** Escolha o dia no calendário e toque nas peças que usou. Um look agendado pode ser confirmado com “Usei este look”.
 
-<img src="docs/telas/v0.19.0/01-capa.png" alt="Capa de chuva no cadastro" width="30%"> <img src="docs/telas/v0.19.0/02-conferir.png" alt="Conferir peças com nomes novos" width="30%">
+<img src="docs/telas/v0.20.0/01-registrar.png" alt="Registrar um dia passado" width="30%"> <img src="docs/telas/v0.20.0/02-confirmar.png" alt="Confirmar um look agendado" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

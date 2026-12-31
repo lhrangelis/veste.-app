@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.20.0 · 30/12/2026 · Uso em outro dia
+
+[Detalhes e decisões](docs/historico/v0.20.0.md) e [capturas](docs/telas/v0.20.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Registrar o que você usou em um dia passado.** Em Planejamento, escolha o dia no calendário e toque nas peças, mesmo as que estão para lavar.
+- **“Usei este look”** em um look agendado cujo dia já chegou.
+- Os dois podem ser desfeitos no aviso.
+- 186 testes.
+
 ## 0.19.0 · 30/12/2026 · Mais vocabulário
 
 [Detalhes e decisões](docs/historico/v0.19.0.md) e [capturas](docs/telas/v0.19.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
