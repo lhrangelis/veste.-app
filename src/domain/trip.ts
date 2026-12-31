@@ -28,6 +28,7 @@ export function packTrip(
   ctx: Context,
   history: RecordLook[],
   plan: (TripWeather & { date: string; event: number })[],
+  now?: Date,
 ): { days: TripDay[]; washes: number[] } | { message: string } {
   // Roupa para lavar entra: há tempo até a viagem. A lista avisa.
   const stock = items.map((x) => (x.status === 1 ? { ...x, status: 0 } : x)),
@@ -54,7 +55,7 @@ export function packTrip(
           fresh.some((x) => x.category === c && bag.has(x.id)),
         ),
         lean = fresh.filter((x) => !has.includes(x.category) || bag.has(x.id));
-      return [lean, fresh].map((list) => combine(list, context, opinions));
+      return [lean, fresh].map((list) => combine(list, context, opinions, now));
     };
     let found = find();
     if (!found.some((x) => x.options.length) && worn.size) {

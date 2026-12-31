@@ -141,7 +141,7 @@ export function combine(
     occasion = guide(ctx.event);
   const available = items.filter((x) => x.status === 0 && !blocked(x));
   // O que a pessoa sente agora pesa mais que a preferência do perfil.
-  const { shift: learned, disliked, clashes } = learn(history, items);
+  const { shift: learned, disliked, clashes } = learn(history, items, now);
   const shift = ctx.comfort * 4 + ctx.feel * 6 + learned;
   const cold = Math.min(ctx.temp, ctx.low) + shift;
   const hot = ctx.feel >= 0 && peak(ctx) + shift >= 24;

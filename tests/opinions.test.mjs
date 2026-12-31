@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { initial, key, rank } from "../src/domain/looks.ts";
-import { core, learn } from "../src/domain/opinions.ts";
+import { core, learn, season } from "../src/domain/opinions.ts";
+import { packTrip } from "../src/domain/trip.ts";
 import { createStore, clean } from "../src/state/store.ts";
 import { pack, unpack } from "../src/state/backup.ts";
 const item = (id, category, other = {}) => ({
@@ -71,6 +72,32 @@ test("recusa por calor ou frio muda a temperatura considerada", () => {
     looks([no(["x"], "cold")], { low: 20 }, items)[0].reason,
     /você achou looks pouco quentes/,
   );
+});
+test("recusa por calor ou frio perde a validade em um mês", () => {
+  const hot = [1, 2, 3].map((i) => no([String(i)], "hot")),
+    after = (days) => new Date(2026, 11, 29 + days);
+  assert.equal(learn(hot, stock, after(0)).shift, 6);
+  assert.equal(learn(hot, stock, after(season - 1)).shift, 6);
+  assert.equal(learn(hot, stock, after(season)).shift, 0);
+  // Relógio atrasado depois da recusa.
+  assert.equal(learn(hot, stock, after(-2)).shift, 6);
+  // O gosto não depende da estação.
+  const taste = [no(first, "match"), no(first, "piece", "azul")];
+  const later = learn(taste, stock, after(200));
+  assert.equal(later.clashes.size, 1);
+  assert.equal(later.disliked.get("azul"), 4);
+});
+test("recusas do verão não tiram a jaqueta no inverno, nem na mala", () => {
+  const items = [...stock, item("jaqueta", 2)],
+    hot = [1, 2, 3].map((i) => no([String(i)], "hot")),
+    cold = { ...initial, temp: 16, low: 14, high: 17 };
+  const has = (now) =>
+    rank(items, cold, hot, now).looks[0].ids.includes("jaqueta");
+  assert.ok(!has(new Date(2026, 11, 30)));
+  assert.ok(has(new Date(2027, 6, 10)));
+  const day = { date: "11/07/2027", event: 0, low: 14, high: 17, rain: 0 };
+  const bag = packTrip(items, cold, hot, [day], new Date(2027, 6, 10));
+  assert.ok(bag.days[0].ids.includes("jaqueta"));
 });
 test("o motivo passa pelo backup e pela restauração", async () => {
   const map = new Map(),

@@ -109,6 +109,7 @@ export function TripPlan({
         date: dateText(d),
         event: picked[i % picked.length],
       })),
+      new Date(),
     );
     if ("message" in result) return note(result.message);
     if (await save({ ...result, city: place, source, packed: [] })) {

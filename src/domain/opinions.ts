@@ -1,3 +1,4 @@
+import { daysBetween, toDate } from "./dates.ts";
 import { key, type Item, type RecordLook } from "./looks.ts";
 
 // Motivos de uma recusa. O valor fica gravado no histórico.
@@ -16,10 +17,18 @@ export function core(pieces: Pick<Item, "id" | "category">[]) {
   const base = of([0, 1]);
   return key(base.length === 2 ? base : of([3, 4]));
 }
+// Dias em que "Muito quente" e "Pouco quente" ajustam a temperatura. Depois a
+// estação já é outra.
+export const season = 30;
 // O que as recusas com motivo ensinam. "Limpar recusas" desfaz tudo.
-export function learn(history: RecordLook[], items: Item[]) {
+export function learn(history: RecordLook[], items: Item[], now?: Date) {
   const no = history.filter((r) => r.action === "no" && r.why),
-    recent = no.slice(0, 10),
+    recent = no
+      .filter((r) => {
+        const date = now && toDate(r.date);
+        return !date || daysBetween(date, now) < season;
+      })
+      .slice(0, 10),
     count = (why: Why) => recent.filter((r) => r.why === why).length;
   const disliked = new Map<string, number>(),
     clashes = new Set<string>();
