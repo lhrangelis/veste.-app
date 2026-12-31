@@ -1,4 +1,4 @@
-# QA • Veste. 0.20.0
+# QA • Veste. 0.21.0
 
 ## Executado no computador
 
@@ -266,8 +266,13 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 2 testes novos em `npm test`: ordem do registro, repetição, data inválida e quando um plano pede confirmação.
 - BlueStacks, Android 9: registrar um dia passado com uma peça para lavar, desfazer, confirmar um look agendado, e conferir calendário e estatísticas depois de reabrir.
 
+### 0.21.0 · Ajustar com fotos, 30/12/2026
+
+- BlueStacks, Android 9: trocar, incluir e retirar por foto, fixar, “Mostrar mais” com 24 peças de cima e leitura dos rótulos.
+
 ## Pendente em Android físico
 
+- [ ] Em Ajustar peças, com um armário real, conferir se as fotos pequenas bastam para reconhecer cada peça.
 - [ ] Registrar o uso de ontem pelo calendário e conferir se as sugestões de hoje evitam as mesmas peças.
 - [ ] Escolher de cinco a dez fotos reais de uma vez, revisar todas e medir o tempo por peça. Conferir se a ordem é a da escolha.
 - [ ] Trocar a foto de uma peça pela câmera e conferir a nova em Início, Guarda-roupa e calendário.

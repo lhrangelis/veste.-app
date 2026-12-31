@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.21.0 · 30/12/2026 · Ajustar com fotos
+
+[Detalhes e decisões](docs/historico/v0.21.0.md) e [capturas](docs/telas/v0.21.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Ajustar peças mostra as fotos das opções**, com a peça atual marcada. Um toque troca.
+- Cada categoria começa com nove peças e tem “Mostrar mais”.
+- 186 testes.
+
 ## 0.20.0 · 30/12/2026 · Uso em outro dia
 
 [Detalhes e decisões](docs/historico/v0.20.0.md) e [capturas](docs/telas/v0.20.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
