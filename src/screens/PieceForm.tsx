@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, Text } from "react-native";
 import { useTheme, Btn, Choices, Field, Photo, Title } from "../ui";
 import {
@@ -45,6 +45,9 @@ export function PieceForm({
   cancel: () => void;
 }) {
   const { s } = useTheme();
+  // Foto que a pessoa pediu para trocar. Com outra no lugar, a troca acabou.
+  const [old, setOld] = useState<string | null>(null),
+    swapping = old === draft.photo;
   return (
     <>
       <Title text="Revisar peça" />
@@ -52,11 +55,19 @@ export function PieceForm({
         piece={draft}
         style={[s.photo, { maxHeight: 240, alignSelf: "center" }]}
       />
-      {!draft.photo && (
+      {!!draft.photo && (
+        <Btn
+          text={swapping ? "Manter esta foto" : "Trocar foto"}
+          icon={swapping ? "x" : "refresh-cw"}
+          on={() => setOld(swapping ? null : draft.photo)}
+        />
+      )}
+      {(!draft.photo || swapping) && (
         <>
           <Text style={s.body}>
-            A foto desta peça não foi encontrada no aparelho. Os outros dados
-            continuam salvos.
+            {draft.photo
+              ? "A foto muda só quando você salvar. Os outros dados continuam como estão."
+              : "A foto desta peça não foi encontrada no aparelho. Os outros dados continuam salvos."}
           </Text>
           <View style={s.wrap}>
             <Btn

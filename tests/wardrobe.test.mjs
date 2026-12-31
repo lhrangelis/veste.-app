@@ -252,3 +252,34 @@ test("uma sequência longa mantém tudo coerente, inclusive no backup", async ()
   assert.equal(data.items[0].photo, item("saia", 1).photo);
   assert.equal(mend(data).trip, data.trip);
 });
+test("trocar a foto mantém o resto, e uma falha preserva a anterior", async () => {
+  const disk = new Map();
+  let broken = false;
+  const store = createStore({
+    getItem: async (k) => disk.get(k) ?? null,
+    setItem: async (k, v) => {
+      if (broken && k === "veste-v1") throw Error("cheio");
+      disk.set(k, v);
+    },
+    removeItem: async (k) => void disk.delete(k),
+  });
+  const data = {
+    ...clean,
+    name: "Ravi",
+    items,
+    history: [record("use"), record("fav"), record("plan", look, next)],
+    ctx: { ...clean.ctx, locks: ["camisa"] },
+  };
+  for (const x of items) await store.save(data, x);
+  const changed = { ...items[0], photo: "data:image/png;base64,nova" };
+  const after = { ...data, ...putPiece(data, changed) };
+  broken = true;
+  await assert.rejects(store.save(after, changed));
+  assert.equal((await store.read()).items[0].photo, items[0].photo);
+  broken = false;
+  await store.save(after, changed);
+  const back = await store.read();
+  assert.equal(back.items[0].photo, changed.photo);
+  assert.deepEqual(back.history, data.history);
+  assert.deepEqual(back.ctx.locks, ["camisa"]);
+});
