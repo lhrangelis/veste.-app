@@ -1,4 +1,4 @@
-# Veste. · Android 0.16.3
+# Veste. · Android 0.16.4
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.16.3
+## Novidades da 0.16.4
 
-- **Busca flexível no Guarda-roupa.** Escreva como quiser: “camisas pretas”, “preto camisa”, “calçados” ou “camisa clássica”.
+- **Nada se perde sem aviso.** Montar look e Perfil perguntam antes de descartar o que você mudou e ainda não aplicou.
 
-<img src="docs/telas/v0.16.3/01-busca.png" alt="Busca por camisa preta" width="30%"> <img src="docs/telas/v0.16.3/02-sem-resultado.png" alt="Busca sem resultado" width="30%">
+<img src="docs/telas/v0.16.4/01-montar-look.png" alt="Aviso ao sair de Montar look" width="30%"> <img src="docs/telas/v0.16.4/02-perfil.png" alt="Aviso ao sair do Perfil" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

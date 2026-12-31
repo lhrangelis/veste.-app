@@ -1,4 +1,4 @@
-# QA • Veste. 0.16.3
+# QA • Veste. 0.16.4
 
 ## Executado no computador
 
@@ -230,6 +230,11 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 
 - 4 testes novos em `npm test`: ordem, plural e gênero, digitação em andamento, categoria e estilo, situação.
 - BlueStacks, Android 9: “camisa preta”, “calcados”, busca sem resultado e volta à lista completa.
+
+### 0.16.4 · Aviso antes de sair, 30/12/2026
+
+- 2 testes novos em `npm test`: o que conta e o que não conta como mudança.
+- BlueStacks, Android 9: trocar a ocasião e sair pela aba e pelo Voltar, continuar, descartar, aplicar sem pergunta e mudar o nome no Perfil.
 
 ## Pendente em Android físico
 

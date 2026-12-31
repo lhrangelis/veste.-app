@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.16.4 · 30/12/2026 · Aviso antes de sair
+
+[Detalhes e decisões](docs/historico/v0.16.4.md) e [capturas](docs/telas/v0.16.4). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Montar look e Perfil perguntam antes de descartar mudanças**, como já acontecia no cadastro de peça.
+- Sem mudança, ou voltando ao valor anterior, a pergunta não aparece.
+- Tocar na aba em que você já está não apaga mais o que foi preenchido.
+- 174 testes.
+
 ## 0.16.3 · 30/12/2026 · Busca flexível
 
 [Detalhes e decisões](docs/historico/v0.16.3.md) e [capturas](docs/telas/v0.16.3). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
