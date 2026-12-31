@@ -909,9 +909,10 @@ export default function Home() {
         ...traits(guess?.name || "", guess?.category ?? -1),
         status: 0,
         liked: false,
+        // Com o Gemini ligado, o palpite da silhueta não vale: ele já chamou um
+        // tênis de camisa. Melhor em branco do que errado.
+        ...(remote && { name: "", category: -1, ...traits("", -1) }),
         ...(seen instanceof Error ? {} : seen),
-        // O palpite local não vale se o Gemini não viu roupa na foto.
-        ...(seen === null ? { name: "", category: -1 } : {}),
       });
       go(6);
       if (seen !== undefined && !(seen instanceof Error)) {
@@ -926,7 +927,7 @@ export default function Home() {
         : "Não consegui separar a peça do fundo. Preencha os dados abaixo ou toque em Trocar foto para cortar mais perto.";
       const hint = seen
         ? geminiSays(seen) +
-          " Usei a análise do aparelho, que erra mais. Confira tudo."
+          " Toque em Preencher com o Gemini para tentar de novo ou preencha à mão."
         : local;
       note(hint);
       return hint;

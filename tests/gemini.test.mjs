@@ -305,11 +305,11 @@ test("no limite ou fora do ar, o segundo modelo atende", async () => {
   );
   assert.equal(result.kind, "limit");
 });
-test("chave errada, falta de rede e resposta estranha não insistem", async () => {
+test("chave errada, sem permissão ou falta de rede não insistem", async () => {
   for (const [answer, expected] of [
     [[401, {}], "key"],
     [[0], "offline"],
-    [[200, undefined], "reply"],
+    [[403, {}], "denied"],
   ]) {
     const { result, calls } = await online([answer], () => check("k"));
     assert.equal(result.kind, expected);
@@ -320,6 +320,94 @@ test("chave errada, falta de rede e resposta estranha não insistem", async () =
   );
   assert.equal(result.kind, "key");
   assert.equal(calls.length, 0);
+});
+// Cada modelo responde no instante dado, ou só quando o pedido é cancelado.
+async function clocked(t, delays, run) {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const real = globalThis.fetch,
+    calls = [];
+  let now = 0;
+  globalThis.fetch = (url, { signal }) => {
+    const n = calls.push({ at: now, signal }) - 1;
+    return new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => reject(Error("cancelado")));
+      if (delays[n] === undefined) return;
+      const [wait, status, body] = delays[n];
+      setTimeout(
+        () => resolve({ ok: status < 400, status, json: async () => body }),
+        wait,
+      );
+    });
+  };
+  try {
+    let result;
+    const job = run().then(
+      (x) => (result = x),
+      (e) => (result = e),
+    );
+    while (result === undefined && now < 100000) {
+      t.mock.timers.tick(1000);
+      now += 1000;
+      for (let i = 0; i < 12; i++) await Promise.resolve();
+    }
+    await job;
+    return { result, calls, now };
+  } finally {
+    globalThis.fetch = real;
+  }
+}
+test("se o primeiro modelo trava, o segundo entra e responde", async (t) => {
+  const { result, calls, now } = await clocked(
+    t,
+    [undefined, [3000, 200, reply(good)]],
+    () => see("k", photo),
+  );
+  assert.equal(result.name, "Camiseta do Brasil");
+  assert.equal(calls.length, 2);
+  assert.ok(now <= 16000, "levou " + now);
+  // O pedido que travou é cancelado.
+  assert.ok(calls[0].signal.aborted);
+});
+test("o primeiro ainda vale se chegar depois de o segundo falhar", async (t) => {
+  const { result, calls } = await clocked(
+    t,
+    [
+      [20000, 200, reply(good)],
+      [1000, 429, {}],
+    ],
+    () => see("k", photo),
+  );
+  assert.equal(result.name, "Camiseta do Brasil");
+  assert.equal(calls.length, 2);
+});
+test("com os dois travados, o prazo acaba e o aviso conta o que houve", async (t) => {
+  const { result, now } = await clocked(t, [], () => see("k", photo));
+  assert.equal(result.kind, "slow");
+  assert.ok(now <= 46000);
+  assert.match(
+    explain(result),
+    /demorou demais.*3\.8-flash demorou, 3\.5-flash-lite demorou/,
+  );
+});
+test("uma resposta sem sentido passa a vez, e o limite é o que se conta", async () => {
+  const cut = { candidates: [{ finishReason: "MAX_TOKENS" }] };
+  const ok = await online(
+    [
+      [200, cut],
+      [200, reply(good)],
+    ],
+    () => see("k", photo),
+  );
+  assert.equal(ok.result.name, "Camiseta do Brasil");
+  const bad = await online(
+    [
+      [429, {}],
+      [503, {}],
+    ],
+    () => see("k", photo),
+  );
+  assert.equal(bad.result.kind, "limit");
+  assert.match(explain(bad.result), /no limite, 3\.5-flash-lite ocupado/);
 });
 test("o pedido de looks vai e volta inteiro", async () => {
   const ask = asking(),

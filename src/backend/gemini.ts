@@ -9,7 +9,9 @@ import {
   readPiece,
   trouble,
   unwrap,
+  worst,
   type Asking,
+  type Failure,
   type Request,
 } from "../domain/gemini.ts";
 
@@ -36,32 +38,43 @@ async function send(
   if (!res.ok) throw new GeminiError(trouble(res.status, body));
   return unwrap(body);
 }
-// `wait` vale para o pedido inteiro, com os dois modelos.
-async function ask(key: string, body: Request, wait: number) {
+// O primeiro modelo tem `lead` para responder. Se demorar ou falhar, o segundo
+// entra, sem cancelar o primeiro. Vale a primeira resposta boa, até `wait`.
+async function ask(key: string, body: Request, lead: number, wait: number) {
   // Um caractere estranho faria o próprio fetch falhar, como se faltasse rede.
   if (!/^[\x21-\x7e]+$/.test(key)) throw new GeminiError("key");
   const ctl = new AbortController(),
-    timer = setTimeout(() => ctl.abort(), wait),
-    text = JSON.stringify(body);
+    text = JSON.stringify(body),
+    timers = [setTimeout(() => ctl.abort(), wait)],
+    failed: Failure[] = [];
+  let next = 0;
   try {
-    for (const model of models.slice(0, -1))
-      try {
-        return await send(model, key, text, ctl.signal);
-      } catch (error) {
-        if (!(error instanceof GeminiError) || !another(error.kind))
-          throw error;
+    return await new Promise<unknown>((resolve, reject) => {
+      function start() {
+        const model = models[next++];
+        if (!model) return;
+        timers.push(setTimeout(start, lead));
+        send(model, key, text, ctl.signal).then(resolve, (error: unknown) => {
+          const kind = error instanceof GeminiError ? error.kind : "reply";
+          failed.push({ model, kind });
+          if (!another(kind) || failed.length === models.length)
+            reject(worst(failed));
+          else if (!ctl.signal.aborted && next === failed.length) start();
+        });
       }
-    return await send(models[models.length - 1], key, text, ctl.signal);
+      start();
+    });
   } finally {
-    clearTimeout(timer);
+    timers.forEach(clearTimeout);
+    ctl.abort();
   }
 }
 export const check = async (key: string) => {
-  await ask(key, hello(), 25000);
+  await ask(key, hello(), 10000, 30000);
 };
 export const see = async (key: string, photo: string) =>
-  readPiece(await ask(key, pieceRequest(photo), 40000));
+  readPiece(await ask(key, pieceRequest(photo), 12000, 45000));
 export async function advise(key: string, asking: Asking) {
   const { body, ids } = looksRequest(asking);
-  return readLooks(await ask(key, body, 75000), ids, asking);
+  return readLooks(await ask(key, body, 25000, 80000), ids, asking);
 }

@@ -31,25 +31,55 @@ export type Trouble =
   | "reply";
 export class GeminiError extends Error {
   kind: Trouble;
-  constructor(kind: Trouble) {
+  // O que houve com cada modelo, quando os dois falharam.
+  tried: Failure[];
+  constructor(kind: Trouble, tried: Failure[] = []) {
     super(kind);
     this.kind = kind;
+    this.tried = tried;
   }
 }
-export const explain = (error: unknown) =>
-  ({
-    offline: "Sem conexão com o Gemini. Confira a internet.",
-    slow: "O Gemini demorou demais para responder.",
-    key: "O Google não aceitou a chave. Confira se copiou inteira. Uma chave nova pode levar um minuto para funcionar.",
-    denied:
-      "O Google não liberou o Gemini para esta chave. Abra o AI Studio e veja se o projeto pede alguma verificação.",
-    region: "O Google informou que o Gemini gratuito não atende esta região.",
-    limit:
-      "O limite gratuito do Gemini acabou por agora. Tente em um minuto. Se continuar, volte amanhã.",
-    busy: "O Gemini está fora do ar ou muito ocupado. Tente mais tarde.",
-    blocked: "O Gemini se recusou a analisar esta imagem.",
-    reply: "O Gemini respondeu de um jeito que o app não entendeu.",
-  })[error instanceof GeminiError ? error.kind : "reply"];
+export type Failure = { model: string; kind: Trouble };
+// O limite e a falta de rede dizem à pessoa o que fazer. Os outros, pouco.
+export function worst(failed: Failure[]) {
+  const last = failed[failed.length - 1].kind,
+    kind = !another(last)
+      ? last
+      : failed.some((x) => x.kind === "limit")
+        ? "limit"
+        : last;
+  return new GeminiError(kind, failed.length > 1 ? failed : []);
+}
+const brief: Partial<Record<Trouble, string>> = {
+  slow: "demorou",
+  limit: "no limite",
+  busy: "ocupado",
+  reply: "resposta ruim",
+};
+const messages: Record<Trouble, string> = {
+  offline: "Sem conexão com o Gemini. Confira a internet.",
+  slow: "O Gemini demorou demais para responder.",
+  key: "O Google não aceitou a chave. Confira se copiou inteira. Uma chave nova pode levar um minuto para funcionar.",
+  denied:
+    "O Google não liberou o Gemini para esta chave. Abra o AI Studio e veja se o projeto pede alguma verificação.",
+  region: "O Google informou que o Gemini gratuito não atende esta região.",
+  limit:
+    "O limite gratuito do Gemini acabou por agora. Tente em um minuto. Se continuar, volte amanhã.",
+  busy: "O Gemini está fora do ar ou muito ocupado. Tente mais tarde.",
+  blocked: "O Gemini se recusou a analisar esta imagem.",
+  reply: "O Gemini respondeu de um jeito que o app não entendeu.",
+};
+export function explain(error: unknown) {
+  const { kind, tried } =
+    error instanceof GeminiError ? error : new GeminiError("reply");
+  // Ajuda a entender uma falha contada por quem está testando.
+  const detail = tried
+    .map(
+      (x) => x.model.replace("gemini-", "") + " " + (brief[x.kind] ?? x.kind),
+    )
+    .join(", ");
+  return messages[kind] + (detail && " (" + detail + ")");
+}
 
 type Loose = Record<string, any>;
 // O corpo do erro pode vir solto ou dentro de uma lista.
@@ -68,7 +98,8 @@ export function trouble(status: number, body: unknown): Trouble {
   return "reply";
 }
 // Vale tentar o outro modelo?
-export const another = (kind: Trouble) => kind === "limit" || kind === "busy";
+export const another = (kind: Trouble) =>
+  ["limit", "busy", "slow", "reply"].includes(kind);
 
 // Texto da resposta, já convertido.
 export function unwrap(body: any): unknown {
@@ -94,7 +125,7 @@ const request = (
   system: string,
   parts: Part[],
   schema: object,
-  low = false,
+  { low = false, size = 8192 } = {},
 ) => ({
   systemInstruction: { parts: [{ text: system }] },
   contents: [{ role: "user", parts }],
@@ -103,7 +134,7 @@ const request = (
     responseJsonSchema: schema,
     thinkingConfig: { thinkingLevel: "LOW" },
     // Inclui o raciocínio, que não aparece na resposta.
-    maxOutputTokens: 8192,
+    maxOutputTokens: size,
     ...(low ? { mediaResolution: "MEDIA_RESOLUTION_LOW" } : {}),
   },
 });
@@ -198,6 +229,9 @@ export function pieceRequest(photo: string): Request {
         "rain",
       ],
     },
+    // Uma peça cabe em bem menos. Sem isso, uma resposta que se repete segue até
+    // o prazo acabar.
+    { size: 3072 },
   );
 }
 export type Seen = Pick<
@@ -383,7 +417,7 @@ export function looksRequest({ items, ctx, history, now, shown }: Asking) {
       },
       required: ["looks"],
     },
-    true,
+    { low: true },
   );
   return { body, ids };
 }
