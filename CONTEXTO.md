@@ -1,8 +1,8 @@
 # Veste. | Contexto para retomar o projeto
 
-**Atualização em 31/12/2026 · MVP v0.24.0 · Android primeiro · Português brasileiro**
+**Atualização em 31/12/2026 · MVP v0.24.1 · Android primeiro · Português brasileiro**
 
-> **Branch `teste-gemini`** — 0.24.0, feita a partir da `feature` para experimentar o Gemini no reconhecimento e nos looks. Falta testar com uma chave real, criada pela pessoa e colada só no app. A `feature` e a `main` não mudam até o teste ser aprovado. Detalhes na [história da 0.24.0](docs/historico/v0.24.0.md).
+> **Branch `teste-gemini`** — 0.24.1, feita a partir da `feature` para experimentar o Gemini no reconhecimento e nos looks. No primeiro teste com chave real, acertou 8 categorias de 8. Um tênis falhou por demora, corrigida nesta versão e à espera de reteste. Falta avaliar os looks. A `feature` e a `main` não mudam até o teste ser aprovado. Detalhes na [história da 0.24.0](docs/historico/v0.24.0.md).
 
 > **Onde paramos** — A `feature` está na 0.23.2, com a câmera confirmada em celular e a foto original preservada. **O reconhecimento foi reprovado em aparelho** na 0.23.1: uma camiseta saiu como “Bolsa” e “Vestido”. Falta escolher o novo modelo. A `main` está na 0.15.0 e ainda tem a falha do look incompleto, corrigida na 0.15.1. Luís testou o cadastro no Chrome em 28/12 e decidiu deixar o celular para depois. Em 31/12, instalou a 0.23.0 em um Moto G6 Plus, Android 9: a câmera não abria e uma camisa sobre a cama não era reconhecida. Desde 29/12, cada versão é testada em APK no BlueStacks, Android 9.
 >
@@ -22,7 +22,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 ## 2. Instrução pronta para a próxima IA
 
-> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.24.0 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch em uso, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
+> Leia CONTEXTO.md na raiz e confira git status, branch, histórico e mudanças posteriores à v0.24.1 antes de editar. Continue o Veste. nesta pasta, em português brasileiro. Trabalhe na branch em uso, uma mudança por versão, e só leve à main quando o Luís pedir. Preserve os dados locais, o design e o funcionamento no Expo Go. Confira docs/qa/android.md e os relatos do Luís. Se ainda não houve teste físico, mantenha esse estado explícito e avance nas verificações independentes. Ao corrigir algo, registre reprodução, teste de regressão e resultado. Atualize este contexto, histórico, changelog e capturas relevantes. Distinga evidência de navegador, emulador e aparelho físico. Veja cada captura antes de publicar. Nunca inclua fotos pessoais, credenciais ou endereços privados nas capturas versionadas.
 
 **Como interpretar este arquivo** — Ele registra o estado conhecido em 30/12. Se houver trabalho posterior, compare com os arquivos atuais e o Git. A especificação inicial descreve a visão completa, inclusive ideias ainda não implementadas. Prioridades e versões futuras abaixo são sugestões para discussão.
 
@@ -79,7 +79,7 @@ Sem celular, use [Previa.cmd](Previa.cmd) para explorar a interface web. Os dado
 
 | Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.24.0, versionCode 50 |
+| [package.json](package.json), [app.json](app.json), [eas.json](eas.json) | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6, Expo Router. Pacote Android `com.luisangelis.veste`, slug `veste-app`, versão 0.24.1, versionCode 51 |
 | [src/app/index.tsx](src/app/index.tsx) e [layout](src/app/_layout.tsx) | Estado, gravação, câmera, navegação, ações e mensagens. Todas as telas compartilham uma rota |
 | [src/screens](src/screens) | Uma tela ou caixa por arquivo: `Home`, `Wardrobe`, `Outing` (Montar look), `Planner`, `Profile`, `AddPiece`, `PieceForm`. A moldura fica em `Shell` |
 | [src/ui.tsx](src/ui.tsx) | Cores, botões, seletores, campos e colagem |

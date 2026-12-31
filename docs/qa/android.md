@@ -1,4 +1,4 @@
-# QA • Veste. 0.24.0
+# QA • Veste. 0.24.1
 
 ## Executado no computador
 
@@ -297,8 +297,15 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - Chrome, com respostas simuladas: ligar, reconhecer, preencher peça, foto sem roupa, limite, segundo modelo, looks, próxima ideia, sem rede e desligar.
 - **Não testado com chave real.**
 
+### 0.24.1 · Gemini sem travar, 31/12/2026
+
+- Moto G6 Plus, Android 9, 0.24.0, com chave real: **8 categorias certas em 8 peças**, conferidas nas fotos do backup. Um tênis falhou por demora em cerca de quatro tentativas.
+- Chrome, com respostas simuladas: primeiro modelo travado e segundo preenchendo a peça.
+- BlueStacks, Android 9: chave falsa recusada pelo servidor real do Google.
+
 ## Pendente em Android físico
 
+- **Gemini, 0.24.1:** fotografar de novo o tênis. Se falhar, anotar o texto entre parênteses do aviso.
 - **Gemini:** ligar com a sua chave, fotografar de 5 a 10 peças diferentes, inclusive a camiseta amarela, e anotar quantas categorias e cores saem certas. Depois, pedir ideias no Início e ver se os looks fazem sentido.
 Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o bloco 1.
 

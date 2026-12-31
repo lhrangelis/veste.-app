@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.24.1 · 31/12/2026 · Gemini sem travar
+
+[Detalhes e decisões](docs/historico/v0.24.1.md) e [capturas](docs/telas/v0.24.1). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Se o primeiro modelo do Gemini demorar 12 segundos, o segundo entra** e vale a primeira resposta boa. Antes, o primeiro gastava o prazo inteiro e o segundo nem era chamado.
+- **O palpite do aparelho não é mais usado com o Gemini ligado.** Ele chamou um tênis de “Camisa”. Agora nome e categoria ficam em branco, com a foto na tela e o botão para tentar de novo.
+- Quando os dois modelos falham, o aviso diz o que houve com cada um.
+- 221 testes.
+
 ## 0.24.0 · 31/12/2026 · Gemini em teste
 
 [Detalhes e decisões](docs/historico/v0.24.0.md) e [capturas](docs/telas/v0.24.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
