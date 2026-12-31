@@ -2,14 +2,14 @@
   "expo": {
     "name": "Veste.",
     "slug": "veste-app",
-    "version": "0.16.6",
+    "version": "0.17.0",
     "scheme": "veste",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "com.luisangelis.veste",
-      "versionCode": 40,
+      "versionCode": 41,
       "allowBackup": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-foreground.png",

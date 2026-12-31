@@ -1,4 +1,4 @@
-# QA • Veste. 0.16.6
+# QA • Veste. 0.17.0
 
 ## Executado no computador
 
@@ -246,8 +246,14 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 4 testes novos em `npm test`: volta à peça certa em outra execução, anotação ausente, ilegível ou antiga e falha de leitura.
 - BlueStacks, Android 9: refazer a foto pela galeria, desistir e repetir. Com o processo encerrado durante a escolha, a peça reabre com o nome editado e o aviso.
 
+### 0.17.0 · Trocar a foto, 30/12/2026
+
+- 1 teste novo em `npm test`: trocar a foto mantém histórico, plano e fixação, e uma falha ao gravar preserva a anterior.
+- BlueStacks, Android 9: trocar pela galeria, descartar, trocar e salvar, fechar e reabrir.
+
 ## Pendente em Android físico
 
+- [ ] Trocar a foto de uma peça pela câmera e conferir a nova em Início, Guarda-roupa e calendário.
 - [ ] Com “Não manter atividades” ligado nas opções do desenvolvedor, refazer a foto de uma peça pela câmera e conferir se ela volta para a mesma peça.
 Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o bloco 1.
 

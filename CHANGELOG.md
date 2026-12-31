@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.17.0 · 30/12/2026 · Trocar a foto
+
+[Detalhes e decisões](docs/historico/v0.17.0.md) e [capturas](docs/telas/v0.17.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **“Trocar foto” na edição de uma peça**, pela câmera ou pela galeria. Nome, histórico, favoritos e looks agendados continuam.
+- Também vale para uma peça nova, antes de salvar.
+- 180 testes.
+
 ## 0.16.6 · 30/12/2026 · Foto na peça certa
 
 [Detalhes e decisões](docs/historico/v0.16.6.md) e [capturas](docs/telas/v0.16.6). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
