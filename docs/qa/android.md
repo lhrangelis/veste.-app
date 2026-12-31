@@ -1,4 +1,4 @@
-# QA • Veste. 0.22.0
+# QA • Veste. 0.23.0
 
 ## Executado no computador
 
@@ -275,13 +275,13 @@ Duas mil cenas simuladas com silhuetas do conjunto de teste, luz inclinada, somb
 - 3 testes novos em `npm test`: situação e favoritas combinadas, ordem por nome e por uso, armário intacto.
 - BlueStacks, Android 9: favoritas, para lavar, mais usadas com contagem, limpar filtros e busca sem os avisos.
 
+### 0.23.0 · Mais de um acessório, 30/12/2026
+
+- 6 testes novos em `npm test`: tipos, limite, fixação, sugestão com favorito, ordem das roupas, mala, gravação e backup.
+- BlueStacks, Android 9: incluir três acessórios, trocar por um do mesmo tipo, fixar dois, favoritar, agendar e reabrir.
+
 ## Pendente em Android físico
 
-- [ ] Em Ajustar peças, com um armário real, conferir se as fotos pequenas bastam para reconhecer cada peça.
-- [ ] Registrar o uso de ontem pelo calendário e conferir se as sugestões de hoje evitam as mesmas peças.
-- [ ] Escolher de cinco a dez fotos reais de uma vez, revisar todas e medir o tempo por peça. Conferir se a ordem é a da escolha.
-- [ ] Trocar a foto de uma peça pela câmera e conferir a nova em Início, Guarda-roupa e calendário.
-- [ ] Com “Não manter atividades” ligado nas opções do desenvolvedor, refazer a foto de uma peça pela câmera e conferir se ela volta para a mesma peça.
 Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o bloco 1.
 
 ### 1. Antes de usar com roupas de verdade
@@ -299,6 +299,9 @@ Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o 
 - [ ] Cadastrar bermudas e calças reais, abertas e dobradas, e anotar quando o nome sair trocado.
 - [ ] Fotografar roupa branca em lençol ou piso claro, com e sem margem. Anotar categoria sugerida, dúvidas e tempo de análise.
 - [ ] Comparar o recorte de uma roupa com estampa ou renda antes e depois de salvar.
+- [ ] Escolher de cinco a dez fotos reais de uma vez, revisar todas e medir o tempo por peça. Conferir se a ordem é a da escolha.
+- [ ] Trocar a foto de uma peça pela câmera e conferir a nova em Início, Guarda-roupa e calendário.
+- [ ] Com “Não manter atividades” ligado nas opções do desenvolvedor, refazer a foto de uma peça pela câmera e conferir se ela volta para a mesma peça.
 
 ### 3. Sugestões e clima
 
@@ -308,6 +311,7 @@ Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o 
 - [ ] Consultar a própria cidade e conferir o estado mostrado.
 - [ ] Consultar a previsão em modo avião e com sinal fraco, e conferir a mensagem.
 - [ ] Em Ajustar peças, retirar e incluir a camada, fixar duas peças, gerar outras sugestões e reabrir o app. As fixadas devem continuar.
+- [ ] Em Ajustar peças, com um armário real, conferir se as fotos pequenas bastam para reconhecer cada peça.
 
 ### 4. Android 13 ou mais novo
 
@@ -345,3 +349,5 @@ Os blocos estão em ordem de prioridade. Use um perfil de teste até terminar o 
 - [ ] Depois de 30 dias de uso real, conferir se a lista de esquecidas faz sentido e se o toque responde rápido.
 - [ ] Tocar em “Estou com frio” e “Estou com calor” em dias diferentes. Conferir se o look muda como esperado e se volta ao normal no dia seguinte.
 - [ ] Consultar um dia de manhã fria e tarde quente e conferir a máxima e as peças leves. Comparar Academia, Praia, Barzinho e Casamento com o próprio armário e anotar escolhas estranhas.
+- [ ] Marcar dois acessórios como favoritos e avaliar se as sugestões com os dois fazem sentido.
+- [ ] Registrar o uso de ontem pelo calendário e conferir se as sugestões de hoje evitam as mesmas peças.

@@ -1,4 +1,4 @@
-# Veste. · Android 0.22.0
+# Veste. · Android 0.23.0
 
 Seu armário, novas combinações. MVP local para Android em React Native, TypeScript e Expo SDK 58. O armário começa vazio. Fotografe uma peça por vez e confirme a sugestão da IA antes de usá-la em um look.
 
@@ -8,11 +8,11 @@ Seu armário, novas combinações. MVP local para Android em React Native, TypeS
 
 Capturas da prévia web móvel com fotos sintéticas do protótipo. Não são capturas de um aparelho Android.
 
-## Novidades da 0.22.0
+## Novidades da 0.23.0
 
-- **Filtrar e ordenar o Guarda-roupa.** Veja só as favoritas, as emprestadas ou o que está para lavar, e ordene pelas mais ou menos usadas.
+- **Mais de um acessório por look.** Use cinto, relógio e boné juntos, até três. Os seus favoritos podem entrar em dupla nas sugestões.
 
-<img src="docs/telas/v0.22.0/01-filtros.png" alt="Filtros e ordem" width="30%"> <img src="docs/telas/v0.22.0/02-mais-usadas.png" alt="Mais usadas" width="30%">
+<img src="docs/telas/v0.23.0/01-acessorios.png" alt="Três acessórios no look" width="30%"> <img src="docs/telas/v0.23.0/02-ajustar.png" alt="Escolha dos acessórios" width="30%">
 
 As versões anteriores estão no [histórico](CHANGELOG.md).
 

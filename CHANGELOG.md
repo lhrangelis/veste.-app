@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 0.23.0 · 30/12/2026 · Mais de um acessório
+
+[Detalhes e decisões](docs/historico/v0.23.0.md) e [capturas](docs/telas/v0.23.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
+
+- **Até três acessórios por look**, como cinto, relógio e boné. Vale para ajustar, fixar, favoritar, agendar, registrar uso, mala e backup.
+- Dois do mesmo tipo, como dois cintos, trocam de lugar em vez de somar.
+- No Guarda-roupa, o número de usos não quebra mais em duas linhas.
+- As sugestões somam um segundo acessório quando ele é favorito ou a ocasião pede.
+- 195 testes.
+
 ## 0.22.0 · 30/12/2026 · Filtrar e ordenar
 
 [Detalhes e decisões](docs/historico/v0.22.0.md) e [capturas](docs/telas/v0.22.0). Testada em APK no BlueStacks, Android 9. Falta aparelho físico.
